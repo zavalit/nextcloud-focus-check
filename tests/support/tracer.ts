@@ -267,8 +267,19 @@ export function tracer() {
 		attributeFilter: ['class', 'role', 'aria-modal', 'aria-hidden', 'inert', 'open'],
 	})
 
+	// ---- Files active row (R5, lead L1) --------------------------------------------------
+	// Files' Enter and Delete hotkeys act on the "active" row, not on DOM focus. The row is marked with
+	// .files-list__row--active and its fileid is in the route (/apps/files/<view>/<fileid>).
+	const routeFileId = () => location.pathname.match(/\/apps\/files\/[^/]+\/(\d+)/)?.[1] ?? null
+	const activeRow = () => {
+		const rows = [...document.querySelectorAll('.files-list__row--active')]
+		return { routeFileId: routeFileId(), rows: rows.map((r: any) => ({ name: r.getAttribute('data-cy-files-list-row-name'), fileid: r.getAttribute('data-cy-files-list-row-fileid') })) }
+	}
+
 	// ---- per-frame sampler + passive detectors -------------------------------------------
 	const openModals = () => [...document.querySelectorAll(MODAL_SEL)].filter(visible)
+	let lastLoc: string | undefined
+	let lastActiveRow: string | undefined
 	let frame = 0
 	let lastActive: any
 	let lastHasFocus: any
@@ -287,6 +298,11 @@ export function tracer() {
 		if (hf !== lastHasFocus) { lastHasFocus = hf; push('has-focus', { value: hf }) }
 		const ts = Array.isArray(w._nc_focus_trap) ? w._nc_focus_trap.length : null
 		if (ts !== lastTrap) { lastTrap = ts; push('trap-stack', { length: ts }) }
+		const loc = location.pathname + location.search
+		if (loc !== lastLoc) { lastLoc = loc; push('location', { path: loc }) }
+		const ar = activeRow()
+		const arKey = JSON.stringify(ar)
+		if (arKey !== lastActiveRow) { lastActiveRow = arKey; push('active-row', ar) }
 		if (armed) {
 			// Detector: focus on body (or nowhere).
 			const onBody = !a || a === document.body || a === document.documentElement
@@ -334,6 +350,7 @@ export function tracer() {
 			t: now(),
 			timeOrigin: performance.timeOrigin,
 			location: location.pathname + location.search,
+			activeRow: activeRow(),
 			active: describe(document.activeElement),
 			hasFocus: document.hasFocus(),
 			trapStack: Array.isArray(w._nc_focus_trap) ? w._nc_focus_trap.length : null,

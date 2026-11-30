@@ -4,18 +4,9 @@
 //   1. deletion confirmation: @nextcloud/dialogs → spawnDialog (Teleport disabled, own [data-v-app] container)
 //   2. user status from the user menu: NcModal v9 teleported to <body> (no Vue-app ancestor)
 // Input is keyboard only (plan §6). The identify() probe only reads the DOM.
-import { test, press, tabTo, active, waitDialogStable, waitDialogGone, openFiles, type Recorder } from '../support/harness.ts'
-import type { Page } from '@playwright/test'
-
-// role="menu" NcActions: Tab closes the menu (NcActions v8.42.0 L1564-L1576); items are reached with ArrowDown.
-async function arrowTo(page: Page, rec: Recorder, re: RegExp, max = 20) {
-	for (let i = 0; i <= max; i++) {
-		const a = await active(page)
-		if (re.test(a?.name ?? '')) return { found: true, presses: i }
-		if (i < max) await press(page, rec, 'ArrowDown')
-	}
-	return { found: false, presses: max }
-}
+// Historical (Phase 2b). Its local arrowTo had a race (r02) and moved to tests/support/harness.ts in R5.
+// Do not re-run as is: its Enter on "Delete" hits lead L1 and its tabTo(/Cancel/) then typed into a fixture.
+import { test, press, tabTo, arrowTo, waitDialogStable, waitDialogGone, openFiles } from '../support/harness.ts'
 
 const identify = () => {
 	const w = window as any
@@ -47,7 +38,7 @@ const identify = () => {
 	}
 }
 
-test('FM-05 Vue 3 detection probe', async ({ page, startRun }) => {
+test.skip('FM-05 Vue 3 detection probe (historical, do not re-run)', async ({ page, startRun }) => {
 	const rec = await startRun('FM-05', 'vue3-detect')
 
 	// 1. Deletion confirmation, opened from the first row's actions menu, then Cancel.

@@ -193,6 +193,39 @@ export async function tabTo(page: Page, rec: Recorder, re: RegExp, { reverse = f
 	return { found: false as const, presses: max, target: null, stopped: undefined }
 }
 
+const inMenu = (d: Desc) => /^menuitem/.test(d?.role ?? '')
+
+/**
+ * Move through an open role="menu" with ArrowDown (or ArrowUp) until the focused item's name matches.
+ * Tab closes such a menu, so tabTo cannot reach its items. First waits until focus is on a menu item
+ * (a row menu takes about 200 to 300 ms to open after Enter) and presses no arrow key before that: in
+ * Phase 2b r02 all 20 early presses went to the trigger and the page. Stops if focus leaves the menu.
+ * Note (lead L1): in Files, each ArrowDown also moves the file list's active row. That is the app's
+ * behaviour, not the helper's, and the tracer records it ('active-row' events).
+ */
+export async function arrowTo(page: Page, rec: Recorder, re: RegExp, { up = false, max = 20, openTimeout = 3000 } = {}) {
+	const t0 = Date.now()
+	let a = await active(page)
+	while (!inMenu(a) && Date.now() - t0 < openTimeout) {
+		await page.waitForTimeout(16)
+		a = await active(page)
+	}
+	const waitedMs = Date.now() - t0
+	const done = (found: boolean, presses: number, stopped?: 'menu-not-open' | 'left-menu') => {
+		rec.step('arrowTo', { re: String(re), up, found, presses, waitedMs, stopped, at: a })
+		return { found, presses, waitedMs, target: found ? a : null, stopped }
+	}
+	if (!inMenu(a)) return done(false, 0, 'menu-not-open')
+	for (let i = 0; i <= max; i++) {
+		if (a?.name && re.test(a.name)) return done(true, i)
+		if (i === max) break
+		await page.keyboard.press(up ? 'ArrowUp' : 'ArrowDown')
+		a = await active(page)
+		if (!inMenu(a)) return done(false, i + 1, 'left-menu')
+	}
+	return done(false, max)
+}
+
 /** Press Tab or Shift+Tab n times and return the focused element after each press. */
 export async function tabSequence(page: Page, rec: Recorder, n: number, reverse = false) {
 	const seq: Desc[] = []
