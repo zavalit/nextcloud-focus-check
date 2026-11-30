@@ -1,6 +1,6 @@
 # Spike state
 
-Plan **R5** (simplified; L1 corrected in step 1.3) · Updated 2026-11-30 · Last commit `1eb4e4e` (step 1.3, by the owner) · **Uncommitted:** step 1.4 (`tests/fm/lead-a.spec.ts`, plan and state updates)
+Plan **R5** (simplified; L1 corrected in step 1.3) · Updated 2026-11-30 · Last commit `0d6b4e5` (step 1.4, by the owner) · **Uncommitted:** the owner's decisions in the plan (L2 registered, budget, FM-06a dropped) and step 1.5 (`report/duplicates.md`)
 
 Each session: read [plan.md](plan.md), then this file. The R1–R4 plan and the long version of this file are in commit `7420318`.
 
@@ -15,19 +15,21 @@ Each session: read [plan.md](plan.md), then this file. The R1–R4 plan and the 
   - **FM-08 close-button-middle r01: A-return-focus FAIL (1 of 1, not yet a verdict).** After the picker's Close button, focus was on `body`, while the row's Actions button still existed. Trace: Space +0; picker added +126 ms (focus still on the menu item); menu item removed, focus on `body` +201 ms; picker trap active and focus in its filter field +417 ms. Fixtures unchanged.
   - **FM-08 escape-middle r01: BLOCKED.** Escape did not close the picker (lead L2). A first run that misclassified the still-open dialog as INCONCLUSIVE is in `results/superseded/fm08-escape-r01-dialog-open-misclassified/`.
   - **Vue 3 detection settled for `spawnDialog`:** the picker is Vue 3.5.45 (nested copy), detected through `__vue_app__` on its mount container.
-- [ ] 1.5 Duplicate pre-check for A and L1, then the decision
+- [x] 1.5 Duplicate pre-check for A, L1 and L2 → [report/duplicates.md](report/duplicates.md). 39 queries in 3 repositories (plus vueuse for L1's mechanism); 15 hits read in detail. **No lead is a duplicate**: A and L1 are RELATED, and L2 has no prior art. **Decision: continue with step 2.**
 - [ ] 2 Reproduce on 35 with Chromium
 - [ ] 3 Confirm on 33, 34 and 35 in Chromium and Firefox; root cause; full duplicate search
 - [ ] 4 Report
 
-Tool calls under R5 so far: about 72 (1.1 and 1.2: about 33; 1.3: about 22; 1.4: about 17). The remaining steps will pass the 90-call stop line; see open question 1.
+Tool calls under R5 so far: about 95 (1.1 and 1.2: about 33; 1.3: about 22; 1.4: about 17; 1.5 with the plan decisions: about 23). The stop line is now 150 (owner, 2026-11-30).
 
 ## Leads
 
 | Lead | Status | Evidence |
 |---|---|---|
 | **A.** Focus goes to `body` after a dialog opened from a row menu | **Held in 1 of 1 run** (FM-08, Close button, 35, Chromium). The trace shows the mechanism: focus on `body` before the picker's trap activates. Not yet a verdict (10 runs needed). With defaults it applies to FM-08 only (see step 1.4). | [02b-inventory](notes/02b-inventory.md) §3, `results/raw/35/chromium/no-preference/FM-08/` |
-| **L2.** Escape does not close the Move or copy picker while focus is in its filter field (its initial focus) | Seen 2 of 2 (FM-08 escape runs). Not pursued under R5 rules; no classification registered. | `results/raw/35/chromium/no-preference/FM-08/escape-middle/` |
+| **L2.** Escape does not close the Move or copy picker while focus is in its filter field (its initial focus) | Seen 2 of 2 (FM-08 Escape runs, before registration). **Pursued** (owner, 2026-11-30); classification registered in the plan. Mechanism from source: NcModal 9.14.1 registers Escape through `useHotKey` without `allowInInput`, so Escape in a text field is ignored; unchanged on `main`. Likely affects every v9 modal whose focus is in a text field; not added as cases. | `results/raw/35/chromium/no-preference/FM-08/escape-middle/`, [report/duplicates.md](report/duplicates.md) |
+
+Duplicate pre-check (1.5): A is RELATED (server#43270: same mechanism, fixed for user status only), L1 is RELATED (vue#9164 and vueuse#5620: the same capture-phase registration, on NcModal's Escape; server#28942: Files arrow keys not scoped to focus), and L2 has no prior art.
 | **L1.** Enter runs the active file's action instead of the focused control's | Seen in 2 of 2 probe runs: in r01 and r03, Enter on "Delete folder" opened `todo.txt`. Mechanism traced in source. **Corrected in 1.3:** arrows *inside* the open menu do not move the active row (6/6 harness runs; NcActions stops them). In Phase 2b the row was moved by ArrowDowns sent to the Actions button before the menu opened (r03: 4 presses, 4th row = `todo.txt`). The prediction was rewritten before any L1 run (plan.md). | `results/raw/35/chromium/no-preference/FM-05/vue3-detect/`, `results/selftest/35/*/no-preference/HARNESS/arrowto/` |
 
 Seen but not pursued (n = 2, no prediction): in the Viewer, the Text editor keeps Tab, and one Escape did not close the Viewer.
@@ -71,14 +73,20 @@ The notes stay as written; these points replace parts of them.
 - **Commits.** The agent's `git commit` is denied by the permission prompt, so the owner commits.
 - Patches due 2026-12-10 are not tested. Timings come from an arm64 Docker VM on macOS.
 
-## Open questions (owner)
+## Owner decisions (2026-11-30)
 
-1. **Budget.** About 70 calls are used under R5. Raise the 90-call stop line, or drop Firefox from step 3?
-2. **FM-06a.** Turn the deletion warning on for `focus` through the Files settings UI, recorded as a precondition and a deviation from defaults, so lead A can be tested on the delete confirmation too? Or drop FM-06a and test A on FM-08 only?
-3. **L2.** Leave it as a lead (the R5 rule), or register a classification for it (APG dialog: "Escape closes the dialog")?
+- **Pursue every current lead that can match:** A (on FM-08), L1 and L2. L2's classification is registered in the plan before any L2 run that counts.
+- **Budget raised;** the stop line is 150 tool calls under R5.
+- **FM-06a dropped** (the deletion warning is off by default). A is tested on FM-08 only.
 
-Also seen in step 1.4, not a lead (no dialog): with defaults, Delete in the row menu removes the row and focus falls to `body`.
+Not pursued, because no registered expectation source covers them:
+- With defaults, Delete in the row menu removes the row and focus falls to `body`. There is no dialog, so the APG dialog rule does not apply.
+- In the Viewer, the Text editor keeps Tab. Editors commonly do, and one Escape is not enough evidence of a keyboard trap.
+
+## Open questions
+
+None.
 
 ## Recommendation inputs
 
-[notes/recommendation-inputs.md](notes/recommendation-inputs.md) (13 entries). Add new ones as they appear.
+[notes/recommendation-inputs.md](notes/recommendation-inputs.md) (14 entries). Add new ones as they appear.
