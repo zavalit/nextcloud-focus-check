@@ -1,3 +1,5 @@
+> **Historical (plan R1–R4).** Under R5 the spike tests only leads A and L1; see [plan.md](plan.md). The hypotheses below are kept as the record of how those leads were found, and for the report's "not run" list. Corrections made after Phase 2b are in [STATE.md](STATE.md).
+
 ## Suspicious implementation details
 
 The following hypotheses were derived from inspecting the release-tagged source code. None has been confirmed through browser execution. The Phase 0 status of each comes from [notes/00-desk-check.md](notes/00-desk-check.md).

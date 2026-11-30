@@ -6,6 +6,10 @@
 // Usage:
 //   node scripts/seed-fixtures.mjs [33=http://localhost:8033 ...]           full seed + exit check
 //   node scripts/seed-fixtures.mjs --reset [33=http://localhost:8033 ...]   reset only the destructive folder
+//   node scripts/seed-fixtures.mjs --check [33=http://localhost:8033 ...]   exit check only, changes nothing
+//
+// A full seed overwrites every file, and Nextcloud keeps the old content as a file version. To repair
+// one instance, seed only that one, then run `occ versions:cleanup <user>` there.
 //
 // --reset (plan §5, catch-up C2): delete Projects/focus-fixtures/, empty the test user's trash,
 // upload the folder again and verify it. Destructive cases (FM-06, FM-08) call resetDestructive()
@@ -13,7 +17,10 @@
 //
 // Exit check: the root listing equals the top level of fixtures/ (Phase 1: Projects, Reports,
 // readme.txt, todo.txt), Projects/focus-fixtures/ holds exactly its fixture files and the
-// single-file subfolder, and the trash is empty after a reset.
+// single-file subfolder, every fixture file has the content of fixtures/ and the fixed mtime (R5: a
+// Phase 2b probe typed into todo.txt on 35, and the listing check alone did not notice), and the trash
+// is empty after a reset.
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -36,6 +43,7 @@ function walk(dir) {
 }
 const entries = walk(fixturesDir)
 const enc = rel => rel.split('/').map(encodeURIComponent).join('/')
+const sha256 = buf => createHash('sha256').update(buf).digest('hex')
 const PROPPATCH_MTIME = `<?xml version="1.0"?><d:propertyupdate xmlns:d="DAV:"><d:set><d:prop><d:lastmodified>${MTIME}</d:lastmodified></d:prop></d:set></d:propertyupdate>`
 const PROPFIND = '<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:getlastmodified/><d:resourcetype/></d:prop></d:propfind>'
 
@@ -93,9 +101,18 @@ export async function exitCheck(base, { expectEmptyTrash = false } = {}) {
 		destructive[d] = l.items
 		if (JSON.stringify(l.items) !== JSON.stringify(childrenOf(d))) problems.push(`${d} listing ${JSON.stringify(l.items)} != ${JSON.stringify(childrenOf(d))}`)
 	}
+	const changed = []
+	for (const e of entries.filter(e => !e.dir)) {
+		const r = await req(base, 'GET', files(e.rel))
+		if (r.status !== 200) { changed.push(`${e.rel} (GET ${r.status})`); continue }
+		if (sha256(Buffer.from(await r.arrayBuffer())) !== sha256(readFileSync(e.path))) changed.push(`${e.rel} (content)`)
+		const mtime = Date.parse(r.headers.get('last-modified') ?? '') / 1000
+		if (mtime !== MTIME) changed.push(`${e.rel} (mtime ${mtime})`)
+	}
+	if (changed.length) problems.push(`fixture files changed: ${changed.join(', ')}`)
 	const trash = await list(base, TRASH)
 	if (expectEmptyTrash && trash.items?.length) problems.push(`trash not empty: ${trash.items.length} items`)
-	return { ok: problems.length === 0, root: rootList.items, destructive, trashItems: trash.items?.length ?? null, problems }
+	return { ok: problems.length === 0, root: rootList.items, destructive, filesChecked: entries.filter(e => !e.dir).length, changed, trashItems: trash.items?.length ?? null, problems }
 }
 
 export async function resetDestructive(base) {
@@ -123,18 +140,22 @@ export async function seed(base) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 	const args = process.argv.slice(2)
 	const reset = args.includes('--reset')
+	const checkOnly = args.includes('--check')
 	const targets = args.filter(a => !a.startsWith('--'))
 	const instances = (targets.length ? targets : ['33=http://localhost:8033', '34=http://localhost:8034', '35=http://localhost:8035'])
 		.map(a => a.split(/=(.*)/s).slice(0, 2))
 	let failed = false
 	for (const [version, base] of instances) {
-		const { log, check } = reset ? await resetDestructive(base) : await seed(base)
+		const { log, check } = reset ? await resetDestructive(base)
+			: checkOnly ? { log: ['check only'], check: await exitCheck(base) }
+			: await seed(base)
 		console.log(`nc${version} ${base}: ${log.join(', ')}`)
 		console.log(`nc${version} root listing: ${JSON.stringify(check.root)}`)
 		for (const [d, items] of Object.entries(check.destructive)) console.log(`nc${version} ${d}/: ${JSON.stringify(items)}`)
+		console.log(`nc${version} files: ${check.filesChecked} checked, changed: ${JSON.stringify(check.changed)}`)
 		console.log(`nc${version} trash items: ${check.trashItems}`)
 		if (!check.ok) { failed = true; console.error(`nc${version}: ${check.problems.join('; ')}`) }
 	}
-	console.log(failed ? 'SEED: FAILED' : `SEED: OK, ${reset ? 'destructive folder reset' : 'identical listings'} on ${instances.length} instances`)
+	console.log(failed ? 'SEED: FAILED' : `SEED: OK, ${reset ? 'destructive folder reset' : 'identical listings and contents'} on ${instances.length} instances`)
 	process.exit(failed ? 1 : 0)
 }

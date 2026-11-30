@@ -77,6 +77,7 @@ export function tracer() {
 			ariaCurrent: el.getAttribute('aria-current'),
 			ariaDisabled: el.getAttribute('aria-disabled'),
 			disabled: el.disabled === true ? true : undefined,
+			editable: el.isContentEditable === true ? true : undefined, // Tab may type here (R5 tabTo guard)
 			inDialog: !!dlg,
 			dialog: dlg ? did(dlg) : null,
 			ariaModalAnc: !!el.closest('[aria-modal="true"]'),

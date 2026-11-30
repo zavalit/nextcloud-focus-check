@@ -14,7 +14,7 @@ import { harnessVersion } from '../../scripts/harness-version.mjs'
 
 export type Source = 'APG' | 'WCAG' | 'UX'
 export type Account = 'focus' | 'admin'
-export type Desc = { eid?: number; tag: string; id?: string | null; role?: string | null; name?: string; inDialog?: boolean; dialog?: number | null; path?: string } | null
+export type Desc = { eid?: number; tag: string; id?: string | null; role?: string | null; name?: string; inDialog?: boolean; dialog?: number | null; path?: string; editable?: boolean } | null
 
 export const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const PW_VERSION = createRequire(import.meta.url)('playwright-core/package.json').version
@@ -162,20 +162,35 @@ export async function press(page: Page, rec: Recorder, key: string) {
 	await page.keyboard.press(key)
 }
 
-/** Press Tab (or Shift+Tab) until the active element's accessible name matches. Never hard-code Tab counts. */
+/**
+ * Press Tab (or Shift+Tab) until the active element's accessible name matches. Never hard-code Tab counts.
+ * Stops early, without pressing again, when focus is in an editable region (a Tab there may type into a
+ * fixture: the Phase 2b probe wrote tabs into todo.txt) or when two presses in a row leave focus where it
+ * was (Tab is being captured). Returns found: false with `stopped` set; the caller decides BLOCKED.
+ */
 export async function tabTo(page: Page, rec: Recorder, re: RegExp, { reverse = false, max = 120 } = {}) {
 	const seen: (string | undefined)[] = []
+	const stop = (stopped: 'editable' | 'tab-captured', presses: number, at: Desc) => {
+		rec.step('tabTo', { re: String(re), reverse, found: false, stopped, presses, at, last: seen.slice(-10) })
+		return { found: false as const, presses, target: null, stopped }
+	}
+	let a = await active(page)
+	let stuck = 0
 	for (let i = 1; i <= max; i++) {
+		if (a?.editable) return stop('editable', i - 1, a)
 		await page.keyboard.press(reverse ? 'Shift+Tab' : 'Tab')
-		const a = await active(page)
+		const next = await active(page)
+		stuck = next?.eid !== undefined && next.eid === a?.eid ? stuck + 1 : 0
+		a = next
 		seen.push(a?.name)
 		if (a?.name && re.test(a.name)) {
 			rec.step('tabTo', { re: String(re), reverse, found: true, presses: i, target: a })
 			return { found: true as const, presses: i, target: a }
 		}
+		if (stuck >= 2) return stop('tab-captured', i, a)
 	}
 	rec.step('tabTo', { re: String(re), reverse, found: false, presses: max, last: seen.slice(-10) })
-	return { found: false as const, presses: max, target: null }
+	return { found: false as const, presses: max, target: null, stopped: undefined }
 }
 
 /** Press Tab or Shift+Tab n times and return the focused element after each press. */
