@@ -1,6 +1,6 @@
 # Spike state
 
-Plan **R5** (simplified; L1 corrected in step 1.3) · Updated 2026-11-30 · Last commit `0a449e6` (R5 and step 1.2, by the owner) · **Uncommitted:** step 1.3 and the L1 correction
+Plan **R5** (simplified; L1 corrected in step 1.3) · Updated 2026-11-30 · Last commit `1eb4e4e` (step 1.3, by the owner) · **Uncommitted:** step 1.4 (`tests/fm/lead-a.spec.ts`, plan and state updates)
 
 Each session: read [plan.md](plan.md), then this file. The R1–R4 plan and the long version of this file are in commit `7420318`.
 
@@ -10,19 +10,24 @@ Each session: read [plan.md](plan.md), then this file. The R1–R4 plan and the 
 - [x] 1.1 Phase 2b committed (`7420318`)
 - [x] 1.2 nc35 restored; the exit check compares contents and mtimes; `tabTo` guard (self-test passes in Chromium and Firefox)
 - [x] 1.3 `arrowTo` (now in `harness.ts`) waits for the open menu. The tracer records the active row and the route as events and at checkpoints. New harness check `tests/selftest/arrowto.spec.ts`: 6/6 runs pass in Chromium and Firefox (menu open after 112 to 208 ms, no early ArrowDown, nothing activated), fixtures unchanged. The Phase 2b probe is now `test.skip`.
-- [ ] 1.4 First FM-06a Cancel run (Space on "Delete"), on a committed tree
+- [x] 1.4 First lead-A run (35, Chromium). Harness commit `1eb4e4e` plus the uncommitted `tests/fm/lead-a.spec.ts`; the content hash in each run matches the tree once that file is committed unchanged.
+  - **FM-06a r01, BLOCKED (premise wrong).** The deletion warning is off by default (`show_dialog_deletion` default `false`). Space on "Delete file" deleted charlie.txt at once with no dialog, and focus fell to `body`. The folder was reset afterwards. That spec was replaced by `lead-a.spec.ts`.
+  - **FM-08 close-button-middle r01: A-return-focus FAIL (1 of 1, not yet a verdict).** After the picker's Close button, focus was on `body`, while the row's Actions button still existed. Trace: Space +0; picker added +126 ms (focus still on the menu item); menu item removed, focus on `body` +201 ms; picker trap active and focus in its filter field +417 ms. Fixtures unchanged.
+  - **FM-08 escape-middle r01: BLOCKED.** Escape did not close the picker (lead L2). A first run that misclassified the still-open dialog as INCONCLUSIVE is in `results/superseded/fm08-escape-r01-dialog-open-misclassified/`.
+  - **Vue 3 detection settled for `spawnDialog`:** the picker is Vue 3.5.45 (nested copy), detected through `__vue_app__` on its mount container.
 - [ ] 1.5 Duplicate pre-check for A and L1, then the decision
 - [ ] 2 Reproduce on 35 with Chromium
 - [ ] 3 Confirm on 33, 34 and 35 in Chromium and Firefox; root cause; full duplicate search
 - [ ] 4 Report
 
-Tool calls under R5 so far: about 55 (1.1 and 1.2 with the plan rewrite and the repair: about 33; 1.3 with the L1 correction: about 22). The 60-call estimate is spent. Steps 1.4 to 4 will probably need about 40 more, which passes the 90-call stop line. **Owner decision needed:** raise the line, or cut Firefox from step 3.
+Tool calls under R5 so far: about 72 (1.1 and 1.2: about 33; 1.3: about 22; 1.4: about 17). The remaining steps will pass the 90-call stop line; see open question 1.
 
 ## Leads
 
 | Lead | Status | Evidence |
 |---|---|---|
-| **A.** Focus goes to `body` after a dialog opened from a row menu | Predicted from source. The NcActions half (`closeMenu(false)`) was re-checked in source on 2026-11-30. | [02b-inventory](notes/02b-inventory.md) §3 |
+| **A.** Focus goes to `body` after a dialog opened from a row menu | **Held in 1 of 1 run** (FM-08, Close button, 35, Chromium). The trace shows the mechanism: focus on `body` before the picker's trap activates. Not yet a verdict (10 runs needed). With defaults it applies to FM-08 only (see step 1.4). | [02b-inventory](notes/02b-inventory.md) §3, `results/raw/35/chromium/no-preference/FM-08/` |
+| **L2.** Escape does not close the Move or copy picker while focus is in its filter field (its initial focus) | Seen 2 of 2 (FM-08 escape runs). Not pursued under R5 rules; no classification registered. | `results/raw/35/chromium/no-preference/FM-08/escape-middle/` |
 | **L1.** Enter runs the active file's action instead of the focused control's | Seen in 2 of 2 probe runs: in r01 and r03, Enter on "Delete folder" opened `todo.txt`. Mechanism traced in source. **Corrected in 1.3:** arrows *inside* the open menu do not move the active row (6/6 harness runs; NcActions stops them). In Phase 2b the row was moved by ArrowDowns sent to the Actions button before the menu opened (r03: 4 presses, 4th row = `todo.txt`). The prediction was rewritten before any L1 run (plan.md). | `results/raw/35/chromium/no-preference/FM-05/vue3-detect/`, `results/selftest/35/*/no-preference/HARNESS/arrowto/` |
 
 Seen but not pursued (n = 2, no prediction): in the Viewer, the Text editor keeps Tab, and one Escape did not close the Viewer.
@@ -66,9 +71,13 @@ The notes stay as written; these points replace parts of them.
 - **Commits.** The agent's `git commit` is denied by the permission prompt, so the owner commits.
 - Patches due 2026-12-10 are not tested. Timings come from an arm64 Docker VM on macOS.
 
-## Open questions
+## Open questions (owner)
 
-None.
+1. **Budget.** About 70 calls are used under R5. Raise the 90-call stop line, or drop Firefox from step 3?
+2. **FM-06a.** Turn the deletion warning on for `focus` through the Files settings UI, recorded as a precondition and a deviation from defaults, so lead A can be tested on the delete confirmation too? Or drop FM-06a and test A on FM-08 only?
+3. **L2.** Leave it as a lead (the R5 rule), or register a classification for it (APG dialog: "Escape closes the dialog")?
+
+Also seen in step 1.4, not a lead (no dialog): with defaults, Delete in the row menu removes the row and focus falls to `body`.
 
 ## Recommendation inputs
 
