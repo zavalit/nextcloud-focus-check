@@ -1,6 +1,6 @@
 # Spike state
 
-Last updated: 2026-11-30 (Phase 2 done) · **Latest plan revision applied: R4** · Harness commit: **none**. The first local commit (C4) was declined by the permission prompt in this session; see "Open questions" · Harness content hash: **`6449f6f011ad…`** (`scripts/harness-version.mjs`)
+Last updated: 2026-11-30 (Phase 2b done, **awaiting the spike owner's review**) · **Latest plan revision applied: R4** · Harness commit: `4e18b5a` (Phase 2, made by the owner); **the Phase 2b commit was declined by the permission prompt** · Harness content hash: **`daad71a71575…`** (Phase 2b working tree; Phase 2 was `6449f6f011ad…`)
 
 **At the start of every session,** compare the plan revision in `plan.md` with the one above. If the plan is newer, read plan §12 first and do the catch-up tasks the current phase owns (plan §8).
 
@@ -12,8 +12,8 @@ The phases were renumbered in R3, so that discovery runs before confirmation. Pl
 |---|---|---|---|---|
 | 0 Desk check | **Done** | R1 | 31 (35) | [notes/00-desk-check.md](notes/00-desk-check.md) |
 | 1 Environment | **Done, gate passed** | R2 | 28 (35) | [notes/01-environment.md](notes/01-environment.md), [results/environment.json](results/environment.json), [results/runtime-gate.json](results/runtime-gate.json) |
-| 2 Catch-up, harness and FM-01 | **Done** (C4 partly: no commit) | R3 | ~40 (65) | [notes/02-harness.md](notes/02-harness.md), [results/matrix.md](results/matrix.md), [results/summary.json](results/summary.json) |
-| 2b Desk check for discovery (FM-05, C5), then review by the spike owner | **Next** | – | – (25) | – |
+| 2 Catch-up, harness and FM-01 | **Done** (C4 completed in 2b) | R3 | ~40 (65) | [notes/02-harness.md](notes/02-harness.md), [results/matrix.md](results/matrix.md), [results/summary.json](results/summary.json) |
+| 2b Desk check for discovery (FM-05, C5), then review by the spike owner | **Done, awaiting owner review** | R4 | 31 (25; +24 %, under the 50 % stop rule) | [notes/05-inventory.md](notes/05-inventory.md) |
 | 3 Check the Files settings predictions (35, Chromium) | Not started | – | – (30) | – |
 | 4 Control runs across versions and browsers | Not started | – | – (10) | – |
 | 5 Discovery A: deletion, account editing | Not started | – | – (35) | – |
@@ -30,8 +30,28 @@ These bring the outputs of completed phases up to plan R3. Details are in plan �
 | C1 | Phase 1 environment: `focus-admin` added to the hook and applied by a clean reinstall (`down -v`, `up`), then the Phase 1 exit check and gate re-run | Phase 2 | **Done.** The reinstall reproduced Phase 1 exactly. |
 | C2 | Phase 1 seed: `Projects/focus-fixtures/`, with a reset mode that also empties the trash | Phase 2 | **Done.** `seed-fixtures.mjs --reset` and the importable `resetDestructive()`; the exit check verifies the folder and the empty trash. |
 | C3 | Phase 1 gate: `focus-admin` login, the Accounts page, its own `storageState` | Phase 2 | **Done** on 3 versions × 2 browsers. The edit-account dialog exists on 34 and 35 only (Vue 2). |
-| C4 | Phase 1 `environment.json`: the harness version (D3). Exclude `docker/local-test.env` from git, make the first local commit, and record the commit hash and a content hash | Phase 2 | **Partly done.** The ignore rule, the placeholder example and the content hash are done. **The commit was declined by the permission prompt**, so `commit: null`. |
-| C5 | Phase 0 predictions for the discovery cases FM-06 to FM-11 | Phase 2b (FM-05), moved from Phase 5 in R4 | Open |
+| C4 | Phase 1 `environment.json`: the harness version (D3). Exclude `docker/local-test.env` from git, make the first local commit, and record the commit hash and a content hash | Phase 2 | **Done** (in Phase 2b). The owner made commit `4e18b5a`; `environment.json` now records it. |
+| C5 | Phase 0 predictions for the discovery cases FM-06 to FM-11 | Phase 2b (FM-05), moved from Phase 5 in R4 | **Done**, with the gaps listed under "Phase 2b results" |
+
+## Phase 2b results
+
+Details, cited source lines and every prediction: [notes/05-inventory.md](notes/05-inventory.md). Predictions (§1 to §4 there) were written from source **before** any dialog was opened in the browser.
+
+- **FM-05 inventory done.** All search patterns run at v35.0.3. Every hit is traced to a case or rejected with a reason; a few are marked "not traced (budget)". Surfaces, builds, components and versions are tabulated per case.
+- **C5 done.** FM-06, FM-07 (34, 35), FM-08, FM-09, FM-10 (35) and FM-11.1, 11.3, 11.5 have falsifiable predictions. **Gaps:** FM-07 is BLOCKED on 33 (no edit dialog; accounts are edited inline); FM-07 step 6, FM-11.2 (rename) and the FM-09 opening window are *open*; FM-10 on 33/34 and FM-11.4 (sidebar) are exploratory, with no prediction.
+- **Most promising (for the owner's go/no-go):**
+  - **Family A, P0, deterministic.** Files menu items use `close-after-click`, which closes the menu **without** returning focus, and the v9 dialogs record their return target only after the 250 ms fade. Prediction: focus ends on `body` after Cancel, Escape or confirm in FM-06a and after every outcome in FM-08 (APG FAIL, 10/10, all versions). One root cause, two surfaces.
+  - **Family B, timing.** Tab within about 250 ms of opening a v9 dialog (FM-06b, FM-09) escapes to the background and becomes the return target (APG FAIL, timing-dependent).
+  - **Family D, mixed stacks.** FM-07 (7.8.0 under 8.2.x) and FM-10 on 35 (7.8.0 with 8.2.4); mostly PASS predicted, with UX observations.
+- **Corrections to the plan** (not yet a revision; for the owner):
+  1. FM-10: unified search's own trap uses the legacy build's hoisted `focus-trap` **8.2.4**, and the date-range `NcModal` uses 7.8.0. It is a mixed focus-trap stack, not "the same library version". The own trap exists on **35 only**.
+  2. FM-06b: the Delete hotkey acts on the **active** row, set by arrow keys or the URL, not on the row with DOM focus. The case must use arrow keys first.
+  3. FM-06: the Delete hotkey **always** confirms (`deleteAction.ts` L59-L60), so the "warning off" variant only exists for the menu path.
+  4. FM-07 (D10): the prompt needs a login older than 30 minutes, and a correct password resets that clock. Every correct-password run costs a new 30-minute wait (3 runs ≥ 1.5 h), and the harness must not renew the `focus-admin` session during FM-07.
+  5. Row menus are `role="menu"`: Tab closes them, so `tabTo` cannot reach items; an `arrowTo` helper is needed (L2).
+- **Vue 3 detection settled.** Teleported v9 dialogs carry no `__vue__`, no `__vueParentComponent` and no Vue-app ancestor, but they do carry Vue 3.5 internal symbols (`_vod`, `_vtc`, `_enterCb`). `vueInfo` in the tracer now falls back to them (verified in r03 on the user-status dialog). Runtime detection gives the major version; the exact version comes from the lockfiles and licences.
+- **Incidental lead L1 (n = 2, unclassified).** Enter on the focused row-menu item "Delete folder" did **not** run it (nothing was deleted; the seed exit check passes on all three versions). It opened the Viewer for `todo.txt`, another file. A likely cause, untraced: `FileEntry.vue` L280's document-level Enter hotkey. A classification for it is proposed in the inventory, §5.
+- **Harness changes:** `tests/support/tracer.ts` (`vueInfo` fallback) and the new probe `tests/fm/fm05-vue3-detect.spec.ts`. Its last edit (an `st` → `st2` fix after r03 failed post-identification) has not been re-run.
 
 ## Phase 2 results
 
@@ -125,7 +145,12 @@ Details: [notes/02-harness.md](notes/02-harness.md).
 
 ## Open questions for the spike owner
 
-1. **D3 commit.** The first local commit was declined by the permission prompt in this session, as it was in Phase 1. Please either allow `git commit` for this project, or make the commit yourself from the project folder: `git add -A && git commit -m "Spike harness through Phase 2"`. `.gitignore` already excludes `docker/local-test.env`, `.auth/`, `results/raw/`, `results/logs/`, `results/selftest/` and `results/superseded/`. Until then, results are traceable through the content hash only.
+1. **Review the Phase 2b predictions** ([notes/05-inventory.md](notes/05-inventory.md)) before Phase 3 (plan §8 exit gate). Continue, stop, or change the plan?
+2. **Accept the corrections** listed under "Phase 2b results" as plan revision R5? They change FM-06, FM-07 and FM-10 as written.
+3. **Accept the proposed classification for L1** (inventory §5): Enter runs a different action while Space works → flagged UX; no key activates the item → WCAG 2.1.1 FAIL. It must be fixed before Phase 5 runs.
+4. **FM-07 time cost:** accept at least 1.5 h of session ageing for 3 runs of step 5 (and about 5 h if it is ever suspected), or cut step 5's repeats?
+5. **Order:** discovery now has a deterministic P0 lead (family A). Keep Phases 3 and 4 (Files settings controls) before Phase 5, or move Phase 5 first?
+6. **D3, Phase 2b commit.** The commit at this phase boundary was declined by the permission prompt. Please commit from the project folder: `git add -A && git commit -m "Phase 2b: discovery inventory and predictions"`. (The Phase 2 commit `4e18b5a` is resolved.)
 
 ## Risks
 
@@ -133,17 +158,13 @@ Details: [notes/02-harness.md](notes/02-harness.md).
 - Patches 33.0.12, 34.0.7 and 35.0.4 are due 2026-12-10. Keep the pinned versions and record the test dates (D6).
 - The timing results come from an arm64 Docker VM on macOS. Report this with any timing result.
 - Destructive cases (FM-06, FM-08) depend on the seed script fully resetting `Projects/focus-fixtures/` and the trash before every run. `resetDestructive()` throws if its exit check fails.
-- **Vue 3 runtime detection is unproven.** Vue 3 sets `__vueParentComponent` only in development or devtools builds. The tracer falls back to `__vue_app__`, but a teleported v9 NcModal may show `method: 'none'`. FM-05 must check this on a real Vue 3 dialog, and use the bundle licences and component chain as a fallback.
+- *Settled in 2b:* Vue 3 runtime detection (Vue 3 internal symbols, versions from the lockfiles).
+- **Row menus and keyboard activation.** Enter on a Files row-menu item may be intercepted (L1). FM-06a and FM-08 depend on activating menu items; build and check `arrowTo` and Space activation first.
 - **D4.** Stock Google Chrome (`channel: 'chrome'`) may not be installable in the arm64 Linux Playwright image. Check before Phase 7.
 
 ## Next action
 
-**Phase 2b: desk check for discovery** (plan §8; budget 25 tool calls). No discovery case is run yet.
-
-1. Run FM-05: search the v35.0.3 source for the patterns in plan §7.2, and trace each hit to a workflow reachable by `focus` or `focus-admin`.
-2. Do C5: give every case FM-06 to FM-11 a prediction with cited source lines, the shipped library version and a falsifying condition. The *from source, unverified* predictions in plan §7.2 are the starting point.
-3. Settle Vue 3 detection (see Risks): open the deletion confirmation through the normal UI, cancel it, and check what the tracer reports. Fix the detection, or fall back to the bundle licences and the component chain.
-4. Write `notes/05-inventory.md`, update this file, and **stop for the spike owner's review** before Phase 3.
+**Wait for the spike owner's review of Phase 2b** (open questions 1 to 5). Do not start Phase 3 before it.
 
 After the review, start Phase 3 on 35.0.3 with Chromium (plan §8; budget 30 tool calls):
 
@@ -165,9 +186,10 @@ Environment:
 
 ## Recommendation inputs
 
-See [notes/recommendation-inputs.md](notes/recommendation-inputs.md). It has 8 entries:
+See [notes/recommendation-inputs.md](notes/recommendation-inputs.md). It has 12 entries:
 
 - entries 1 and 4 are confirmed;
 - entries 2 and 3 are pending;
 - entries 5 (where focus goes depends on whether the invoker still exists) and 6 (logical focus versus DOM focus) were added in the plan revision and are pending;
-- entries 7 (focus outside a modal is normal while it is entering or leaving, so checks need lifecycle phases) and 8 (a precise definition of "the focused element was removed") were added in Phase 2 and are confirmed.
+- entries 7 (focus outside a modal is normal while it is entering or leaving, so checks need lifecycle phases) and 8 (a precise definition of "the focused element was removed") were added in Phase 2 and are confirmed;
+  - entries 9 and 10 (framework introspection cannot identify teleported dialogs; per-widget key semantics, such as arrows in menus) were added in Phase 2b and are confirmed; 11 (preconditions with a real-time cost) and 12 (a global hotkey acting on the active item, not the focused one) are pending.

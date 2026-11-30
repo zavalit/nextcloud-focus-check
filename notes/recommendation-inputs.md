@@ -83,3 +83,10 @@ The correct test is whether the element still held focus when it was removed. Th
 Phase 8 question: how should UJG or Journey Mesh define "focus lost because the focused element was removed" (H6 and H7, and the removed-invoker rule in FM-06 and FM-08), so that it can be observed without false positives from re-renders during a focus handover?
 
 Source: [02-harness.md](02-harness.md), "Corrections made while building".
+
+## Phase 2b additions (2026-11-30)
+
+9. **Surface identity cannot rely on framework introspection.** *Confirmed (Phase 2b probe).* Production Vue 3 dialogs teleported to `body` expose no component or app reference. Only undocumented internal symbols reveal the framework, and the exact version is not recoverable at runtime. Journey Mesh and UJG Observability should recognise surfaces by DOM and accessibility contracts, and treat framework and version as build metadata.
+10. **Movement keys depend on the widget.** *Confirmed (Phase 2b probe).* In a `role="menu"` the arrow keys move between items, and Tab leaves and closes the menu. A Tab-only "reach this control" step cannot express menu navigation. UJG Operability `MoveStep` chains need a per-widget move kind (arrows versus sequential Tab), and a journey must say which one a transition uses.
+11. **Preconditions can cost real time.** *Pending (FM-07).* Password confirmation appears only if the last login or confirmation is older than 30 minutes, and a success resets that clock. A journey state that depends on elapsed session time needs an explicit, time-based precondition, and test planning needs its cost.
+12. **The "active item" is not always the focused element.** *Pending (FM-06b, lead L1).* Files' Delete and Enter hotkeys act on the store's active row, set by arrow keys or the URL, not on the row with DOM focus. This logical selection is separate from DOM focus without using `aria-activedescendant`. Focus modelling needs a third notion beyond DOM focus and the active descendant.

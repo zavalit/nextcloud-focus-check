@@ -425,7 +425,7 @@ Run FM-05 (§7.2), together with catch-up task C5:
 - **Vue 3 detection.** Settle the Phase 2 risk that the tracer may not detect Vue 3 dialogs. Open one real Vue 3 dialog through the normal UI, for example the deletion confirmation followed by Cancel. Check what the tracer reports, then either fix the detection or fall back to the bundle licences and the component chain.
 - **No discovery case runs yet.** Use the browser only to open and identify dialogs.
 
-Write everything in `notes/05-inventory.md`.
+Write everything in `notes/02b-inventory.md`.
 
 Exit:
 
@@ -456,7 +456,7 @@ Exit: `results/matrix.md` has every Files settings cell classified.
 
 ### Phase 5: Discovery A (FM-06, FM-07)
 
-FM-05 and C5 were done in Phase 2b. Start from the predictions in `notes/05-inventory.md`.
+FM-05 and C5 were done in Phase 2b. Start from the predictions in `notes/02b-inventory.md`.
 
 Run FM-06 and FM-07 on 35.0.3 with Chromium. Promote anything suspected to all relevant versions and both browsers. Re-run every suspected failure 10 times.
 

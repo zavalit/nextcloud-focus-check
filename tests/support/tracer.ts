@@ -95,7 +95,7 @@ export function tracer() {
 	// Vue ownership. Vue 2 sets __vue__ on component root elements. Vue 3 sets __vueParentComponent only
 	// in dev/devtools builds, but always sets __vue_app__ on the mount container; teleported content
 	// (Vue 3 NcModal) may have neither, which is recorded as method 'none'.
-	const vueInfo = (el: any) => {
+	const vueInfoBase = (el: any) => {
 		const out: any = { vue2: false, vue3: false, version: null, method: 'none', chain: [] }
 		for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
 			if (n.__vue__) {
@@ -190,6 +190,28 @@ export function tracer() {
 	window.addEventListener('unhandledrejection', (e: any) => {
 		push('page-error', { message: 'unhandledrejection: ' + String(e.reason?.stack ?? e.reason?.message ?? e.reason).slice(0, 300) })
 	})
+
+	// Phase 2b: Vue 3 production builds set neither __vueParentComponent nor a Vue-app ancestor on a
+	// teleported NcModal (seen on #user_status-dialog, 35.0.3). Vue 3.5 does set internal Symbol keys
+	// (_vod for v-show, _vtc/_enterCb/_leaveCb for transitions, _vei for listeners); Vue 2.7 uses string
+	// keys (__vOriginalDisplay, _enterCb). The element's own Vue 3 symbols win over a Vue 2 ancestor,
+	// because a Vue 3 app can be mounted inside Vue 2 DOM (user status menu entry). The version is then
+	// unknown at runtime and comes from the lockfile and bundle licences.
+	const V3_SYMS = ['_vod', '_vtc', '_vei', '_enterCb', '_leaveCb']
+	const v3syms = (n: any) => Object.getOwnPropertySymbols(n).map((x) => x.description).filter((x) => V3_SYMS.includes(x as string))
+	const vueInfo = (el: any) => {
+		const out = vueInfoBase(el)
+		if (out.method === '__vue__' || out.method.startsWith('__vueParentComponent') || out.method.startsWith('__vue_app__')) return out
+		for (let n: any = el; n && n !== document.documentElement; n = n.parentElement) {
+			const hit = v3syms(n)
+			if (hit.length) {
+				return { ...out, vue2: false, vue3: true, version: null, versionSource: 'lockfile/bundle licence',
+					method: `vue3-symbols (${hit.join(',')})${n === el ? '' : ' (ancestor)'}`, shadowedVue2Ancestor: out.vue2 || undefined }
+			}
+			if (n.__vue__) break
+		}
+		return out
+	}
 
 	// ---- dialog lifecycle (MutationObserver) ---------------------------------------------
 	const known = new Map<any, any>() // dialog element -> brief descriptor at insertion

@@ -1,10 +1,10 @@
 {
   "generatedAt": "2026-11-30T10:12:17.225Z",
   "harness": {
-    "commit": null,
+    "commit": "4e18b5a7a7b81d7457fad7639da5c318d93e8617",
     "contentHash": {
-      "sha256": "6449f6f011ad5c4d96e7350e957d0e5a246c8ca3c27bcdfdf8903533c8acd1dc",
-      "files": 23,
+      "sha256": "daad71a71575f57574ebe48e66cf64d3c8c5e05a22111bfc4f6da431c2a2f449",
+      "files": 24,
       "method": "sha256 over sorted lines \"path\\0sha256(content)\\n\" for docker/ fixtures/ scripts/ tests/, excluding docker/local-test.env and .DS_Store"
     },
     "dirtyHarnessFiles": [
@@ -13,7 +13,12 @@
       "?? scripts/",
       "?? tests/"
     ],
-    "localTestEnvTracked": false
+    "localTestEnvTracked": false,
+    "commitNote": "4e18b5a = Phase 2 harness (owner commit). Phase 2b changed tests/support/tracer.ts and added tests/fm/fm05-vue3-detect.spec.ts; NOT yet committed (the commit was declined by the permission prompt). contentHash is the Phase 2b working tree.",
+    "contentHashPhase2": {
+      "sha256": "6449f6f011ad5c4d96e7350e957d0e5a246c8ca3c27bcdfdf8903533c8acd1dc",
+      "files": 23
+    }
   },
   "host": {
     "os": "26.6.2 (25G83)",
