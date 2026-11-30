@@ -1,0 +1,85 @@
+# Recommendation inputs (for deliverable 7)
+
+This file collects observations that may become recommendations for UJG and Journey Mesh. Add entries as they come up during the spike. Phase 7 checks them against the UJG Operability module and journey-mesh PR #33, then condenses them into `report/recommendations.md`.
+
+Each entry is marked **confirmed** when browser evidence supports it, or **pending** while it depends only on the source code.
+
+## 1. Find the component version for each page from what is actually served (confirmed in Phase 0)
+
+The repository's root lockfile pointed to `@nextcloud/vue` 9.14.x. The Files app actually ships 8.42.0 from `build/frontend-legacy`. Vue 3 dialogs bundled inside the same page ship 9.x. One page can therefore contain two major versions of the same component library.
+
+A focus-management discovery skill needs to find the component version for each page or dialog from the code actually served or from the running page (for example `__vue__` versus `__vueParentComponent`), not from the repository root. Predictions derived from the wrong version are wrong.
+
+Source: [00-desk-check.md](00-desk-check.md), §2.
+
+## 2. An action that is briefly unavailable (pending, Phase 3)
+
+For about 300 ms after Escape, the Files settings button does nothing when activated, because the parent's "open" state is updated only after the closing animation. In user-journey terms, the transition still exists, but it cannot be triggered by keyboard during that time.
+
+Phase 7 question: can UJG Operability express a transition that is briefly unavailable after a related transition, and should Journey Mesh check for it?
+
+Source: [00-desk-check.md](00-desk-check.md), F7 and H2.
+
+## 3. Focus containment depends on state shared across the whole page (pending, Phase 6)
+
+All focus traps on a page are kept in one shared list (`window._nc_focus_trap`), used by components from different library versions. Whether one dialog behaves correctly can therefore depend on which other dialogs are open, and on which library version those dialogs use. Describing a single dialog's focus behaviour on its own may not be enough.
+
+Phase 7 question: does UJG or Journey Mesh need a way to describe nested or stacked surfaces, and which one owns keyboard input such as Escape?
+
+Source: [00-desk-check.md](00-desk-check.md), H5 lead 4.
+
+## 4. The Tab distance to the same control differs between versions (confirmed in Phase 1)
+
+From a fresh Files page load, "Files settings" is 26 Tab presses away on 33 and 35, and 24 on 34. Chromium and Firefox agree. The control, its name and its role are the same; only the surrounding page differs.
+
+A focus move recorded as "press Tab N times" therefore breaks across versions, even when nothing relevant to the journey changed. Recorded as "move focus forward until the control named X has focus", it survives.
+
+Phase 7 question: does UJG Operability describe sequential focus moves by their target (accessible name and role), with any count only informative? Journey Mesh would then need a bounded "move until" step that reports BLOCKED when the target is not reached.
+
+Source: [01-environment.md](01-environment.md), "Facts for later phases".
+
+## 5. Where focus goes depends on whether the invoking element still exists (pending, Phases 5–6)
+
+The APG dialog pattern returns focus to the invoking element, unless that element no longer exists; then focus goes to "another element that provides logical work flow". This happens routinely:
+
+- deleting or moving a file removes the row that opened the dialog;
+- a dialog opened from a menu item outlives the menu.
+
+In the source, user status sets an explicit return target only for the menu invocation, which is the case where the invoker disappears.
+
+So "focus returns to the invoker" is not a sufficient after-close check. A journey model needs to state whether the invoking element survives the transition, and if not, which destinations are acceptable.
+
+Phase 8 question: can UJG express a return-focus postcondition that depends on the invoking element surviving, with a set of acceptable destinations rather than a single one?
+
+Source: plan §4 (removed-invoker rule), FM-06, FM-08, FM-09.
+
+## 6. Logical focus can differ from DOM focus (pending, Phase 6)
+
+In unified search, DOM focus stays on the search input while the active result moves through `aria-activedescendant`. A check of DOM focus alone would miss where the user actually is.
+
+Phase 8 question: does UJG Operability need to distinguish DOM focus from the active descendant when it describes focus moves and their results?
+
+Source: [possible-directions.md](../possible-directions.md), second review (H10); FM-10.
+
+## 7. "Focus is outside the open modal" is normal while it opens and closes (confirmed in Phase 2)
+
+In every FM-01 run, focus is outside the open Files settings modal twice:
+
+- for about 40 ms after it opens, until `focus-trap`'s delayed initial focus runs;
+- for about 300 ms after it closes, because focus is already back on the invoker while the dialog fades out.
+
+Both are expected, and the pre-registered classification treats them as UX, not APG. A checker that asserts "focus is inside the open modal" without knowing the dialog's lifecycle phase (entering, stable or leaving) would report a failure on every dialog. The harness therefore records the phase with every `outside-modal` flag, and checks focus only once the dialog is stable (present, no transition classes, plus 50 ms).
+
+Phase 8 question: does UJG Operability or Journey Mesh model surface lifecycle phases (opening, open, closing) and a "stable" condition, so that focus postconditions apply to the open phase only?
+
+Source: [02-harness.md](02-harness.md), FM-01 baseline.
+
+## 8. "The focused element was removed" needs a precise definition (confirmed in Phase 2)
+
+On Nextcloud 35, tabbing through the header's unified search removes its "Close search" button through a Vue re-render. The re-render runs between `focusout` (whose `relatedTarget` is the next control) and `focusin`, a moment when `document.activeElement` is `body`. A detector that compares "was focused, now detached, `activeElement` is `body`" reports a focus loss the user never experiences.
+
+The correct test is whether the element still held focus when it was removed. That is, focus had not already been handed to another element (as seen in `focusout.relatedTarget`). Sampling `activeElement` alone during a transition is not enough.
+
+Phase 8 question: how should UJG or Journey Mesh define "focus lost because the focused element was removed" (H6 and H7, and the removed-invoker rule in FM-06 and FM-08), so that it can be observed without false positives from re-renders during a focus handover?
+
+Source: [02-harness.md](02-harness.md), "Corrections made while building".

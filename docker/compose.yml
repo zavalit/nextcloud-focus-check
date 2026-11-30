@@ -1,0 +1,74 @@
+# Nextcloud focus-management spike: three independent instances plus a pinned Playwright runner.
+#
+#   docker compose -f docker/compose.yml up -d --wait nc33 nc34 nc35
+#   docker compose -f docker/compose.yml run --rm playwright <command>
+#
+# Images are pinned by the index (multi-arch) digest that was actually pulled on 2026-11-30.
+# The tag is kept for readability only; Docker resolves the digest.
+# Credentials in local-test.env are throwaway values for these local instances, which bind to 127.0.0.1 only.
+
+name: nextcloud-focus-check
+
+x-nextcloud: &nextcloud
+  env_file: local-test.env
+  environment:
+    SQLITE_DATABASE: nextcloud
+    NEXTCLOUD_ADMIN_USER: admin
+    NEXTCLOUD_TRUSTED_DOMAINS: "localhost nc33 nc34 nc35"
+  restart: unless-stopped
+  healthcheck:
+    # Apache starts only after installation and the post-installation hooks have finished.
+    test: ["CMD-SHELL", "curl -fsS http://localhost/status.php | grep -q '\"installed\":true'"]
+    interval: 5s
+    timeout: 5s
+    retries: 6
+    start_period: 600s
+    start_interval: 5s
+
+services:
+  nc33:
+    <<: *nextcloud
+    image: nextcloud:33.0.11-apache@sha256:c62ca81aa5ba8db04e137f296031312cbfeb166a34311a94a730cedd7ee48906
+    ports: ["127.0.0.1:8033:80"]
+    volumes:
+      - nc33:/var/www/html
+      - ./hooks/post-installation:/docker-entrypoint-hooks.d/post-installation:ro
+
+  nc34:
+    <<: *nextcloud
+    image: nextcloud:34.0.6-apache@sha256:82f16a4729bf5246782960824d9a5a1d48d9aa0ad36beae2f42d3ad7c6843646
+    ports: ["127.0.0.1:8034:80"]
+    volumes:
+      - nc34:/var/www/html
+      - ./hooks/post-installation:/docker-entrypoint-hooks.d/post-installation:ro
+
+  nc35:
+    <<: *nextcloud
+    image: nextcloud:35.0.3-apache@sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42
+    ports: ["127.0.0.1:8035:80"]
+    volumes:
+      - nc35:/var/www/html
+      - ./hooks/post-installation:/docker-entrypoint-hooks.d/post-installation:ro
+
+  # Linux Playwright runner on the same network. Pinning the image pins the browser builds.
+  # Must match the exact @playwright/test version in package.json.
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+    profiles: [harness]
+    env_file: local-test.env
+    environment:
+      NC_URLS: "33=http://nc33,34=http://nc34,35=http://nc35"
+    working_dir: /work
+    volumes:
+      - ..:/work
+    ipc: host
+    init: true
+    depends_on:
+      nc33: { condition: service_healthy }
+      nc34: { condition: service_healthy }
+      nc35: { condition: service_healthy }
+
+volumes:
+  nc33:
+  nc34:
+  nc35:

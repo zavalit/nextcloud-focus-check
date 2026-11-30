@@ -1,0 +1,10 @@
+node_modules/
+.auth/
+test-results/
+playwright-report/
+results/raw/
+results/logs/
+.DS_Store
+docker/local-test.env
+results/superseded/
+results/selftest/

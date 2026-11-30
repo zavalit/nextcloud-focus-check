@@ -1,0 +1,17 @@
+{
+  "name": "nextcloud-focus-check",
+  "private": true,
+  "type": "module",
+  "description": "Spike harness: keyboard focus management in vanilla Nextcloud Server 33, 34 and 35",
+  "scripts": {
+    "up": "docker compose -f docker/compose.yml up -d --wait nc33 nc34 nc35",
+    "seed": "node scripts/seed-fixtures.mjs",
+    "gate": "docker compose -f docker/compose.yml run --rm playwright sh -c 'npm ci --no-audit --no-fund && node tests/phase1/landing-and-gate.mjs'",
+    "versions": "node scripts/versions.mjs",
+    "pw": "docker compose -f docker/compose.yml run --rm -e VERSIONS -e BROWSERS -e MOTIONS playwright npx playwright test -c tests/playwright.config.ts",
+    "summarize": "node scripts/summarize.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

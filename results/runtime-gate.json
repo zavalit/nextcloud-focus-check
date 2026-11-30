@@ -1,0 +1,1344 @@
+{
+  "generatedAt": "2026-11-30T09:57:40.586Z",
+  "playwright": "1.65.1",
+  "browsers": {
+    "chromium": "159.0.8154.6",
+    "firefox": "159.0"
+  },
+  "contextOptions": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "colorScheme": "light",
+    "reducedMotion": "no-preference"
+  },
+  "runs": [
+    {
+      "version": "33",
+      "browser": "chromium",
+      "base": "http://nc33",
+      "postLoginPath": "/apps/dashboard/",
+      "landing": {
+        "path": "/apps/files/files",
+        "fileNames": [
+          "Projects",
+          "Reports",
+          "readme.txt",
+          "todo.txt"
+        ],
+        "visibleDialogs": [],
+        "hiddenDialogCount": 0,
+        "trapStack": 0,
+        "activeElement": {
+          "tag": "body",
+          "id": "body-user",
+          "role": null,
+          "name": "",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "html.ng-csp > body#body-user"
+        },
+        "ok": true
+      },
+      "gate": {
+        "tabTo": {
+          "found": true,
+          "presses": 26,
+          "target": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-mzsjs.app-navigation-entry-wrapper > div.app-navigation-entry.app-navigation-entry--legacy > a.app-navigation-entry-link"
+          }
+        },
+        "stable": {
+          "stable": true,
+          "ms": 328
+        },
+        "dialogs": [
+          {
+            "visible": true,
+            "cls": "modal-mask dialog__modal app-settings app-settings--legacy",
+            "tag": "div",
+            "id": null,
+            "role": "dialog",
+            "name": "Files settings",
+            "tabindex": "-1",
+            "inDialog": true,
+            "path": "html.ng-csp > body#body-user > div.modal-mask.dialog__modal",
+            "vue": {
+              "vue2": true,
+              "vue3": false,
+              "version": "2.7.16",
+              "chain": [
+                "transition",
+                "NcModal",
+                "NcDialog",
+                "NcAppSettingsDialog",
+                "FilesAppSettings",
+                "NcAppNavigation",
+                "FilesNavigation",
+                "NcContent"
+              ]
+            }
+          }
+        ],
+        "trapStack": 1,
+        "initialFocus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "name": "General",
+          "tabindex": "0",
+          "inDialog": true,
+          "path": "nav.dialog__navigation.app-settings__navigation > ul.navigation-list > li > a.navigation-list__link.navigation-list__link--active"
+        },
+        "navLinks": [
+          {
+            "name": "General",
+            "ariaCurrent": "true",
+            "cls": "navigation-list__link navigation-list__link--active"
+          },
+          {
+            "name": "Appearance",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Additional settings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Warnings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "WebDAV",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Keyboard shortcuts",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          }
+        ],
+        "maskVue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        },
+        "ok": true,
+        "afterEscape": {
+          "focus": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-mzsjs.app-navigation-entry-wrapper > div.app-navigation-entry.app-navigation-entry--legacy > a.app-navigation-entry-link"
+          },
+          "dialogsLeft": 0
+        }
+      },
+      "pageErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: [ERROR] core: Failed to load user status {app: core, uid: focus, level: 2, error: AxiosError: Request failed with status code 404\n    at i (http://nc33/dist/core-common.js?v=0d4533f…}"
+      ]
+    },
+    {
+      "version": "34",
+      "browser": "chromium",
+      "base": "http://nc34",
+      "postLoginPath": "/apps/dashboard/",
+      "landing": {
+        "path": "/apps/files/files",
+        "fileNames": [
+          "Projects",
+          "Reports",
+          "readme.txt",
+          "todo.txt"
+        ],
+        "visibleDialogs": [],
+        "hiddenDialogCount": 0,
+        "trapStack": 0,
+        "activeElement": {
+          "tag": "body",
+          "id": "body-user",
+          "role": null,
+          "name": "",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "html.ng-csp > body#body-user"
+        },
+        "ok": true
+      },
+      "gate": {
+        "tabTo": {
+          "found": true,
+          "presses": 24,
+          "target": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-hyrgx.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          }
+        },
+        "stable": {
+          "stable": true,
+          "ms": 332
+        },
+        "dialogs": [
+          {
+            "visible": true,
+            "cls": "modal-mask dialog__modal app-settings",
+            "tag": "div",
+            "id": null,
+            "role": "dialog",
+            "name": "Files settings",
+            "tabindex": "-1",
+            "inDialog": true,
+            "path": "html.ng-csp > body#body-user > div.modal-mask.dialog__modal",
+            "vue": {
+              "vue2": true,
+              "vue3": false,
+              "version": "2.7.16",
+              "chain": [
+                "transition",
+                "NcModal",
+                "NcDialog",
+                "NcAppSettingsDialog",
+                "FilesAppSettings",
+                "NcAppNavigation",
+                "FilesNavigation",
+                "NcContent"
+              ]
+            }
+          }
+        ],
+        "trapStack": 1,
+        "initialFocus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "name": "General",
+          "tabindex": "0",
+          "inDialog": true,
+          "path": "nav.dialog__navigation.app-settings__navigation > ul.navigation-list > li > a.navigation-list__link.navigation-list__link--active"
+        },
+        "navLinks": [
+          {
+            "name": "General",
+            "ariaCurrent": "true",
+            "cls": "navigation-list__link navigation-list__link--active"
+          },
+          {
+            "name": "Appearance",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Additional settings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Warnings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "WebDAV",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Keyboard shortcuts",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          }
+        ],
+        "maskVue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        },
+        "ok": true,
+        "afterEscape": {
+          "focus": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-hyrgx.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          },
+          "dialogsLeft": 0
+        }
+      },
+      "pageErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: [ERROR] core: Failed to load user status {app: core, uid: focus, level: 2, error: AxiosError: Request failed with status code 404\n    at i (http://nc34/dist/core-common.js?v=d79d2b5…}"
+      ]
+    },
+    {
+      "version": "35",
+      "browser": "chromium",
+      "base": "http://nc35",
+      "postLoginPath": "/apps/dashboard/",
+      "landing": {
+        "path": "/apps/files/files",
+        "fileNames": [
+          "Projects",
+          "Reports",
+          "readme.txt",
+          "todo.txt"
+        ],
+        "visibleDialogs": [],
+        "hiddenDialogCount": 0,
+        "trapStack": 0,
+        "activeElement": {
+          "tag": "body",
+          "id": "body-user",
+          "role": null,
+          "name": "",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "html.ng-csp > body#body-user"
+        },
+        "ok": true
+      },
+      "gate": {
+        "tabTo": {
+          "found": true,
+          "presses": 26,
+          "target": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-lalif.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          }
+        },
+        "stable": {
+          "stable": true,
+          "ms": 321
+        },
+        "dialogs": [
+          {
+            "visible": true,
+            "cls": "modal-mask dialog__modal app-settings",
+            "tag": "div",
+            "id": null,
+            "role": "dialog",
+            "name": "Files settings",
+            "tabindex": "-1",
+            "inDialog": true,
+            "path": "html.ng-csp > body#body-user > div.modal-mask.dialog__modal",
+            "vue": {
+              "vue2": true,
+              "vue3": false,
+              "version": "2.7.16",
+              "chain": [
+                "transition",
+                "NcModal",
+                "NcDialog",
+                "NcAppSettingsDialog",
+                "FilesAppSettings",
+                "NcAppNavigation",
+                "FilesNavigation",
+                "NcContent"
+              ]
+            }
+          }
+        ],
+        "trapStack": 1,
+        "initialFocus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "name": "General",
+          "tabindex": "0",
+          "inDialog": true,
+          "path": "nav.dialog__navigation.app-settings__navigation > ul.navigation-list > li > a.navigation-list__link.navigation-list__link--active"
+        },
+        "navLinks": [
+          {
+            "name": "General",
+            "ariaCurrent": "true",
+            "cls": "navigation-list__link navigation-list__link--active"
+          },
+          {
+            "name": "Appearance",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Additional settings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Warnings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "WebDAV",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Keyboard shortcuts",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          }
+        ],
+        "maskVue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        },
+        "ok": true,
+        "afterEscape": {
+          "focus": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-lalif.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          },
+          "dialogsLeft": 0
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "version": "33",
+      "browser": "firefox",
+      "base": "http://nc33",
+      "postLoginPath": "/apps/dashboard/",
+      "landing": {
+        "path": "/apps/files/files",
+        "fileNames": [
+          "Projects",
+          "Reports",
+          "readme.txt",
+          "todo.txt"
+        ],
+        "visibleDialogs": [],
+        "hiddenDialogCount": 0,
+        "trapStack": 0,
+        "activeElement": {
+          "tag": "body",
+          "id": "body-user",
+          "role": null,
+          "name": "",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "html.ng-csp > body#body-user"
+        },
+        "ok": true
+      },
+      "gate": {
+        "tabTo": {
+          "found": true,
+          "presses": 26,
+          "target": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-xywlk.app-navigation-entry-wrapper > div.app-navigation-entry.app-navigation-entry--legacy > a.app-navigation-entry-link"
+          }
+        },
+        "stable": {
+          "stable": true,
+          "ms": 324
+        },
+        "dialogs": [
+          {
+            "visible": true,
+            "cls": "modal-mask dialog__modal app-settings app-settings--legacy",
+            "tag": "div",
+            "id": null,
+            "role": "dialog",
+            "name": "Files settings",
+            "tabindex": "-1",
+            "inDialog": true,
+            "path": "html.ng-csp > body#body-user > div.modal-mask.dialog__modal",
+            "vue": {
+              "vue2": true,
+              "vue3": false,
+              "version": "2.7.16",
+              "chain": [
+                "transition",
+                "NcModal",
+                "NcDialog",
+                "NcAppSettingsDialog",
+                "FilesAppSettings",
+                "NcAppNavigation",
+                "FilesNavigation",
+                "NcContent"
+              ]
+            }
+          }
+        ],
+        "trapStack": 1,
+        "initialFocus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "name": "General",
+          "tabindex": "0",
+          "inDialog": true,
+          "path": "nav.dialog__navigation.app-settings__navigation > ul.navigation-list > li > a.navigation-list__link.navigation-list__link--active"
+        },
+        "navLinks": [
+          {
+            "name": "General",
+            "ariaCurrent": "true",
+            "cls": "navigation-list__link navigation-list__link--active"
+          },
+          {
+            "name": "Appearance",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Additional settings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Warnings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "WebDAV",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Keyboard shortcuts",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          }
+        ],
+        "maskVue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        },
+        "ok": true,
+        "afterEscape": {
+          "focus": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-xywlk.app-navigation-entry-wrapper > div.app-navigation-entry.app-navigation-entry--legacy > a.app-navigation-entry-link"
+          },
+          "dialogsLeft": 0
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "version": "34",
+      "browser": "firefox",
+      "base": "http://nc34",
+      "postLoginPath": "/apps/dashboard/",
+      "landing": {
+        "path": "/apps/files/files",
+        "fileNames": [
+          "Projects",
+          "Reports",
+          "readme.txt",
+          "todo.txt"
+        ],
+        "visibleDialogs": [],
+        "hiddenDialogCount": 0,
+        "trapStack": 0,
+        "activeElement": {
+          "tag": "body",
+          "id": "body-user",
+          "role": null,
+          "name": "",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "html.ng-csp > body#body-user"
+        },
+        "ok": true
+      },
+      "gate": {
+        "tabTo": {
+          "found": true,
+          "presses": 24,
+          "target": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-qzbjy.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          }
+        },
+        "stable": {
+          "stable": true,
+          "ms": 330
+        },
+        "dialogs": [
+          {
+            "visible": true,
+            "cls": "modal-mask dialog__modal app-settings",
+            "tag": "div",
+            "id": null,
+            "role": "dialog",
+            "name": "Files settings",
+            "tabindex": "-1",
+            "inDialog": true,
+            "path": "html.ng-csp > body#body-user > div.modal-mask.dialog__modal",
+            "vue": {
+              "vue2": true,
+              "vue3": false,
+              "version": "2.7.16",
+              "chain": [
+                "transition",
+                "NcModal",
+                "NcDialog",
+                "NcAppSettingsDialog",
+                "FilesAppSettings",
+                "NcAppNavigation",
+                "FilesNavigation",
+                "NcContent"
+              ]
+            }
+          }
+        ],
+        "trapStack": 1,
+        "initialFocus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "name": "General",
+          "tabindex": "0",
+          "inDialog": true,
+          "path": "nav.dialog__navigation.app-settings__navigation > ul.navigation-list > li > a.navigation-list__link.navigation-list__link--active"
+        },
+        "navLinks": [
+          {
+            "name": "General",
+            "ariaCurrent": "true",
+            "cls": "navigation-list__link navigation-list__link--active"
+          },
+          {
+            "name": "Appearance",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Additional settings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Warnings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "WebDAV",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Keyboard shortcuts",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          }
+        ],
+        "maskVue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        },
+        "ok": true,
+        "afterEscape": {
+          "focus": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-qzbjy.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          },
+          "dialogsLeft": 0
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "version": "35",
+      "browser": "firefox",
+      "base": "http://nc35",
+      "postLoginPath": "/apps/dashboard/",
+      "landing": {
+        "path": "/apps/files/files",
+        "fileNames": [
+          "Projects",
+          "Reports",
+          "readme.txt",
+          "todo.txt"
+        ],
+        "visibleDialogs": [],
+        "hiddenDialogCount": 0,
+        "trapStack": 0,
+        "activeElement": {
+          "tag": "body",
+          "id": "body-user",
+          "role": null,
+          "name": "",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "html.ng-csp > body#body-user"
+        },
+        "ok": true
+      },
+      "gate": {
+        "tabTo": {
+          "found": true,
+          "presses": 26,
+          "target": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-xayrk.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          }
+        },
+        "stable": {
+          "stable": true,
+          "ms": 321
+        },
+        "dialogs": [
+          {
+            "visible": true,
+            "cls": "modal-mask dialog__modal app-settings",
+            "tag": "div",
+            "id": null,
+            "role": "dialog",
+            "name": "Files settings",
+            "tabindex": "-1",
+            "inDialog": true,
+            "path": "html.ng-csp > body#body-user > div.modal-mask.dialog__modal",
+            "vue": {
+              "vue2": true,
+              "vue3": false,
+              "version": "2.7.16",
+              "chain": [
+                "transition",
+                "NcModal",
+                "NcDialog",
+                "NcAppSettingsDialog",
+                "FilesAppSettings",
+                "NcAppNavigation",
+                "FilesNavigation",
+                "NcContent"
+              ]
+            }
+          }
+        ],
+        "trapStack": 1,
+        "initialFocus": {
+          "tag": "a",
+          "id": null,
+          "role": null,
+          "name": "General",
+          "tabindex": "0",
+          "inDialog": true,
+          "path": "nav.dialog__navigation.app-settings__navigation > ul.navigation-list > li > a.navigation-list__link.navigation-list__link--active"
+        },
+        "navLinks": [
+          {
+            "name": "General",
+            "ariaCurrent": "true",
+            "cls": "navigation-list__link navigation-list__link--active"
+          },
+          {
+            "name": "Appearance",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Additional settings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Warnings",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "WebDAV",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          },
+          {
+            "name": "Keyboard shortcuts",
+            "ariaCurrent": "false",
+            "cls": "navigation-list__link"
+          }
+        ],
+        "maskVue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        },
+        "ok": true,
+        "afterEscape": {
+          "focus": {
+            "tag": "a",
+            "id": null,
+            "role": null,
+            "name": "Files settings",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "ul.app-navigation-entry__settings > li#app-navigation-item-xayrk.app-navigation-entry-wrapper > div.app-navigation-entry > a.app-navigation-entry-link"
+          },
+          "dialogsLeft": 0
+        }
+      },
+      "pageErrors": []
+    }
+  ],
+  "adminRuns": [
+    {
+      "version": "33",
+      "browser": "chromium",
+      "base": "http://nc33",
+      "account": "focus-admin",
+      "postLoginPath": "/apps/dashboard/",
+      "accounts": {
+        "path": "/settings/users",
+        "title": "All accounts - settings - Nextcloud",
+        "rowsVisible": {
+          "focus": true,
+          "focus-admin": true
+        },
+        "visibleDialogs": 0,
+        "trapStack": 0,
+        "ok": true
+      },
+      "editDialog": {
+        "expected": false,
+        "toggle": {
+          "found": true,
+          "presses": 22,
+          "target": {
+            "tag": "button",
+            "id": "trigger-menu-yzggu",
+            "role": null,
+            "name": "Toggle account actions menu",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "div.action-items.action-item--tertiary > div.action-item > div.v-popper.v-popper--theme-nc-popover-8 > button#trigger-menu-yzggu.button-vue.button-vue--size-normal"
+          }
+        },
+        "menuFocus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "name": "Edit",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "tr.user-list__row > td.row__cell.row__cell--actions > div.action-items.action-item--tertiary > button.button-vue.button-vue--size-normal"
+        },
+        "exists": false,
+        "dialog": null,
+        "visibleDialogsBefore": 0,
+        "visibleDialogsAfter": 0,
+        "focusAfterOpen": {
+          "tag": "input",
+          "id": "inputspozo",
+          "role": null,
+          "name": "Change display name",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "td.row__cell.row__cell--displayname > div.input-field.user-row-text-field > div.input-field__main-wrapper > input#inputspozo.input-field__input"
+        },
+        "trapStack": 0,
+        "matchesExpectation": true
+      },
+      "ok": true,
+      "pageErrors": []
+    },
+    {
+      "version": "34",
+      "browser": "chromium",
+      "base": "http://nc34",
+      "account": "focus-admin",
+      "postLoginPath": "/apps/dashboard/",
+      "accounts": {
+        "path": "/settings/users",
+        "title": "All accounts - settings - Nextcloud",
+        "rowsVisible": {
+          "focus": true,
+          "focus-admin": true
+        },
+        "visibleDialogs": 0,
+        "trapStack": 0,
+        "ok": true
+      },
+      "editDialog": {
+        "expected": true,
+        "toggle": {
+          "found": true,
+          "presses": 20,
+          "target": {
+            "tag": "button",
+            "id": "trigger-menu-aqzsz",
+            "role": null,
+            "name": "Toggle account actions menu",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "div.action-items.action-item--tertiary > div.action-item > div.v-popper.v-popper--theme-nc-popover-8 > button#trigger-menu-aqzsz.button-vue.button-vue--size-normal"
+          }
+        },
+        "menuFocus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "name": "Edit",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "tr.user-list__row > td.row__cell.row__cell--actions > div.action-items.action-item--tertiary > button.button-vue.button-vue--size-normal"
+        },
+        "exists": true,
+        "dialog": {
+          "name": "Edit account",
+          "role": "dialog",
+          "vue": {
+            "vue2": true,
+            "vue3": false,
+            "version": "2.7.16",
+            "chain": [
+              "transition",
+              "NcModal",
+              "NcDialog",
+              "EditUserDialog",
+              "Fragment",
+              "UserList",
+              "NcAppContent",
+              "NcContent"
+            ]
+          }
+        },
+        "visibleDialogsBefore": 0,
+        "visibleDialogsAfter": 1,
+        "focusAfterOpen": {
+          "tag": "input",
+          "id": "inputgbgeq",
+          "role": null,
+          "name": "Display name",
+          "tabindex": null,
+          "inDialog": true,
+          "path": "div.user-form-fields > div.input-field.user-form-fields__item > div.input-field__main-wrapper > input#inputgbgeq.input-field__input"
+        },
+        "trapStack": 1,
+        "matchesExpectation": true
+      },
+      "ok": true,
+      "pageErrors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "console: [ERROR] core: Failed to load user status {app: core, uid: focus-admin, level: 2, error: AxiosError: Request failed with status code 404\n    at i (http://nc34/dist/core-common.js?v=d79d2b5…}"
+      ]
+    },
+    {
+      "version": "35",
+      "browser": "chromium",
+      "base": "http://nc35",
+      "account": "focus-admin",
+      "postLoginPath": "/apps/dashboard/",
+      "accounts": {
+        "path": "/settings/users",
+        "title": "All accounts - settings - Nextcloud",
+        "rowsVisible": {
+          "focus": true,
+          "focus-admin": true
+        },
+        "visibleDialogs": 0,
+        "trapStack": 0,
+        "ok": true
+      },
+      "editDialog": {
+        "expected": true,
+        "toggle": {
+          "found": true,
+          "presses": 22,
+          "target": {
+            "tag": "button",
+            "id": "trigger-menu-sejhz",
+            "role": null,
+            "name": "Toggle account actions menu",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "div.action-items.action-item--tertiary > div.action-item > div.v-popper.v-popper--theme-nc-popover-8 > button#trigger-menu-sejhz.button-vue.button-vue--size-normal"
+          }
+        },
+        "menuFocus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "name": "Edit",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "tr.user-list__row > td.row__cell.row__cell--actions > div.action-items.action-item--tertiary > button.button-vue.button-vue--size-normal"
+        },
+        "exists": true,
+        "dialog": {
+          "name": "Edit account",
+          "role": "dialog",
+          "vue": {
+            "vue2": true,
+            "vue3": false,
+            "version": "2.7.16",
+            "chain": [
+              "transition",
+              "NcModal",
+              "NcDialog",
+              "EditUserDialog",
+              "Fragment",
+              "UserList",
+              "NcAppContent",
+              "NcContent"
+            ]
+          }
+        },
+        "visibleDialogsBefore": 0,
+        "visibleDialogsAfter": 1,
+        "focusAfterOpen": {
+          "tag": "input",
+          "id": "inputxjqma",
+          "role": null,
+          "name": "Display name",
+          "tabindex": null,
+          "inDialog": true,
+          "path": "div.user-form-fields > div.input-field.user-form-fields__item > div.input-field__main-wrapper > input#inputxjqma.input-field__input"
+        },
+        "trapStack": 1,
+        "matchesExpectation": true
+      },
+      "ok": true,
+      "pageErrors": []
+    },
+    {
+      "version": "33",
+      "browser": "firefox",
+      "base": "http://nc33",
+      "account": "focus-admin",
+      "postLoginPath": "/apps/dashboard/",
+      "accounts": {
+        "path": "/settings/users",
+        "title": "All accounts - settings - Nextcloud",
+        "rowsVisible": {
+          "focus": true,
+          "focus-admin": true
+        },
+        "visibleDialogs": 0,
+        "trapStack": 0,
+        "ok": true
+      },
+      "editDialog": {
+        "expected": false,
+        "toggle": {
+          "found": true,
+          "presses": 23,
+          "target": {
+            "tag": "button",
+            "id": "trigger-menu-tiizw",
+            "role": null,
+            "name": "Toggle account actions menu",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "div.action-items.action-item--tertiary > div.action-item > div.v-popper.v-popper--theme-nc-popover-8 > button#trigger-menu-tiizw.button-vue.button-vue--size-normal"
+          }
+        },
+        "menuFocus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "name": "Edit",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "tr.user-list__row > td.row__cell.row__cell--actions > div.action-items.action-item--tertiary > button.button-vue.button-vue--size-normal"
+        },
+        "exists": false,
+        "dialog": null,
+        "visibleDialogsBefore": 0,
+        "visibleDialogsAfter": 0,
+        "focusAfterOpen": {
+          "tag": "input",
+          "id": "inputkavgr",
+          "role": null,
+          "name": "Change display name",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "td.row__cell.row__cell--displayname > div.input-field.user-row-text-field > div.input-field__main-wrapper > input#inputkavgr.input-field__input"
+        },
+        "trapStack": 0,
+        "matchesExpectation": true
+      },
+      "ok": true,
+      "pageErrors": []
+    },
+    {
+      "version": "34",
+      "browser": "firefox",
+      "base": "http://nc34",
+      "account": "focus-admin",
+      "postLoginPath": "/apps/dashboard/",
+      "accounts": {
+        "path": "/settings/users",
+        "title": "All accounts - settings - Nextcloud",
+        "rowsVisible": {
+          "focus": true,
+          "focus-admin": true
+        },
+        "visibleDialogs": 0,
+        "trapStack": 0,
+        "ok": true
+      },
+      "editDialog": {
+        "expected": true,
+        "toggle": {
+          "found": true,
+          "presses": 21,
+          "target": {
+            "tag": "button",
+            "id": "trigger-menu-erzzr",
+            "role": null,
+            "name": "Toggle account actions menu",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "div.action-items.action-item--tertiary > div.action-item > div.v-popper.v-popper--theme-nc-popover-8 > button#trigger-menu-erzzr.button-vue.button-vue--size-normal"
+          }
+        },
+        "menuFocus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "name": "Edit",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "tr.user-list__row > td.row__cell.row__cell--actions > div.action-items.action-item--tertiary > button.button-vue.button-vue--size-normal"
+        },
+        "exists": true,
+        "dialog": {
+          "name": "Edit account",
+          "role": "dialog",
+          "vue": {
+            "vue2": true,
+            "vue3": false,
+            "version": "2.7.16",
+            "chain": [
+              "transition",
+              "NcModal",
+              "NcDialog",
+              "EditUserDialog",
+              "Fragment",
+              "UserList",
+              "NcAppContent",
+              "NcContent"
+            ]
+          }
+        },
+        "visibleDialogsBefore": 0,
+        "visibleDialogsAfter": 1,
+        "focusAfterOpen": {
+          "tag": "input",
+          "id": "inputmjybs",
+          "role": null,
+          "name": "Display name",
+          "tabindex": null,
+          "inDialog": true,
+          "path": "div.user-form-fields > div.input-field.user-form-fields__item > div.input-field__main-wrapper > input#inputmjybs.input-field__input"
+        },
+        "trapStack": 1,
+        "matchesExpectation": true
+      },
+      "ok": true,
+      "pageErrors": []
+    },
+    {
+      "version": "35",
+      "browser": "firefox",
+      "base": "http://nc35",
+      "account": "focus-admin",
+      "postLoginPath": "/apps/dashboard/",
+      "accounts": {
+        "path": "/settings/users",
+        "title": "All accounts - settings - Nextcloud",
+        "rowsVisible": {
+          "focus": true,
+          "focus-admin": true
+        },
+        "visibleDialogs": 0,
+        "trapStack": 0,
+        "ok": true
+      },
+      "editDialog": {
+        "expected": true,
+        "toggle": {
+          "found": true,
+          "presses": 23,
+          "target": {
+            "tag": "button",
+            "id": "trigger-menu-gheec",
+            "role": null,
+            "name": "Toggle account actions menu",
+            "tabindex": null,
+            "inDialog": false,
+            "path": "div.action-items.action-item--tertiary > div.action-item > div.v-popper.v-popper--theme-nc-popover-8 > button#trigger-menu-gheec.button-vue.button-vue--size-normal"
+          }
+        },
+        "menuFocus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "name": "Edit",
+          "tabindex": null,
+          "inDialog": false,
+          "path": "tr.user-list__row > td.row__cell.row__cell--actions > div.action-items.action-item--tertiary > button.button-vue.button-vue--size-normal"
+        },
+        "exists": true,
+        "dialog": {
+          "name": "Edit account",
+          "role": "dialog",
+          "vue": {
+            "vue2": true,
+            "vue3": false,
+            "version": "2.7.16",
+            "chain": [
+              "transition",
+              "NcModal",
+              "NcDialog",
+              "EditUserDialog",
+              "Fragment",
+              "UserList",
+              "NcAppContent",
+              "NcContent"
+            ]
+          }
+        },
+        "visibleDialogsBefore": 0,
+        "visibleDialogsAfter": 1,
+        "focusAfterOpen": {
+          "tag": "input",
+          "id": "inputmooxy",
+          "role": null,
+          "name": "Display name",
+          "tabindex": null,
+          "inDialog": true,
+          "path": "div.user-form-fields > div.input-field.user-form-fields__item > div.input-field__main-wrapper > input#inputmooxy.input-field__input"
+        },
+        "trapStack": 1,
+        "matchesExpectation": true
+      },
+      "ok": true,
+      "pageErrors": []
+    }
+  ],
+  "identicalFileLists": true,
+  "landingOk": true,
+  "gateOk": true,
+  "adminGateOk": true
+}

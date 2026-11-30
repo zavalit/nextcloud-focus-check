@@ -1,0 +1,841 @@
+{
+  "generatedAt": "2026-11-30T10:12:17.225Z",
+  "harness": {
+    "commit": null,
+    "contentHash": {
+      "sha256": "6449f6f011ad5c4d96e7350e957d0e5a246c8ca3c27bcdfdf8903533c8acd1dc",
+      "files": 23,
+      "method": "sha256 over sorted lines \"path\\0sha256(content)\\n\" for docker/ fixtures/ scripts/ tests/, excluding docker/local-test.env and .DS_Store"
+    },
+    "dirtyHarnessFiles": [
+      "?? docker/",
+      "?? fixtures/",
+      "?? scripts/",
+      "?? tests/"
+    ],
+    "localTestEnvTracked": false
+  },
+  "host": {
+    "os": "26.6.2 (25G83)",
+    "arch": "arm64",
+    "docker": {
+      "version": "29.1.3",
+      "os": "linux",
+      "arch": "arm64",
+      "kernel": "6.12.54-linuxkit"
+    },
+    "dockerCompose": "2.40.3-desktop.1",
+    "node": "v22.23.5"
+  },
+  "instances": {
+    "nc33": {
+      "tag": "v33.0.11",
+      "configuredImage": "nextcloud:33.0.11-apache@sha256:c62ca81aa5ba8db04e137f296031312cbfeb166a34311a94a730cedd7ee48906",
+      "runningImageId": "sha256:c62ca81aa5ba8db04e137f296031312cbfeb166a34311a94a730cedd7ee48906",
+      "runningRepoDigests": [
+        "nextcloud@sha256:c62ca81aa5ba8db04e137f296031312cbfeb166a34311a94a730cedd7ee48906"
+      ],
+      "imageArch": "arm64",
+      "occStatus": {
+        "installed": true,
+        "version": "33.0.11.2",
+        "versionstring": "33.0.11",
+        "edition": "",
+        "maintenance": false,
+        "needsDbUpgrade": false,
+        "productname": "Nextcloud",
+        "extendedSupport": false
+      },
+      "setup": {
+        "default_language": "en",
+        "default_locale": "en_US",
+        "skeletondirectory": "",
+        "templatedirectory": "",
+        "focusUser": {
+          "user_id": "focus",
+          "enabled": true,
+          "groups": []
+        },
+        "firstrunwizardShow": "33.0.11",
+        "focusAdmin": {
+          "user_id": "focus-admin",
+          "enabled": true,
+          "groups": [
+            "admin"
+          ]
+        },
+        "focusAdminFirstrunwizardShow": "33.0.11"
+      },
+      "enabledApps": [
+        "activity",
+        "app_api",
+        "bruteforcesettings",
+        "circles",
+        "cloud_federation_api",
+        "comments",
+        "contactsinteraction",
+        "dashboard",
+        "dav",
+        "federatedfilesharing",
+        "federation",
+        "files",
+        "files_downloadlimit",
+        "files_pdfviewer",
+        "files_reminders",
+        "files_sharing",
+        "files_trashbin",
+        "files_versions",
+        "firstrunwizard",
+        "logreader",
+        "lookup_server_connector",
+        "nextcloud_announcements",
+        "notifications",
+        "oauth2",
+        "password_policy",
+        "photos",
+        "privacy",
+        "profile",
+        "provisioning_api",
+        "recommendations",
+        "related_resources",
+        "serverinfo",
+        "settings",
+        "sharebymail",
+        "support",
+        "survey_client",
+        "systemtags",
+        "text",
+        "theming",
+        "twofactor_backupcodes",
+        "twofactor_totp",
+        "updatenotification",
+        "user_status",
+        "viewer",
+        "weather_status",
+        "webhook_listeners",
+        "workflowengine"
+      ],
+      "shippedBundles": {
+        "files-main.js": {
+          "@nextcloud/vue": [
+            "8.42.0",
+            "9.14.0"
+          ],
+          "focus-trap": [
+            "7.8.0",
+            "8.2.3"
+          ],
+          "vue": [
+            "2.7.16",
+            "3.5.44"
+          ],
+          "@nextcloud/dialogs": [
+            "6.4.2",
+            "7.6.0"
+          ],
+          "@nextcloud/sharing": [
+            "0.3.0",
+            "0.4.0"
+          ],
+          "tabbable": [
+            "6.5.0"
+          ]
+        },
+        "files-init.js": {
+          "@nextcloud/vue": [
+            "8.42.0",
+            "9.14.0"
+          ],
+          "focus-trap": [
+            "7.8.0",
+            "8.2.3"
+          ],
+          "vue": [
+            "2.7.16",
+            "3.5.44"
+          ],
+          "@nextcloud/dialogs": [
+            "6.4.2",
+            "7.6.0"
+          ],
+          "@nextcloud/sharing": [
+            "0.3.0",
+            "0.4.0"
+          ],
+          "tabbable": [
+            "6.5.0"
+          ]
+        }
+      },
+      "lockfiles": {
+        "build/frontend-legacy": {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/v33.0.11/build/frontend-legacy/package-lock.json",
+          "packages": {
+            "node_modules/@nextcloud/dialogs": "7.6.0",
+            "node_modules/@nextcloud/dialogs/node_modules/@nextcloud/vue": "9.14.0",
+            "node_modules/@nextcloud/dialogs/node_modules/focus-trap": "8.2.3",
+            "node_modules/@nextcloud/dialogs/node_modules/vue": "3.5.44",
+            "node_modules/@nextcloud/password-confirmation": "6.2.1",
+            "node_modules/@nextcloud/password-confirmation/node_modules/@nextcloud/vue": "9.13.1",
+            "node_modules/@nextcloud/password-confirmation/node_modules/focus-trap": "8.2.3",
+            "node_modules/@nextcloud/password-confirmation/node_modules/vue": "3.5.44",
+            "node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/dialogs": "6.4.2",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/sharing": "0.3.0",
+            "node_modules/@nextcloud/vue": "8.42.0",
+            "node_modules/focus-trap": "7.8.0",
+            "node_modules/tabbable": "6.5.0",
+            "node_modules/vue": "2.7.16"
+          }
+        },
+        "root": {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/v33.0.11/package-lock.json",
+          "packages": {
+            "node_modules/@nextcloud/dialogs": "7.6.0",
+            "node_modules/@nextcloud/password-confirmation": "6.2.1",
+            "node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/vue": "9.14.0",
+            "node_modules/focus-trap": "8.2.3",
+            "node_modules/tabbable": "6.5.0",
+            "node_modules/vue": "3.5.44"
+          }
+        }
+      },
+      "digestMatchesPin": true
+    },
+    "nc34": {
+      "tag": "v34.0.6",
+      "configuredImage": "nextcloud:34.0.6-apache@sha256:82f16a4729bf5246782960824d9a5a1d48d9aa0ad36beae2f42d3ad7c6843646",
+      "runningImageId": "sha256:82f16a4729bf5246782960824d9a5a1d48d9aa0ad36beae2f42d3ad7c6843646",
+      "runningRepoDigests": [
+        "nextcloud@sha256:82f16a4729bf5246782960824d9a5a1d48d9aa0ad36beae2f42d3ad7c6843646"
+      ],
+      "imageArch": "arm64",
+      "occStatus": {
+        "installed": true,
+        "version": "34.0.6.2",
+        "versionstring": "34.0.6",
+        "edition": "",
+        "maintenance": false,
+        "needsDbUpgrade": false,
+        "productname": "Nextcloud",
+        "extendedSupport": false
+      },
+      "setup": {
+        "default_language": "en",
+        "default_locale": "en_US",
+        "skeletondirectory": "",
+        "templatedirectory": "",
+        "focusUser": {
+          "user_id": "focus",
+          "enabled": true,
+          "groups": []
+        },
+        "firstrunwizardShow": "34.0.6",
+        "focusAdmin": {
+          "user_id": "focus-admin",
+          "enabled": true,
+          "groups": [
+            "admin"
+          ]
+        },
+        "focusAdminFirstrunwizardShow": "34.0.6"
+      },
+      "enabledApps": [
+        "activity",
+        "app_api",
+        "appstore",
+        "bruteforcesettings",
+        "circles",
+        "cloud_federation_api",
+        "comments",
+        "contactsinteraction",
+        "dashboard",
+        "dav",
+        "federatedfilesharing",
+        "federation",
+        "files",
+        "files_downloadlimit",
+        "files_lock",
+        "files_pdfviewer",
+        "files_reminders",
+        "files_sharing",
+        "files_trashbin",
+        "files_versions",
+        "firstrunwizard",
+        "logreader",
+        "lookup_server_connector",
+        "nextcloud_announcements",
+        "notifications",
+        "oauth2",
+        "office",
+        "password_policy",
+        "photos",
+        "privacy",
+        "profile",
+        "provisioning_api",
+        "recommendations",
+        "related_resources",
+        "serverinfo",
+        "settings",
+        "sharebymail",
+        "support",
+        "survey_client",
+        "systemtags",
+        "text",
+        "theming",
+        "twofactor_backupcodes",
+        "twofactor_totp",
+        "updatenotification",
+        "user_status",
+        "viewer",
+        "weather_status",
+        "webhook_listeners",
+        "workflowengine"
+      ],
+      "shippedBundles": {
+        "files-main.js": {
+          "@nextcloud/vue": [
+            "8.42.0",
+            "9.14.1"
+          ],
+          "vue": [
+            "2.7.16",
+            "3.5.45"
+          ],
+          "@nextcloud/dialogs": [
+            "6.4.2",
+            "7.6.0"
+          ],
+          "@nextcloud/sharing": [
+            "0.3.0",
+            "0.4.0"
+          ],
+          "focus-trap": [
+            "7.8.0",
+            "8.2.4"
+          ],
+          "tabbable": [
+            "6.5.1"
+          ]
+        },
+        "files-init.js": {
+          "@nextcloud/vue": [
+            "8.42.0",
+            "9.14.1"
+          ],
+          "vue": [
+            "2.7.16",
+            "3.5.45"
+          ],
+          "@nextcloud/dialogs": [
+            "6.4.2",
+            "7.6.0"
+          ],
+          "@nextcloud/sharing": [
+            "0.3.0",
+            "0.4.0"
+          ],
+          "focus-trap": [
+            "7.8.0",
+            "8.2.4"
+          ],
+          "tabbable": [
+            "6.5.1"
+          ]
+        }
+      },
+      "lockfiles": {
+        "build/frontend-legacy": {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/v34.0.6/build/frontend-legacy/package-lock.json",
+          "packages": {
+            "node_modules/@nextcloud/dialogs": "7.6.0",
+            "node_modules/@nextcloud/dialogs/node_modules/@nextcloud/vue": "9.14.1",
+            "node_modules/@nextcloud/dialogs/node_modules/vue": "3.5.45",
+            "node_modules/@nextcloud/password-confirmation": "6.2.1",
+            "node_modules/@nextcloud/password-confirmation/node_modules/@nextcloud/vue": "9.13.1",
+            "node_modules/@nextcloud/password-confirmation/node_modules/vue": "3.5.44",
+            "node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/dialogs": "6.4.2",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/sharing": "0.3.0",
+            "node_modules/@nextcloud/vue": "8.42.0",
+            "node_modules/@nextcloud/vue/node_modules/focus-trap": "7.8.0",
+            "node_modules/focus-trap": "8.2.4",
+            "node_modules/tabbable": "6.5.1",
+            "node_modules/vue": "2.7.16"
+          }
+        },
+        "root": {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/v34.0.6/package-lock.json",
+          "packages": {
+            "node_modules/@nextcloud/dialogs": "7.6.0",
+            "node_modules/@nextcloud/password-confirmation": "6.2.1",
+            "node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/vue": "9.14.0",
+            "node_modules/focus-trap": "8.2.4",
+            "node_modules/tabbable": "6.5.0",
+            "node_modules/vue": "3.5.44"
+          }
+        }
+      },
+      "digestMatchesPin": true
+    },
+    "nc35": {
+      "tag": "v35.0.3",
+      "configuredImage": "nextcloud:35.0.3-apache@sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42",
+      "runningImageId": "sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42",
+      "runningRepoDigests": [
+        "nextcloud@sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42"
+      ],
+      "imageArch": "arm64",
+      "occStatus": {
+        "installed": true,
+        "version": "35.0.3.2",
+        "versionstring": "35.0.3",
+        "edition": "",
+        "maintenance": false,
+        "needsDbUpgrade": false,
+        "productname": "Nextcloud",
+        "extendedSupport": false
+      },
+      "setup": {
+        "default_language": "en",
+        "default_locale": "en_US",
+        "skeletondirectory": "",
+        "templatedirectory": "",
+        "focusUser": {
+          "user_id": "focus",
+          "enabled": true,
+          "groups": []
+        },
+        "firstrunwizardShow": "35.0.3",
+        "focusAdmin": {
+          "user_id": "focus-admin",
+          "enabled": true,
+          "groups": [
+            "admin"
+          ]
+        },
+        "focusAdminFirstrunwizardShow": "35.0.3"
+      },
+      "enabledApps": [
+        "activity",
+        "app_api",
+        "appstore",
+        "bruteforcesettings",
+        "circles",
+        "cloud_federation_api",
+        "comments",
+        "contactsinteraction",
+        "dashboard",
+        "dav",
+        "federatedfilesharing",
+        "federation",
+        "files",
+        "files_downloadlimit",
+        "files_lock",
+        "files_pdfviewer",
+        "files_reminders",
+        "files_sharing",
+        "files_trashbin",
+        "files_versions",
+        "firstrunwizard",
+        "logreader",
+        "lookup_server_connector",
+        "nextcloud_announcements",
+        "notifications",
+        "oauth2",
+        "office",
+        "password_policy",
+        "photos",
+        "privacy",
+        "profile",
+        "provisioning_api",
+        "recommendations",
+        "related_resources",
+        "serverinfo",
+        "settings",
+        "sharebymail",
+        "sharing",
+        "support",
+        "survey_client",
+        "systemtags",
+        "text",
+        "theming",
+        "twofactor_backupcodes",
+        "twofactor_totp",
+        "updatenotification",
+        "user_status",
+        "viewer",
+        "weather_status",
+        "webhook_listeners",
+        "workflowengine"
+      ],
+      "shippedBundles": {
+        "files-main.js": {
+          "@nextcloud/vue": [
+            "8.42.0",
+            "9.14.1"
+          ],
+          "vue": [
+            "2.7.16",
+            "3.5.45"
+          ],
+          "@nextcloud/dialogs": [
+            "6.4.2",
+            "8.0.0"
+          ],
+          "@nextcloud/sharing": [
+            "0.4.0",
+            "1.0.0-beta.4"
+          ],
+          "focus-trap": [
+            "7.8.0",
+            "8.2.4"
+          ],
+          "tabbable": [
+            "6.5.1"
+          ]
+        },
+        "files-init.js": {
+          "@nextcloud/vue": [
+            "8.42.0",
+            "9.14.1"
+          ],
+          "vue": [
+            "2.7.16",
+            "3.5.45"
+          ],
+          "@nextcloud/dialogs": [
+            "6.4.2",
+            "8.0.0"
+          ],
+          "@nextcloud/sharing": [
+            "0.4.0",
+            "1.0.0-beta.4"
+          ],
+          "focus-trap": [
+            "7.8.0",
+            "8.2.4"
+          ],
+          "tabbable": [
+            "6.5.1"
+          ]
+        }
+      },
+      "lockfiles": {
+        "build/frontend-legacy": {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/v35.0.3/build/frontend-legacy/package-lock.json",
+          "packages": {
+            "node_modules/@nextcloud/dialogs": "8.0.0",
+            "node_modules/@nextcloud/dialogs/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/dialogs/node_modules/@nextcloud/vue": "9.14.1",
+            "node_modules/@nextcloud/dialogs/node_modules/vue": "3.5.45",
+            "node_modules/@nextcloud/files/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/password-confirmation": "6.2.1",
+            "node_modules/@nextcloud/password-confirmation/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/password-confirmation/node_modules/@nextcloud/vue": "9.13.1",
+            "node_modules/@nextcloud/password-confirmation/node_modules/vue": "3.5.44",
+            "node_modules/@nextcloud/sharing": "1.0.0-beta.4",
+            "node_modules/@nextcloud/sharing/node_modules/@nextcloud/dialogs": "7.6.0",
+            "node_modules/@nextcloud/sharing/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/sharing/node_modules/@nextcloud/vue": "9.14.1",
+            "node_modules/@nextcloud/sharing/node_modules/vue": "3.5.45",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/dialogs": "6.4.2",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/dialogs/node_modules/@nextcloud/sharing": "0.3.0",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/files/node_modules/@nextcloud/sharing": "0.3.0",
+            "node_modules/@nextcloud/upload/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/vue": "8.42.0",
+            "node_modules/@nextcloud/vue/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/vue/node_modules/focus-trap": "7.8.0",
+            "node_modules/focus-trap": "8.2.4",
+            "node_modules/tabbable": "6.5.1",
+            "node_modules/vue": "2.7.16"
+          }
+        },
+        "root": {
+          "url": "https://raw.githubusercontent.com/nextcloud/server/v35.0.3/package-lock.json",
+          "packages": {
+            "node_modules/@nextcloud/dialogs": "8.0.0",
+            "node_modules/@nextcloud/dialogs/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/files/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/password-confirmation": "6.2.1",
+            "node_modules/@nextcloud/sharing": "1.0.0-beta.4",
+            "node_modules/@nextcloud/sharing/node_modules/@nextcloud/dialogs": "7.6.0",
+            "node_modules/@nextcloud/sharing/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/@nextcloud/vue": "9.14.1",
+            "node_modules/@nextcloud/vue/node_modules/@nextcloud/sharing": "0.4.0",
+            "node_modules/focus-trap": "8.2.4",
+            "node_modules/tabbable": "6.5.1",
+            "node_modules/vue": "3.5.44"
+          }
+        }
+      },
+      "digestMatchesPin": true
+    }
+  },
+  "enabledAppDiff": {
+    "nc33": {
+      "missing": [
+        "appstore",
+        "files_lock",
+        "office",
+        "sharing"
+      ]
+    },
+    "nc34": {
+      "missing": [
+        "sharing"
+      ]
+    },
+    "nc35": {
+      "missing": []
+    }
+  },
+  "playwright": {
+    "version": "1.65.1",
+    "browsers": {
+      "chromium": "159.0.8154.6",
+      "firefox": "159.0"
+    },
+    "contextOptions": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "locale": "en-US",
+      "timezoneId": "UTC",
+      "colorScheme": "light",
+      "reducedMotion": "no-preference"
+    }
+  },
+  "runtime": {
+    "source": "results/runtime-gate.json",
+    "generatedAt": "2026-11-30T09:57:40.586Z",
+    "landingOk": true,
+    "gateOk": true,
+    "identicalFileLists": true,
+    "dialogs": [
+      {
+        "instance": "nc33",
+        "browser": "chromium",
+        "dialog": "Files settings",
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc34",
+        "browser": "chromium",
+        "dialog": "Files settings",
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc35",
+        "browser": "chromium",
+        "dialog": "Files settings",
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc33",
+        "browser": "firefox",
+        "dialog": "Files settings",
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc34",
+        "browser": "firefox",
+        "dialog": "Files settings",
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc35",
+        "browser": "firefox",
+        "dialog": "Files settings",
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "NcAppSettingsDialog",
+            "FilesAppSettings",
+            "NcAppNavigation",
+            "FilesNavigation",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc33",
+        "browser": "chromium",
+        "dialog": "Edit account",
+        "exists": false,
+        "vue": null
+      },
+      {
+        "instance": "nc34",
+        "browser": "chromium",
+        "dialog": "Edit account",
+        "exists": true,
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "EditUserDialog",
+            "Fragment",
+            "UserList",
+            "NcAppContent",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc35",
+        "browser": "chromium",
+        "dialog": "Edit account",
+        "exists": true,
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "EditUserDialog",
+            "Fragment",
+            "UserList",
+            "NcAppContent",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc33",
+        "browser": "firefox",
+        "dialog": "Edit account",
+        "exists": false,
+        "vue": null
+      },
+      {
+        "instance": "nc34",
+        "browser": "firefox",
+        "dialog": "Edit account",
+        "exists": true,
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "EditUserDialog",
+            "Fragment",
+            "UserList",
+            "NcAppContent",
+            "NcContent"
+          ]
+        }
+      },
+      {
+        "instance": "nc35",
+        "browser": "firefox",
+        "dialog": "Edit account",
+        "exists": true,
+        "vue": {
+          "vue2": true,
+          "vue3": false,
+          "version": "2.7.16",
+          "chain": [
+            "transition",
+            "NcModal",
+            "NcDialog",
+            "EditUserDialog",
+            "Fragment",
+            "UserList",
+            "NcAppContent",
+            "NcContent"
+          ]
+        }
+      }
+    ],
+    "adminGateOk": true
+  }
+}

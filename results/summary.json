@@ -1,0 +1,1595 @@
+{
+  "generatedAt": "2026-11-30T10:12:17.113Z",
+  "totalRuns": 6,
+  "harnesses": [
+    "no-commit + content 6449f6f011ad"
+  ],
+  "cells": [
+    {
+      "key": "FM-01 | default | 35 | chromium | no-preference",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "no-preference",
+      "runs": 3,
+      "result": "PASS",
+      "harness": {
+        "no-commit+6449f6f011ad": 3
+      },
+      "browserVersion": [
+        "159.0.8154.6"
+      ],
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "values": {
+            "General": 3
+          },
+          "matchesPrediction": {
+            "true": 3
+          }
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        }
+      ],
+      "observations": {
+        "FM01-nav-in-viewport": {
+          "{\"links\":6,\"allInViewport\":true}": 3
+        },
+        "FM01-tab-order": {
+          "{\"order\":[\"General\",\"Appearance\",\"Additional settings\",\"Warnings\",\"WebDAV\",\"Keyboard shortcuts\",\"Sort favorites first\",\"Sort folders before files\",\"Enable folder tree view\",\"All files\",\"Personal files\",\"Show hidden files\",\"Show file type column\",\"Show file extensions\",\"Crop image previews\",\"Show recommendations\",\"Show folder description\",\"Warn before changing a file extension\",\"Warn before deleting a file\",\"Copy to clipboard WebDAV URL\",\"How to access files using WebDAV\",\"Close\"],\"last\":\"Close\",\"prediction\":\"close button is last in Tab order\",\"matchesPrediction\":true}": 3
+        },
+        "FM01-shift-tab-order": {
+          "{\"order\":[\"Warn before deleting a file\",\"Warn before changing a file extension\",\"Show folder description\",\"Show recommendations\",\"Crop image previews\",\"Show file extensions\",\"Show file type column\",\"Show hidden files\",\"Personal files\",\"All files\",\"Enable folder tree view\",\"Sort folders before files\",\"Sort favorites first\",\"Keyboard shortcuts\",\"WebDAV\",\"Warnings\",\"Additional settings\",\"Appearance\",\"General\",\"Close\",\"How to access files using WebDAV\",\"Copy to clipboard WebDAV URL\"],\"reverseOfTabOrder\":true}": 3
+        },
+        "FM01-close-button": {
+          "{\"name\":\"Close\",\"tag\":\"button\",\"shiftTabPresses\":1}": 3
+        }
+      },
+      "detectors": {
+        "focus-on-body (persistent)": {},
+        "focus-on-body (transient <100 ms)": 0,
+        "outside-modal": {
+          "Files settings while dialog entering": 6,
+          "Files settings while dialog leaving": 6
+        },
+        "late-focus": {},
+        "focused-removed": {}
+      },
+      "flaggedRuns": 3,
+      "dialogVue": {
+        "Files settings: Vue 2 2.7.16 (__vue__)": 6
+      },
+      "focusReturnedTo": {
+        "Escape → Files settings": 3,
+        "Enter → Files settings": 3
+      },
+      "timingMedianMs": {
+        "addedAfterKey": 30.8,
+        "trapFocusAfterKey": 42.2,
+        "focusReturnAfterClose": 5.4,
+        "removedAfterClose": 302.7
+      },
+      "scroll": {
+        "dialog__content": 28
+      },
+      "trapStackMax": 1,
+      "errors": {},
+      "consoleWarnings": 3,
+      "runFiles": [
+        "r01: PASS",
+        "r02: PASS",
+        "r03: PASS"
+      ]
+    },
+    {
+      "key": "FM-01 | default | 35 | chromium | reduce",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "reduce",
+      "runs": 3,
+      "result": "PASS",
+      "harness": {
+        "no-commit+6449f6f011ad": 3
+      },
+      "browserVersion": [
+        "159.0.8154.6"
+      ],
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "values": {
+            "General": 3
+          },
+          "matchesPrediction": {
+            "true": 3
+          }
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "passed": 3,
+          "failed": 0,
+          "of": 3
+        }
+      ],
+      "observations": {
+        "FM01-nav-in-viewport": {
+          "{\"links\":6,\"allInViewport\":true}": 3
+        },
+        "FM01-tab-order": {
+          "{\"order\":[\"General\",\"Appearance\",\"Additional settings\",\"Warnings\",\"WebDAV\",\"Keyboard shortcuts\",\"Sort favorites first\",\"Sort folders before files\",\"Enable folder tree view\",\"All files\",\"Personal files\",\"Show hidden files\",\"Show file type column\",\"Show file extensions\",\"Crop image previews\",\"Show recommendations\",\"Show folder description\",\"Warn before changing a file extension\",\"Warn before deleting a file\",\"Copy to clipboard WebDAV URL\",\"How to access files using WebDAV\",\"Close\"],\"last\":\"Close\",\"prediction\":\"close button is last in Tab order\",\"matchesPrediction\":true}": 3
+        },
+        "FM01-shift-tab-order": {
+          "{\"order\":[\"Warn before deleting a file\",\"Warn before changing a file extension\",\"Show folder description\",\"Show recommendations\",\"Crop image previews\",\"Show file extensions\",\"Show file type column\",\"Show hidden files\",\"Personal files\",\"All files\",\"Enable folder tree view\",\"Sort folders before files\",\"Sort favorites first\",\"Keyboard shortcuts\",\"WebDAV\",\"Warnings\",\"Additional settings\",\"Appearance\",\"General\",\"Close\",\"How to access files using WebDAV\",\"Copy to clipboard WebDAV URL\"],\"reverseOfTabOrder\":true}": 3
+        },
+        "FM01-close-button": {
+          "{\"name\":\"Close\",\"tag\":\"button\",\"shiftTabPresses\":1}": 3
+        }
+      },
+      "detectors": {
+        "focus-on-body (persistent)": {},
+        "focus-on-body (transient <100 ms)": 0,
+        "outside-modal": {
+          "Files settings while dialog entering": 6,
+          "Files settings while dialog leaving": 6
+        },
+        "late-focus": {},
+        "focused-removed": {}
+      },
+      "flaggedRuns": 3,
+      "dialogVue": {
+        "Files settings: Vue 2 2.7.16 (__vue__)": 6
+      },
+      "focusReturnedTo": {
+        "Escape → Files settings": 3,
+        "Enter → Files settings": 3
+      },
+      "timingMedianMs": {
+        "addedAfterKey": 24.1,
+        "trapFocusAfterKey": 42.6,
+        "focusReturnAfterClose": 12,
+        "removedAfterClose": 302.5
+      },
+      "scroll": {
+        "dialog__content": 25
+      },
+      "trapStackMax": 1,
+      "errors": {},
+      "consoleWarnings": 3,
+      "runFiles": [
+        "r01: PASS",
+        "r02: PASS",
+        "r03: PASS"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "file": "results/raw/35/chromium/no-preference/FM-01/default/r01.jsonl",
+      "run": "r01",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "no-preference",
+      "account": "focus",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-11-30T10:11:19.095Z",
+      "harness": {
+        "commit": null,
+        "content": "6449f6f011ad"
+      },
+      "status": "passed",
+      "verdict": "PASS",
+      "blockedReason": null,
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "pass": null,
+          "actual": "General",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "pass": true
+        }
+      ],
+      "failedChecks": [],
+      "observations": [
+        {
+          "id": "FM01-nav-in-viewport",
+          "links": 6,
+          "allInViewport": true
+        },
+        {
+          "id": "FM01-tab-order",
+          "order": [
+            "General",
+            "Appearance",
+            "Additional settings",
+            "Warnings",
+            "WebDAV",
+            "Keyboard shortcuts",
+            "Sort favorites first",
+            "Sort folders before files",
+            "Enable folder tree view",
+            "All files",
+            "Personal files",
+            "Show hidden files",
+            "Show file type column",
+            "Show file extensions",
+            "Crop image previews",
+            "Show recommendations",
+            "Show folder description",
+            "Warn before changing a file extension",
+            "Warn before deleting a file",
+            "Copy to clipboard WebDAV URL",
+            "How to access files using WebDAV",
+            "Close"
+          ],
+          "last": "Close",
+          "prediction": "close button is last in Tab order",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-shift-tab-order",
+          "order": [
+            "Warn before deleting a file",
+            "Warn before changing a file extension",
+            "Show folder description",
+            "Show recommendations",
+            "Crop image previews",
+            "Show file extensions",
+            "Show file type column",
+            "Show hidden files",
+            "Personal files",
+            "All files",
+            "Enable folder tree view",
+            "Sort folders before files",
+            "Sort favorites first",
+            "Keyboard shortcuts",
+            "WebDAV",
+            "Warnings",
+            "Additional settings",
+            "Appearance",
+            "General",
+            "Close",
+            "How to access files using WebDAV",
+            "Copy to clipboard WebDAV URL"
+          ],
+          "reverseOfTabOrder": true
+        },
+        {
+          "id": "FM01-close-button",
+          "name": "Close",
+          "tag": "button",
+          "shiftTabPresses": 1
+        }
+      ],
+      "detectors": {
+        "focus-on-body": {
+          "transient": 0,
+          "persistent": []
+        },
+        "outside-modal": [
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 35.6
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 39.2
+          },
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 31.9
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 38
+          }
+        ],
+        "late-focus": [],
+        "focused-removed": []
+      },
+      "flagCount": 4,
+      "dialogs": [
+        {
+          "dialog": 1,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 32.1,
+          "trapFocusAfterKey": 44.1,
+          "openToNextKey": 453.1,
+          "closeKey": "Escape",
+          "focusReturnAfterClose": 5.4,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 302.7
+        },
+        {
+          "dialog": 2,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 29.5,
+          "trapFocusAfterKey": 39.9,
+          "openToNextKey": 511.9,
+          "closeKey": "Enter",
+          "focusReturnAfterClose": 14.4,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 305.2
+        }
+      ],
+      "scroll": {
+        "dialog__content": 9
+      },
+      "errors": [],
+      "warnings": 1,
+      "trapStackMax": 1
+    },
+    {
+      "file": "results/raw/35/chromium/no-preference/FM-01/default/r02.jsonl",
+      "run": "r02",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "no-preference",
+      "account": "focus",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-11-30T10:11:28.646Z",
+      "harness": {
+        "commit": null,
+        "content": "6449f6f011ad"
+      },
+      "status": "passed",
+      "verdict": "PASS",
+      "blockedReason": null,
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "pass": null,
+          "actual": "General",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "pass": true
+        }
+      ],
+      "failedChecks": [],
+      "observations": [
+        {
+          "id": "FM01-nav-in-viewport",
+          "links": 6,
+          "allInViewport": true
+        },
+        {
+          "id": "FM01-tab-order",
+          "order": [
+            "General",
+            "Appearance",
+            "Additional settings",
+            "Warnings",
+            "WebDAV",
+            "Keyboard shortcuts",
+            "Sort favorites first",
+            "Sort folders before files",
+            "Enable folder tree view",
+            "All files",
+            "Personal files",
+            "Show hidden files",
+            "Show file type column",
+            "Show file extensions",
+            "Crop image previews",
+            "Show recommendations",
+            "Show folder description",
+            "Warn before changing a file extension",
+            "Warn before deleting a file",
+            "Copy to clipboard WebDAV URL",
+            "How to access files using WebDAV",
+            "Close"
+          ],
+          "last": "Close",
+          "prediction": "close button is last in Tab order",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-shift-tab-order",
+          "order": [
+            "Warn before deleting a file",
+            "Warn before changing a file extension",
+            "Show folder description",
+            "Show recommendations",
+            "Crop image previews",
+            "Show file extensions",
+            "Show file type column",
+            "Show hidden files",
+            "Personal files",
+            "All files",
+            "Enable folder tree view",
+            "Sort folders before files",
+            "Sort favorites first",
+            "Keyboard shortcuts",
+            "WebDAV",
+            "Warnings",
+            "Additional settings",
+            "Appearance",
+            "General",
+            "Close",
+            "How to access files using WebDAV",
+            "Copy to clipboard WebDAV URL"
+          ],
+          "reverseOfTabOrder": true
+        },
+        {
+          "id": "FM01-close-button",
+          "name": "Close",
+          "tag": "button",
+          "shiftTabPresses": 1
+        }
+      ],
+      "detectors": {
+        "focus-on-body": {
+          "transient": 0,
+          "persistent": []
+        },
+        "outside-modal": [
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 39.6
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 29.3
+          },
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 162.4
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 45.7
+          }
+        ],
+        "late-focus": [],
+        "focused-removed": []
+      },
+      "flagCount": 4,
+      "dialogs": [
+        {
+          "dialog": 1,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 35.4,
+          "trapFocusAfterKey": 48.9,
+          "openToNextKey": 451.7,
+          "closeKey": "Escape",
+          "focusReturnAfterClose": 5.1,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 303.9
+        },
+        {
+          "dialog": 2,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 157.8,
+          "trapFocusAfterKey": 178,
+          "openToNextKey": 676.4,
+          "closeKey": "Enter",
+          "focusReturnAfterClose": 20.9,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 304.4
+        }
+      ],
+      "scroll": {
+        "dialog__content": 9
+      },
+      "errors": [],
+      "warnings": 1,
+      "trapStackMax": 1
+    },
+    {
+      "file": "results/raw/35/chromium/no-preference/FM-01/default/r03.jsonl",
+      "run": "r03",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "no-preference",
+      "account": "focus",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-11-30T10:11:39.624Z",
+      "harness": {
+        "commit": null,
+        "content": "6449f6f011ad"
+      },
+      "status": "passed",
+      "verdict": "PASS",
+      "blockedReason": null,
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "pass": null,
+          "actual": "General",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "pass": true
+        }
+      ],
+      "failedChecks": [],
+      "observations": [
+        {
+          "id": "FM01-nav-in-viewport",
+          "links": 6,
+          "allInViewport": true
+        },
+        {
+          "id": "FM01-tab-order",
+          "order": [
+            "General",
+            "Appearance",
+            "Additional settings",
+            "Warnings",
+            "WebDAV",
+            "Keyboard shortcuts",
+            "Sort favorites first",
+            "Sort folders before files",
+            "Enable folder tree view",
+            "All files",
+            "Personal files",
+            "Show hidden files",
+            "Show file type column",
+            "Show file extensions",
+            "Crop image previews",
+            "Show recommendations",
+            "Show folder description",
+            "Warn before changing a file extension",
+            "Warn before deleting a file",
+            "Copy to clipboard WebDAV URL",
+            "How to access files using WebDAV",
+            "Close"
+          ],
+          "last": "Close",
+          "prediction": "close button is last in Tab order",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-shift-tab-order",
+          "order": [
+            "Warn before deleting a file",
+            "Warn before changing a file extension",
+            "Show folder description",
+            "Show recommendations",
+            "Crop image previews",
+            "Show file extensions",
+            "Show file type column",
+            "Show hidden files",
+            "Personal files",
+            "All files",
+            "Enable folder tree view",
+            "Sort folders before files",
+            "Sort favorites first",
+            "Keyboard shortcuts",
+            "WebDAV",
+            "Warnings",
+            "Additional settings",
+            "Appearance",
+            "General",
+            "Close",
+            "How to access files using WebDAV",
+            "Copy to clipboard WebDAV URL"
+          ],
+          "reverseOfTabOrder": true
+        },
+        {
+          "id": "FM01-close-button",
+          "name": "Close",
+          "tag": "button",
+          "shiftTabPresses": 1
+        }
+      ],
+      "detectors": {
+        "focus-on-body": {
+          "transient": 0,
+          "persistent": []
+        },
+        "outside-modal": [
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 34.2
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 29.1
+          },
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 26.7
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 12.7
+          }
+        ],
+        "late-focus": [],
+        "focused-removed": []
+      },
+      "flagCount": 4,
+      "dialogs": [
+        {
+          "dialog": 1,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 30.8,
+          "trapFocusAfterKey": 42.2,
+          "openToNextKey": 454.4,
+          "closeKey": "Escape",
+          "focusReturnAfterClose": 5.1,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 302.2
+        },
+        {
+          "dialog": 2,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 24.4,
+          "trapFocusAfterKey": 34.6,
+          "openToNextKey": 435.8,
+          "closeKey": "Enter",
+          "focusReturnAfterClose": 12,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 302.5
+        }
+      ],
+      "scroll": {
+        "dialog__content": 10
+      },
+      "errors": [],
+      "warnings": 1,
+      "trapStackMax": 1
+    },
+    {
+      "file": "results/raw/35/chromium/reduce/FM-01/default/r01.jsonl",
+      "run": "r01",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "reduce",
+      "account": "focus",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-11-30T10:11:48.828Z",
+      "harness": {
+        "commit": null,
+        "content": "6449f6f011ad"
+      },
+      "status": "passed",
+      "verdict": "PASS",
+      "blockedReason": null,
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "pass": null,
+          "actual": "General",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "pass": true
+        }
+      ],
+      "failedChecks": [],
+      "observations": [
+        {
+          "id": "FM01-nav-in-viewport",
+          "links": 6,
+          "allInViewport": true
+        },
+        {
+          "id": "FM01-tab-order",
+          "order": [
+            "General",
+            "Appearance",
+            "Additional settings",
+            "Warnings",
+            "WebDAV",
+            "Keyboard shortcuts",
+            "Sort favorites first",
+            "Sort folders before files",
+            "Enable folder tree view",
+            "All files",
+            "Personal files",
+            "Show hidden files",
+            "Show file type column",
+            "Show file extensions",
+            "Crop image previews",
+            "Show recommendations",
+            "Show folder description",
+            "Warn before changing a file extension",
+            "Warn before deleting a file",
+            "Copy to clipboard WebDAV URL",
+            "How to access files using WebDAV",
+            "Close"
+          ],
+          "last": "Close",
+          "prediction": "close button is last in Tab order",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-shift-tab-order",
+          "order": [
+            "Warn before deleting a file",
+            "Warn before changing a file extension",
+            "Show folder description",
+            "Show recommendations",
+            "Crop image previews",
+            "Show file extensions",
+            "Show file type column",
+            "Show hidden files",
+            "Personal files",
+            "All files",
+            "Enable folder tree view",
+            "Sort folders before files",
+            "Sort favorites first",
+            "Keyboard shortcuts",
+            "WebDAV",
+            "Warnings",
+            "Additional settings",
+            "Appearance",
+            "General",
+            "Close",
+            "How to access files using WebDAV",
+            "Copy to clipboard WebDAV URL"
+          ],
+          "reverseOfTabOrder": true
+        },
+        {
+          "id": "FM01-close-button",
+          "name": "Close",
+          "tag": "button",
+          "shiftTabPresses": 1
+        }
+      ],
+      "detectors": {
+        "focus-on-body": {
+          "transient": 0,
+          "persistent": []
+        },
+        "outside-modal": [
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 34.5
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 32.7
+          },
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 26.1
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 35.4
+          }
+        ],
+        "late-focus": [],
+        "focused-removed": []
+      },
+      "flagCount": 4,
+      "dialogs": [
+        {
+          "dialog": 1,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 31.2,
+          "trapFocusAfterKey": 50.8,
+          "openToNextKey": 498.9,
+          "closeKey": "Escape",
+          "focusReturnAfterClose": 5.2,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 303.7
+        },
+        {
+          "dialog": 2,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 23.7,
+          "trapFocusAfterKey": 33.6,
+          "openToNextKey": 475,
+          "closeKey": "Enter",
+          "focusReturnAfterClose": 12,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 301.8
+        }
+      ],
+      "scroll": {
+        "dialog__content": 9
+      },
+      "errors": [],
+      "warnings": 1,
+      "trapStackMax": 1
+    },
+    {
+      "file": "results/raw/35/chromium/reduce/FM-01/default/r02.jsonl",
+      "run": "r02",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "reduce",
+      "account": "focus",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-11-30T10:11:58.251Z",
+      "harness": {
+        "commit": null,
+        "content": "6449f6f011ad"
+      },
+      "status": "passed",
+      "verdict": "PASS",
+      "blockedReason": null,
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "pass": null,
+          "actual": "General",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "pass": true
+        }
+      ],
+      "failedChecks": [],
+      "observations": [
+        {
+          "id": "FM01-nav-in-viewport",
+          "links": 6,
+          "allInViewport": true
+        },
+        {
+          "id": "FM01-tab-order",
+          "order": [
+            "General",
+            "Appearance",
+            "Additional settings",
+            "Warnings",
+            "WebDAV",
+            "Keyboard shortcuts",
+            "Sort favorites first",
+            "Sort folders before files",
+            "Enable folder tree view",
+            "All files",
+            "Personal files",
+            "Show hidden files",
+            "Show file type column",
+            "Show file extensions",
+            "Crop image previews",
+            "Show recommendations",
+            "Show folder description",
+            "Warn before changing a file extension",
+            "Warn before deleting a file",
+            "Copy to clipboard WebDAV URL",
+            "How to access files using WebDAV",
+            "Close"
+          ],
+          "last": "Close",
+          "prediction": "close button is last in Tab order",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-shift-tab-order",
+          "order": [
+            "Warn before deleting a file",
+            "Warn before changing a file extension",
+            "Show folder description",
+            "Show recommendations",
+            "Crop image previews",
+            "Show file extensions",
+            "Show file type column",
+            "Show hidden files",
+            "Personal files",
+            "All files",
+            "Enable folder tree view",
+            "Sort folders before files",
+            "Sort favorites first",
+            "Keyboard shortcuts",
+            "WebDAV",
+            "Warnings",
+            "Additional settings",
+            "Appearance",
+            "General",
+            "Close",
+            "How to access files using WebDAV",
+            "Copy to clipboard WebDAV URL"
+          ],
+          "reverseOfTabOrder": true
+        },
+        {
+          "id": "FM01-close-button",
+          "name": "Close",
+          "tag": "button",
+          "shiftTabPresses": 1
+        }
+      ],
+      "detectors": {
+        "focus-on-body": {
+          "transient": 0,
+          "persistent": []
+        },
+        "outside-modal": [
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 62.6
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 50.7
+          },
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 26.4
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 40.3
+          }
+        ],
+        "late-focus": [],
+        "focused-removed": []
+      },
+      "flagCount": 4,
+      "dialogs": [
+        {
+          "dialog": 1,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 58.2,
+          "trapFocusAfterKey": 72.6,
+          "openToNextKey": 510.7,
+          "closeKey": "Escape",
+          "focusReturnAfterClose": 26.1,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 305.9
+        },
+        {
+          "dialog": 2,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 24.1,
+          "trapFocusAfterKey": 34.5,
+          "openToNextKey": 428.7,
+          "closeKey": "Enter",
+          "focusReturnAfterClose": 16.7,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 302.5
+        }
+      ],
+      "scroll": {
+        "dialog__content": 8
+      },
+      "errors": [],
+      "warnings": 1,
+      "trapStackMax": 1
+    },
+    {
+      "file": "results/raw/35/chromium/reduce/FM-01/default/r03.jsonl",
+      "run": "r03",
+      "caseId": "FM-01",
+      "condition": "default",
+      "version": "35",
+      "browser": "chromium",
+      "motion": "reduce",
+      "account": "focus",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-11-30T10:12:07.678Z",
+      "harness": {
+        "commit": null,
+        "content": "6449f6f011ad"
+      },
+      "status": "passed",
+      "verdict": "PASS",
+      "blockedReason": null,
+      "checks": [
+        {
+          "id": "FM01-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-initial-element",
+          "source": "UX",
+          "pass": null,
+          "actual": "General",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-contained",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-shift-tab-wraps",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-escape-return",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-reopen-initial-in-dialog",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-closes",
+          "source": "APG",
+          "pass": true
+        },
+        {
+          "id": "FM01-close-return",
+          "source": "APG",
+          "pass": true
+        }
+      ],
+      "failedChecks": [],
+      "observations": [
+        {
+          "id": "FM01-nav-in-viewport",
+          "links": 6,
+          "allInViewport": true
+        },
+        {
+          "id": "FM01-tab-order",
+          "order": [
+            "General",
+            "Appearance",
+            "Additional settings",
+            "Warnings",
+            "WebDAV",
+            "Keyboard shortcuts",
+            "Sort favorites first",
+            "Sort folders before files",
+            "Enable folder tree view",
+            "All files",
+            "Personal files",
+            "Show hidden files",
+            "Show file type column",
+            "Show file extensions",
+            "Crop image previews",
+            "Show recommendations",
+            "Show folder description",
+            "Warn before changing a file extension",
+            "Warn before deleting a file",
+            "Copy to clipboard WebDAV URL",
+            "How to access files using WebDAV",
+            "Close"
+          ],
+          "last": "Close",
+          "prediction": "close button is last in Tab order",
+          "matchesPrediction": true
+        },
+        {
+          "id": "FM01-shift-tab-order",
+          "order": [
+            "Warn before deleting a file",
+            "Warn before changing a file extension",
+            "Show folder description",
+            "Show recommendations",
+            "Crop image previews",
+            "Show file extensions",
+            "Show file type column",
+            "Show hidden files",
+            "Personal files",
+            "All files",
+            "Enable folder tree view",
+            "Sort folders before files",
+            "Sort favorites first",
+            "Keyboard shortcuts",
+            "WebDAV",
+            "Warnings",
+            "Additional settings",
+            "Appearance",
+            "General",
+            "Close",
+            "How to access files using WebDAV",
+            "Copy to clipboard WebDAV URL"
+          ],
+          "reverseOfTabOrder": true
+        },
+        {
+          "id": "FM01-close-button",
+          "name": "Close",
+          "tag": "button",
+          "shiftTabPresses": 1
+        }
+      ],
+      "detectors": {
+        "focus-on-body": {
+          "transient": 0,
+          "persistent": []
+        },
+        "outside-modal": [
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 34.1
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 33
+          },
+          {
+            "el": "Files settings",
+            "phase": "entering",
+            "sinceInput": 25.5
+          },
+          {
+            "el": "Files settings",
+            "phase": "leaving",
+            "sinceInput": 40.3
+          }
+        ],
+        "late-focus": [],
+        "focused-removed": []
+      },
+      "flagCount": 4,
+      "dialogs": [
+        {
+          "dialog": 1,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 30.6,
+          "trapFocusAfterKey": 42.6,
+          "openToNextKey": 456.1,
+          "closeKey": "Escape",
+          "focusReturnAfterClose": 6.1,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 302.4
+        },
+        {
+          "dialog": 2,
+          "name": "Files settings",
+          "vue": "Vue 2 2.7.16 (__vue__)",
+          "openKey": "Enter",
+          "addedAfterKey": 23.2,
+          "trapFocusAfterKey": 55.2,
+          "openToNextKey": 498.5,
+          "closeKey": "Enter",
+          "focusReturnAfterClose": 17.1,
+          "focusReturnedTo": "Files settings",
+          "removedAfterClose": 302.5
+        }
+      ],
+      "scroll": {
+        "dialog__content": 8
+      },
+      "errors": [],
+      "warnings": 1,
+      "trapStackMax": 1
+    }
+  ]
+}
