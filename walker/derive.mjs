@@ -7,16 +7,18 @@
 // Generic: nothing here names the modeled app. The checks are the plan's laws:
 //   K1  ED Operability runner rules: each step is checked; before an ActivationStep the user is at a
 //       matching object; the transition is taken (destination ObservationBinding); each activation
-//       gesture of the adapter is performed once; plus the adapter's href rule.
+//       gesture of the adapter is performed once.
 //   K2  Graph CompositeState independence: a materialization aimed at one child Journey must not make a
 //       sibling child Journey take a transition (attributed through instance keys).
-//   K3  Graph InvokingTransition: an invoked Journey's exit resumes the source State, so the user is at it
-//       again (focus inside its Surface instance); after an OutgoingTransition the same check is UX only.
+//   K3  ED Operability runner rule 8: after a transition into an exit of an invoked Journey, the user must be
+//       at the resumed source State occurrence (focus inside its Surface instance); after an
+//       OutgoingTransition the same check is UX only.
 //   K4  ED ShortcutStep "acts on that object without the user reaching it first": a materialization that
 //       starts with a ShortcutStep must work from every focus stop inside its source State's Surface (first
 //       instance), starting with the initial focus, capped at app.k4Cap stops.
-// Configurations: every start-page materialization also runs after each AdjacentTransition materialization on
-// the start page, performed once from the initial focus whatever its own result (a path of two materializations).
+// Coverage (plan2.md, coverage rule): every materialization once; every two-step path that stays on the same page
+// (the first step performed once from the initial focus, whatever its own result); every focus stop of a
+// shortcut's source (K4).
 // Missing details are never filled in: an unsupported move kind, role, feature or hint stops derivation.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -236,14 +238,17 @@ function reachOf(mat) {
 for (const m of mats) {
 	m.reach = reachOf(m)
 	const d = m.destination
-	if (d.kind === 'exit' && m.reach?.invoking) m.k3 = { law: 'UJG Graph', basis: 'resume', within: presenceOf(full(m.reach.sourceState)), sourceState: m.reach.sourceState, why: 'an invoked Journey exit resumes the source State, so the user is at it again' }
+	if (d.kind === 'exit' && m.reach?.invoking) m.k3 = { law: 'ED runner rule 8', basis: 'resume', within: presenceOf(full(m.reach.sourceState)), sourceState: m.reach.sourceState, why: 'an invoked Journey exit resumes the source State, so the user is at it again' }
 	else if (m.transitionType === 'OutgoingTransition') m.k3 = { law: 'UX', basis: 'outgoing', within: m.source.probe, sourceState: m.sourceState, why: 'after an OutgoingTransition: observation only' }
 }
 
 // ---- Checks ------------------------------------------------------------------------------------------
 const short = id => id.replace(/^#(mat-)?/, '')
 const fresh = { id: 'fresh' }
-const configs = [fresh, ...mats.filter(m => m.onStart && m.transitionType === 'AdjacentTransition' && m.shortcutFirst)
+// Coverage rule 2 (plan2.md): a first step that keeps the user on the same instance of the start State, so the
+// page stays: an AdjacentTransition, or a local Transition into a State of the same Journey.
+const staysOnPage = m => m.onStart && (m.transitionType === 'AdjacentTransition' || (m.transitionType === 'Transition' && m.destination.kind === 'state'))
+const configs = [fresh, ...mats.filter(staysOnPage)
 	.map(m => ({ id: `after-${short(m.id)}`, via: m.id, from: 'initial focus' }))]
 
 function variants(m) {
@@ -305,7 +310,7 @@ const out = {
 		app: { file: relative(REPO, paths.app), sha256: sha(paths.app) },
 		predictions: { file: relative(REPO, paths.predictions), sha256: sha(paths.predictions) },
 	},
-	adapter: { platform: adapter.platform, features: adapter.features, timing: adapter.timing, href: { rule: adapter.href.rule }, activation: Object.fromEntries(Object.entries(adapter.activation).filter(([k]) => !k.startsWith('$')).map(([k, v]) => [k, v.gestures])) },
+	adapter: { platform: adapter.platform, features: adapter.features, timing: adapter.timing, activation: Object.fromEntries(Object.entries(adapter.activation).filter(([k]) => !k.startsWith('$')).map(([k, v]) => [k, v.gestures])) },
 	app: { app: app.app, fixtures: app.fixtures, members: app.members, k4Cap: app.k4Cap },
 	start: { url: app.start.url, state: S(startState), probe: presenceOf(startState) },
 	probes, watch, observables,

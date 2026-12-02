@@ -1,6 +1,6 @@
 # Tweak log (R6)
 
-What the model could not say, kept for the Observability and Operability rewrite. The model uses ED as it is at spec-ujg `0b493a3` (owner decision 2). Nothing here is a walk result yet.
+What the model could not say, kept for the Observability and Operability rewrite. The model uses ED as it is at spec-ujg `07813cd` (owner decision 2). Nothing here is a walk result yet.
 
 ## Per bug: what UJG gives, what the tool adds
 
@@ -8,19 +8,19 @@ With a keyboard, "the user is at the object that has focus" (ED Operability). Th
 
 | Bug | UJG gives | The tool adds |
 |---|---|---|
-| A | The expectation and the means: `#move-or-copy` is an InvokingTransition listed on `#row`, its exit "resumes the source State", and `#bind-row` locates the row. | The check itself: ED's runner rules do not yet say "after an invoked Journey's exit, check that the user is at the source State" (T1). |
+| A | The expectation and the means: `#move-or-copy` is an InvokingTransition listed on `#row`, its exit "resumes the source State", and `#bind-row` locates the row. | Nothing: ED runner rule 8 (spec `07813cd`) says to check that the user is at the resumed source occurrence (T1 closed). |
 | L2 | `#dismiss` and its materialization: one ShortcutStep on the picker. With no start locator it starts "wherever the user is", so the plain runner check, run right after the picker opens (focus in the filter field), fails. | The Escape key, as a private hint (T9). Checking every other focus stop is the tool's K4. |
 | C (new) | Everything: `#row-neighbors` is a move between rows, so focus must land in the neighboring row. The ↓/↑ hints come from Files' own help ("Go to file below/above"). | The key hints (T9). |
 | L1 | The path (Actions, then Move or copy), the check "the picker must appear", and per-key checks: each gesture is performed once and each materialization is its own claim. | Nothing beyond test coverage: it walks the path "↓, then Move or copy", two materializations in a row. |
-| B | The path to the Projects crumb, the check "Projects must open", and per-key checks as for L1. | The same test coverage ("↓, then Go to folder"), the href rule (HTML, in the adapter), and naming the file list as the culprit (K2, T4). |
+| B | The path to the Projects crumb, the check "Projects must open", and per-key checks as for L1. | The same test coverage ("↓, then Go to folder"), and naming the file list as the culprit (K2, T4). |
 
-So every expected behavior and every verdict comes from the model and ED. The exceptions are T1's runner sentence and the key hints (T9). K2's attribution (T4) is supporting evidence only.
+So every expected behavior and every verdict comes from the model and ED. The exceptions are the key hints (T9) and the coverage rule (which paths and stops to walk, plan2.md). K2's attribution (T4) is supporting evidence only.
 
 ## Tweaks
 
 | # | Gap or friction | Where in the model | Until it is fixed |
 |---|---|---|---|
-| T1 | **Closed (owner):** no new postcondition is needed. "Resumes the source State" already says the user is at that State, which on the keyboard means focus is in it. Only the runner rule list should say to check it. | `#close`, `#dismiss`, `#close-settings`, `#dismiss-settings` | K3 |
+| T1 | **Closed (spec `07813cd`):** no new postcondition was needed. "Resumes the source State" already says the user is at that State, which on the keyboard means focus is in it, and ED runner rule 8 now says to check it. | `#close`, `#dismiss`, `#close-settings`, `#dismiss-settings` | K3 |
 | T2 | **Closed (spec `0b493a3`):** a dismiss is its own local Transition into an exit. The key stays out of Graph and lives in the materialization (T9). | `#dismiss`, `#dismiss-settings` | Done |
 | T3 | **Closed (owner decision 9): not a UJG gap.** Being at a member means focus is in it. Files' hidden active row, which moves without focus, is lead C. Its CSS class is only a safety guard in the app config. | `#bind-row` | Done |
 | T4 | A step's effect on sibling child Journeys has no observation hook, and Graph cannot say which source instance a destination instance comes from ("this crumb's folder"). | `#folder-page` and its children; `#go-to-folder`, `#open-item` | K2 in the tool: the destination's key is compared with the keys of the source State's instances on the page |

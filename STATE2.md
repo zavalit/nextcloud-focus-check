@@ -1,6 +1,6 @@
 # R6 state: the UJG proof
 
-Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `3eea28b` · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `0b493a3`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit):** `plan.md` and `STATE.md` (R6 moved out, pointers left), `plan2.md`, this file, `package.json` (scripts `walk`, `walk:snapshot`, `walk:validate`, `walk:derive`), `ujg/`, `walker/`.
+Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `3eea28b` · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `07813cd`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit):** `plan.md` and `STATE.md` (R6 moved out, pointers left), `plan2.md`, this file, `package.json` (scripts `walk`, `walk:snapshot`, `walk:validate`, `walk:derive`), `ujg/`, `walker/`.
 
 Each R6 session: read [plan2.md](plan2.md), then this file. The R5 rules in [plan.md](plan.md) and [STATE.md](STATE.md) still apply: the owner commits, nothing is posted upstream, and the harness hash must not change.
 
@@ -23,7 +23,7 @@ Registered 2026-12-02 (owner decision 9), before any walk. "Go to file below/abo
     - ↑ marks `echo.txt` (as the BLOCKED prediction assumes);
     - the headings are "‹folder› - All files" for Projects, focus-fixtures and single;
     - the crumb hrefs (`/apps/files/files`, `/apps/files/files/94?dir=/Projects`) load unchanged.
-- [x] 2 UJG model in [ujg/](ujg/files.yamlld): 9 nested YAML-LD documents joined by `imports`. Root `files.yamlld`; 4 version-free `graph/` documents; `surface/nc35`, `observability/nc35`, `observability/messages.en` and `operability/nc35-keyboard`. `node walker/validate.mjs` → **`conforms: true`** against spec-ujg `0b493a3`. Tweak log: [ujg/TWEAKS.md](ujg/TWEAKS.md).
+- [x] 2 UJG model in [ujg/](ujg/files.yamlld): 9 nested YAML-LD documents joined by `imports`. Root `files.yamlld`; 4 version-free `graph/` documents; `surface/nc35`, `observability/nc35`, `observability/messages.en` and `operability/nc35-keyboard`. `node walker/validate.mjs` → **`conforms: true`** against spec-ujg `07813cd` (before that, `0b493a3`). Tweak log: [ujg/TWEAKS.md](ujg/TWEAKS.md).
 - [x] 3 [walker/web-adapter.json](walker/web-adapter.json) (every line cites its source: ED, APG or the HTML Standard) and [walker/apps/nextcloud-35.json](walker/apps/nextcloud-35.json). The tool is written too: `load.mjs`, `validate.mjs`, `derive.mjs`, `walk.spec.ts`, `playwright.config.ts`, and [walker/predictions.json](walker/predictions.json) (the predictions as data). `report.mjs` is deferred to step 7, once the outcome format has met real runs.
 - [x] 4 Honesty audit (last re-run 2026-12-02, after D9):
   - the only key names in `ujg/` are ShortcutStep `keyHint`s: ArrowDown, ArrowUp, and Escape ×2;
@@ -32,6 +32,11 @@ Registered 2026-12-02 (owner decision 9), before any walk. "Go to file below/abo
   - harness hash still `a818a7f1cb44`;
   - not run yet: derive into `walker/checks.json`, and any walk. A dry derive went to the scratchpad only: 83 checks, and every prediction row maps to at least one check. `npx playwright test -c walker/playwright.config.ts --list` loads the walker against that dry file;
   - **stopped for the owner's review and commit** (plan step 4).
+- [x] 4b Smoke run of the controls (`WALK_PREDICTED=pass WALK_TAG=R6-SMOKE`, 26 checks whose laws are all predicted PASS; records and outcomes under `R6-SMOKE/`, apart from the walk), 2026-12-02. **25 of 26 PASS**, fixtures `ok` after each:
+  - row names, crumbs, the folder heading, the menu, the picker, the settings dialog and the "after ↓" configuration all work;
+  - K3 of `#close-settings` passes by button (Enter, Space) and by `#dismiss-settings` from all 12 stops, so Escape works on the settings switches;
+  - the one failure was the href rule on fresh Enter on Projects (D13). Rerun after the fix: PASS (r02), fixtures `ok`. **All 26 controls pass.**
+  - Observation, not a check: after going up to Projects, the folder you came from becomes the hidden active row while focus is on `body`, the same split as lead C.
 - [ ] 5 Derive `walker/checks.json` (`node walker/derive.mjs`); every prediction row has a check. **The owner commits.**
 - [ ] 6 Walk on 35, Chromium; run each predicted FAIL and each surprise 2 more times; apply the counting rule
 - [ ] 7 Report → `report/ujg-proof.md`, with the tweaks in `ujg/TWEAKS.md`
@@ -40,7 +45,7 @@ Registered 2026-12-02 (owner decision 9), before any walk. "Go to file below/abo
 ## Owner decisions after step 4 (2026-12-02)
 
 Recorded in plan2.md as decisions 6 to 9. Decisions 6 to 8 change no expected behavior. Decision 9 adds lead C and leaves the other predictions as they were.
-- **6, K3 is UJG's own check.** An InvokingTransition's exit "resumes the source State", so the user is at that State again (focus in it). T1 is closed.
+- **6, K3 is UJG's own check.** An InvokingTransition's exit "resumes the source State", so the user is at that State again (focus in it). The owner added the check to ED as Operability runner rule 8 (spec-ujg `07813cd`). T1 is closed.
 - **7, dismissing a dialog.** The spec (`0b493a3`) models a dismiss as its own local Transition into an exit. The model has `#dismiss` and `#dismiss-settings`, each with one ShortcutStep carrying the Escape hint. `defaultExit` was tried and withdrawn the same day. T2 is closed.
 - **9, being at a member means focus.** ↓'s intent is that focus moves to the next row; Files' hidden active row is app behavior, not something UJG must model. The model drops the "current" event and the CSS locator (T3 closed), the class becomes a safety guard in the app config, and the old T13 ("situations") is withdrawn: walking ↓ and then another materialization is a path of two transitions, and which paths to walk is test coverage.
 - **8, per-key verdicts are UJG's.** The spec (`0b493a3`) has the runner check each gesture on its own and treats each materialization as its own claim; there is at most one primary materialization per transition. T5 is closed.
@@ -57,15 +62,18 @@ Each was decided before any walk.
   - wrap detection uses tracer element ids instead of `cycleOf`.
 - **D5, order:** K4 sweeps of materializations off the start page (`#dismiss`, `#dismiss-settings`) run after fresh K1, because they are reached by a passing fresh path.
 - **D6, gestures:** when one ActivationStep varies, later steps use the same gesture if their role takes it, and otherwise their role's first gesture (the plan fixed only the earlier steps). Space on a menu item is optional in the APG menu pattern, so its failure would be UX.
-- **D7, adapter:** the href rule exempts same-document fragment links (`href="#"`, the skip links). A member move with no neighbor in its direction (for example, forward from the last row) is N/A.
+- **D7, adapter:** the href rule exempted same-document fragment links (`href="#"`, the skip links); the rule itself was removed in D13. A member move with no neighbor in its direction (for example, forward from the last row) is N/A.
 - **D8, model:** `label` is a Graph term, so Surface, Observability and Operability documents list the Graph context (T10). Instance keys use a `${name}` feature convention (T7). A located MoveStep is performed as move-until-target (T8). Following ED runner rule 3, a located MoveStep always presses at least once.
 - **D9, model and predictions (decision 7):** the second materializations of `#close` and `#close-settings` (Escape) became the Transitions `#dismiss` and `#dismiss-settings`. Prediction rows L2, A-dismiss, close-dismiss-K4, settings-K3-dismiss and settings-K4 now name `#mat-dismiss` and `#mat-dismiss-settings`; the keys, stops and expected outcomes are unchanged.
 - **D10, app config (from step 1b):** the active row's CSS class is evidenced by calibration.json, not only by R5's tracer. Since decision 9 it is used only by the app config's guard.
 - **D11, configurations (decision 9):** the "after ↓/↑" configurations press the key once from the initial focus, whatever its own result. They no longer wait for a passing K4 stop, because under decision 9 no stop is expected to pass (C). For L1, B and L1-like this is the same key press as before: ↓ from `body`, which step 1b showed makes `single` the active row.
 - **D12, model and walker (decision 9):** `#current`, `#bind-row-current` and `#loc-row-highlight` are removed. The walker recognizes the user at a member by focus, and a member move passes only if focus lands in the neighboring member. K2 attribution compares the destination's key with the keys of the source State's instances on the page instead of a "current" row. A K4 stop 0 outside the source State's Surface is N/A. For a member move the walker starts from the first member with a neighbor in that direction, since no activation is involved.
+- **D13, adapter (after the smoke run):** the href rule is removed from the verdicts; the href is still recorded. In the smoke run, fresh Enter on the Projects crumb did reach Projects (`#go-to-folder` attributed, K1 otherwise met). But Files puts the id of the folder you came from into the URL (`/apps/files/files/2880?dir=/Projects` against the href `/apps/files/files/94?dir=/Projects`) and makes that folder the hidden active row, so the URL never equals the href. That was a false FAIL on a control. B does not need the rule: the folder check decides it. The B rows now say "lands on `single`, not Projects"; the expected FAIL is unchanged.
+- **D14, plan (owner):** the coverage rule is stated generically in plan2.md (every materialization once; every two-step path that stays on the same page; every focus stop of a shortcut's source), and derive selects the two-step paths by that rule (an AdjacentTransition, or a local Transition into a State of the same Journey) instead of "AdjacentTransition that starts with a shortcut". In this model it yields the same configurations and the same 83 checks.
+- **D15, spec `07813cd` (owner):** ED Operability runner rule 8 now covers K3 (the user must be at the resumed source occurrence). The model re-validates against `07813cd`, and K3 is labeled "ED runner rule 8" in the tool. No check or prediction changes.
 - **Confirmed, no change:**
   - the help lists "↓ Go to file below" and "↑ Go to file above", as the plan assumed;
   - picker stop 0 (the filter) is the only text field among its first 12 stops, so A's "non-text stops" are stops 1 to 11;
   - most settings stops are switches and radios (inputs, not text fields), so the "should pass" K4 prediction for `#dismiss-settings` stands as written.
 
-Tool calls under R6: about 115 so far.
+Tool calls under R6: about 125 so far (over the plan's 120; the owner sets the stop line).

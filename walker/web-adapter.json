@@ -107,10 +107,6 @@
       "source": "APG Switch pattern: 'Space: toggles the switch. Enter (Optional): toggles the switch' (https://www.w3.org/WAI/ARIA/apg/patterns/switch/#keyboardinteraction)."
     }
   },
-  "href": {
-    "rule": "An activated element with an href must land on that href: after the activation, the page URL (path and query) must equal the href resolved against the page URL at some point before the destination wait ends. Same-document fragment links (the href differs from the current URL only in its fragment, including href=\"#\") are exempt: following them does not change the document, so there is nothing to land on.",
-    "source": "HTML Standard, the a element's activation behavior and 'following hyperlinks' (https://html.spec.whatwg.org/multipage/links.html#following-hyperlinks-2); 'navigate to a fragment' (https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-fragid)."
-  },
   "shortcut": {
     "hintNamespace": "org.openuji.walker",
     "hintKey": "keyHint",
@@ -118,8 +114,8 @@
     "source": "ED Operability, ShortcutStep ('acts on that object without the user reaching it first'); APG Dialog (Modal) pattern 'Escape: Closes the dialog.' (https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#keyboardinteraction) for the model's dismiss hints."
   },
   "returnFocus": {
-    "rule": "When an invoked Journey reaches an exit, the source State resumes (UJG Graph, InvokingTransition), so the user is at it again: on the keyboard, focus is inside the instance that the source State's Surface binding locates.",
-    "source": "UJG Graph, InvokingTransition. APG agrees: 'When a dialog closes, focus returns to the element that invoked the dialog' (https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#keyboardinteraction)."
+    "rule": "ED Operability runner rule 8: when the transition reaches a JourneyExit of a Journey entered through an InvokingTransition, the destination is the resumed source State occurrence, and for a keyboard materialization the user must be at it: focus inside an object that a binding for the source State's Surface recognizes.",
+    "source": "ED Operability, runner rule 8 (spec-ujg 07813cd); UJG Graph, InvokingTransition. APG agrees: 'When a dialog closes, focus returns to the element that invoked the dialog' (https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#keyboardinteraction)."
   },
   "features": {
     "$comment": "AccessibleFeature names this adapter can match, as Playwright getByRole options.",

@@ -20,7 +20,7 @@ A separate spike after R5, started 2026-12-02 · Progress: [STATE2.md](STATE2.md
 3. **The proof walks the real app** (nc35, Chromium, the fixtures). It is not a static check.
 4. **Model only the screens behind the findings.** Use nested YAML-LD, composable, split into files joined by UJG `imports`.
 5. **B is a low-priority lead.** R6 covers it; no separate harness run.
-6. **K3 is UJG's own check** (added 2026-12-02, after step 4): an InvokingTransition's exit "resumes the source State", so the user must be at that State again (focus in it). No new postcondition is needed; T1 is closed.
+6. **K3 is UJG's own check** (added 2026-12-02, after step 4): an InvokingTransition's exit "resumes the source State", so the user must be at that State again (focus in it). No new postcondition is needed. The owner added the check to ED Operability as runner rule 8 (spec-ujg `07813cd`); T1 is closed.
 7. **Dismissing a dialog** (added 2026-12-02; spec-ujg `0b493a3`): a dismiss is its own local Transition from the dialog's State into an exit (ED Graph, JourneyExit). The model has `#dismiss` (picker → closed) and `#dismiss-settings` (settings → closed), each with one ShortcutStep on the dialog carrying the Escape hint. `defaultExit` was tried and withdrawn the same day. T2 is closed. Five prediction rows were relabeled from "#close by dismiss" to `#dismiss`; their keys, stops and expected behavior are unchanged.
 8. **Per-key verdicts are UJG's** (added 2026-12-02; spec-ujg `0b493a3`): every activation gesture performs an ActivationStep, a runner that checks several gestures performs the step once with each, and each materialization is its own claim. T5 is closed. A transition has at most one primary `TransitionMaterialization`; alternatives are `FallbackTransitionMaterialization`s, and this model needs none.
 9. **Being at a member means focus** (added 2026-12-02, before any walk): with a keyboard "the user is at the object that has focus" (ED Operability), so `#row-neighbors` ("Go to file below/above") is taken only when focus moves into the neighboring row. Files instead moves a hidden active row and leaves focus where it was. That split is a finding (lead C), not something UJG must model: the model has no "current" event and no CSS locator, and the active row's class is only a safety guard in the app config. Walking a materialization after another one is a path of two transitions; which paths to walk is test coverage.
@@ -105,7 +105,7 @@ Keyboard materializations. Every entry transition names its `materializationSour
 - `nextStop`/`previousStop` = Tab/Shift+Tab, bounded move-until-target (`tabTo`).
 - `nextItem`/`previousItem` = arrow keys inside the widget (`arrowTo`).
 - ActivationStep gestures by accessible role: button and menu item take Enter and Space; link takes Enter.
-- An element with an `href` must land on that href when activated.
+- ~~An element with an `href` must land on that href when activated.~~ Removed after the smoke run (D13): the destination binding decides; the href is recorded as evidence.
 - A ShortcutStep performs its hint.
 - The runner never fills in a missing detail (ED).
 
@@ -115,19 +115,22 @@ Keyboard materializations. Every entry transition names its `materializationSour
   - check before each ActivationStep that the user is at a matching object;
   - check that the transition was taken, through the destination's ObservationBinding;
   - perform each ActivationStep once per gesture;
-  - plus the adapter's href rule.
+  - ~~plus the adapter's href rule~~ (removed, D13).
 - **K2, siblings stay put** (Graph's CompositeState independence): a materialization aimed at one child journey must not make a sibling take a transition. K2 is supporting evidence only: it rests on the model's claim that the children are independent, and K1 carries each finding without it.
   - Attribution is through instance keys. Example: the new folder equals the key of a row that was on the page, so `#open-item` was taken.
-- **K3, the source State resumes** (Graph: an invoked journey's exit "resumes the source State"; owner decision 6):
+- **K3, the source State resumes** (ED Operability runner rule 8, spec-ujg `07813cd`; Graph: an invoked journey's exit "resumes the source State"; owner decision 6):
   - After the exit, the user must be at the source State again: focus is inside the instance that its Surface binding locates.
   - After an OutgoingTransition, the same check is a UX observation only.
 - **K4, a shortcut works from anywhere** (ShortcutStep: "acts on that object without the user reaching it first"):
   - A materialization that starts with a ShortcutStep must work from every focus stop inside its source State's Surface (the first instance), starting with the initial focus.
   - The sweep is capped at 12 stops.
-- **Getting there:** a materialization whose source State is not on the start page is reached first, by a passing fresh-configuration path; for example, `#move-or-copy` before `#close`.
-- **Configurations:**
-  - every materialization on the folder page runs fresh;
-  - it runs again after each AdjacentTransition materialization on that page (`#row-neighbors` forward and backward), performed once from the initial focus, whatever its own result (decision 9).
+- **Coverage rule** (added 2026-12-02, before any walk; owner). It names no lead or app, and derive applies it to any model:
+  1. **Every materialization once.** A materialization whose source State is on the start page runs fresh. Any other is reached first by a passing fresh path into its source State (for example, `#move-or-copy` before `#close`).
+  2. **Every two-step path that stays on the same page.** Take each start-page materialization A whose transition keeps the user on the same instance of the start State: an AdjacentTransition, or a local Transition into a State of the same Journey. Every start-page materialization B then runs again after A. A is performed once from the initial focus, whatever its own result; its result is its own check.
+  3. **Every focus stop of a shortcut's source.** A materialization that starts with a ShortcutStep runs from every focus stop inside its source State's Surface (first instance), starting with the initial focus, capped at 12 stops (K4).
+- **What the rule yields in this model:**
+  - rule 2's A: only `#row-neighbors` forward and backward, because every other start-page transition opens a dialog (`#move-or-copy`, `#open-settings`) or another folder (`#go-to-folder`, `#open-item`);
+  - the configurations: fresh, after `#row-neighbors` forward, after `#row-neighbors` backward.
 - **Gestures:** vary one ActivationStep at a time, in step order. Earlier steps use a gesture that already passed in the same configuration.
 - **Order:** K4 sweeps, then fresh K1, then the other configurations.
 
@@ -160,7 +163,7 @@ Add an npm script `walk`, modeled on `screencast`: `docker compose -f docker/com
 | L1 | K1 | `#move-or-copy`, Enter on "Actions", after `#row-neighbors` forward | No menu; `#open-item` taken (opens `single`) |
 | L1 | K1 | `#move-or-copy`, Space on "Actions" then Enter on "Move or copy", same configuration | No picker; `#open-item` taken |
 | L2 | K4 | `#dismiss` from the initial focus (filter field) | Picker still open |
-| B | K1, K2 | `#go-to-folder` to "Projects", Enter, after `#row-neighbors` forward | Lands on `single`, not the href; attributed to the file list |
+| B | K1, K2 | `#go-to-folder` to "Projects", Enter, after `#row-neighbors` forward | Lands on `single`, not Projects; attributed to the file list |
 | B | K1 | `#go-to-folder`, Space, every configuration (role button) | Nothing happens |
 | L1-like | K1, K2 | `#open-settings`, Enter, after `#row-neighbors` forward | No dialog; `#open-item` taken |
 | C (new, decision 9) | K4 | `#row-neighbors` forward and backward, from each stop inside a row | Focus stays where it was; only the hidden active row moves (seen from `body` in step 1b) |
@@ -203,7 +206,7 @@ Classes: A, L1 and L2 are APG. B with Enter is a WCAG 2.1.1 candidate (no key wo
    - each finding with its check, materialization and lead;
    - surprises triaged (a new lead or a false positive, with its cause);
    - **tweaks for the rewrite**, each with the place in the model that needed it:
-     - T1: closed by the owner (decision 6); K3 follows from InvokingTransition;
+     - T1: closed: the check is ED runner rule 8 (decision 6, spec-ujg `07813cd`);
      - T2: closed: a dismiss is its own Transition (decision 7);
      - T3: closed: not a UJG gap (decision 9); Files' hidden active row is app behavior, and its split from focus is lead C;
      - T4: sibling side effects of a step (K2);
@@ -223,12 +226,12 @@ A predicted FAIL counts as found only if both hold:
    - A: focus on `body` after the exit;
    - L1: no menu or picker, and the folder became `single` (`#open-item` attributed);
    - L2: the picker still present at the end of the destination wait, with focus in the filter field;
-   - B with Enter: the URL never equals the crumb's href, and the folder became `single`;
+   - B with Enter: the folder became `single`, not Projects;
    - B with Space: neither the URL nor the folder changed;
    - C: focus is in the row where the stop was (or nowhere), not in its neighbor.
 2. **The control for the same machinery passes in the same walk:**
    - path and picker recognition: fresh `#move-or-copy` K1 (Enter);
-   - folder recognition and the href rule: fresh `#go-to-folder` K1 with Enter;
+   - folder recognition: fresh `#go-to-folder` K1 with Enter;
    - the K3 machinery: K3 of `#close-settings` (FM-01), and a `#row-neighbors` sweep reaching stop 1 (focus in a row recognized);
    - dismiss recognition: K4 of `#dismiss` from a non-text stop.
 

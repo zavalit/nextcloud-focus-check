@@ -2,6 +2,8 @@
 // web adapter and an app config) against the running app, one fresh page load per check.
 //   VERSIONS=35 BROWSERS=chromium npm run walk
 //   WALK_ONLY='<regex on check ids>'  WALK_PREDICTED=fail (only checks with a predicted FAIL)
+//   WALK_PREDICTED=pass WALK_TAG=R6-SMOKE: smoke run of the controls only (no law predicted FAIL), kept apart
+//   from the walk: its records and outcomes go under <TAG>/ instead of R6/
 //   npm run walk -- --repeat-each=2
 // Generic: everything about the app comes from checks.json. Keyboard input only (page.keyboard), as in the
 // harness: no programmatic focus, no clicks, no injected state changes. Reads use Playwright's accessibility
@@ -11,7 +13,7 @@
 // an instance of a State when focus is inside the element its presence binding locates, and a member move
 // (AdjacentTransition) is taken when focus moves into the neighboring member.
 //
-// Laws (see derive.mjs): K1 ED runner rules plus the href rule; K2 siblings stay put; K3 the source State
+// Laws (see derive.mjs): K1 ED runner rules; K2 siblings stay put; K3 ED runner rule 8, the source State
 // resumes after an invoked Journey's exit (UX only after an OutgoingTransition); K4 a ShortcutStep works
 // from every stop. Verdicts: PASS, FAIL, BLOCKED (app guard, missing dependency, editable region), N/A (K4
 // stop outside the Surface, or a member move with no member or neighbor to move from or to).
@@ -28,7 +30,11 @@ const C: any = JSON.parse(readFileSync(CHECKS, 'utf8'))
 const HASH = createHash('sha256').update(JSON.stringify(C.checks)).digest('hex').slice(0, 12)
 const T = C.adapter.timing
 const ONLY = process.env.WALK_ONLY ? new RegExp(process.env.WALK_ONLY) : null
-const PREDICTED_FAIL = process.env.WALK_PREDICTED === 'fail'
+const PREDICTED = process.env.WALK_PREDICTED ?? ''
+const TAG = process.env.WALK_TAG || 'R6'
+const expects = (c: any) => Object.values<any>(c.predict ?? {}).map(p => p.expect)
+const selected = (c: any) => PREDICTED === 'fail' ? expects(c).includes('FAIL')
+	: PREDICTED === 'pass' ? expects(c).includes('PASS') && expects(c).every(e => e === 'PASS' || e === 'POSSIBLE') : true
 
 // ---------------------------------------------------------------------------------------------
 // Locators: UJG AccessibleLocator / CustomLocator -> Playwright locators
@@ -154,7 +160,7 @@ function memberTaken(m: any, before: Obs, after: Obs) {
 // Outcomes store (dependencies between checks: passing gestures, reach paths)
 // ---------------------------------------------------------------------------------------------
 function store(v: string, b: string, motion: string) {
-	const file = join(ROOT, 'results/raw', v, b, motion, 'R6', 'outcomes.jsonl')
+	const file = join(ROOT, 'results/raw', v, b, motion, TAG, 'outcomes.jsonl')
 	const all = (): any[] => existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(o => o.checksHash === HASH) : []
 	return { file, all, append: (o: any) => { mkdirSync(dirname(file), { recursive: true }); appendFileSync(file, JSON.stringify(o) + '\n') } }
 }
@@ -270,7 +276,7 @@ async function perform(page: Page, rec: Recorder, m: any, gestures: Record<strin
 	return { ok: true, href }
 }
 
-// Wait until the destination shows (or the materialization's effect is visible), sampling the URL.
+// Wait until the destination shows (or the materialization's effect is visible), sampling the URL (evidence only).
 async function awaitDestination(page: Page, rec: Recorder, m: any, before: Obs) {
 	const d = m.destination, urls = new Set([new URL(page.url()).pathname + new URL(page.url()).search]), t0 = Date.now()
 	const done = async () => {
@@ -344,14 +350,14 @@ const fixtures = async () => fixtureHooks ??= await import(pathToFileURL(join(RO
 
 for (const c of C.checks) {
 	if (ONLY && !ONLY.test(c.id)) continue
-	if (PREDICTED_FAIL && !Object.values<any>(c.predict ?? {}).some(p => p.expect === 'FAIL')) continue
+	if (!selected(c)) continue
 	test(c.id, async ({ page, startRun, baseURL, ncVersion, ncBrowser, ncMotion }) => {
 		test.setTimeout(240_000)
 		const st = store(ncVersion, ncBrowser, ncMotion)
 		const fx = await fixtures()
 		if (!resetDone) { await fx[C.app.fixtures.reset](baseURL); resetDone = true }
 		const m = C.materializations[c.materialization]
-		const rec = await startRun('R6', c.id.replace(/[^\w.-]+/g, '_'), { check: c.id, checksHash: HASH, laws: c.laws, predict: c.predict })
+		const rec = await startRun(TAG, c.id.replace(/[^\w.-]+/g, '_'), { check: c.id, checksHash: HASH, laws: c.laws, predict: c.predict })
 		const out: any = { check: c.id, law: c.law, materialization: c.materialization, configuration: c.configuration.id, variant: c.variant, stop: c.stop ?? null, checksHash: HASH, run: rec.runId, at: new Date().toISOString(), steps: [] as any[], laws: {} as any, predict: c.predict }
 		let touched = false
 		try {
@@ -419,15 +425,16 @@ for (const c of C.checks) {
 			await rec.checkpoint('after')
 			Object.assign(out, { before, after, taken, unexplained, focus, urls: dest.urls, failedAt: r.failedAt ?? null, why: r.why ?? null })
 
-			// K1 / K4: every step held and the transition was taken; the href rule.
+			// K1 / K4: every step held and the transition was taken. A link's href is recorded as evidence, not judged:
+			// the destination binding decides (D13: an app may land on the right page under a different URL).
 			const member = m.destination.kind === 'member' ? memberTaken(m, before, after) : null
 			const tookIt = r.ok && (member ? member.ok : took(taken, m))
-			const hrefOk = !r.href || (dest.urls ?? []).includes(r.href)
+			out.href = r.href ? { href: r.href, landed: (dest.urls ?? []).includes(r.href) } : null
 			const others = taken.filter(t => !took([t], m)).map(t => t.transition)
 			out.laws[c.law] = {
-				pass: tookIt && hrefOk, source: c.varies?.optional ? 'UX' : 'APG',
-				expected: `${m.transition} taken${member ? ` (focus into ${member.expected})` : ''}${r.href ? `, landing on ${r.href}` : ''}`,
-				actual: r.ok ? `${tookIt ? 'taken' : 'not taken'}${member ? ` (focus in ${after.focusAt[m.destination.probe] ?? 'no member'})` : ''}${others.length ? `; taken instead or also: ${others.join(', ')}` : ''}${r.href && !hrefOk ? `; href ${r.href} not reached (urls: ${dest.urls.join(' ')})` : ''}`
+				pass: tookIt, source: c.varies?.optional ? 'UX' : 'APG',
+				expected: `${m.transition} taken${member ? ` (focus into ${member.expected})` : ''}`,
+				actual: r.ok ? `${tookIt ? 'taken' : 'not taken'}${member ? ` (focus in ${after.focusAt[m.destination.probe] ?? 'no member'})` : ''}${others.length ? `; taken instead or also: ${others.join(', ')}` : ''}`
 					: `failed at ${r.failedAt}: ${r.why}${others.length ? `; taken: ${others.join(', ')}` : ''}`,
 			}
 			// Step outcomes for later gesture choices: an activation passed if the next step held (or the transition was taken).
