@@ -1,6 +1,6 @@
 # R6 state: the UJG proof
 
-Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `972cc8b` (steps 0 to 4b) · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `07813cd`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit, step 5):** `walker/checks.json` (new), `walker/predictions.json` and `plan2.md` (row C-stop0, D16), this file.
+Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `2c6607b` (step 5, with `walker/checks.json`) · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `07813cd`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit, step 6):** this file. The walk's records are git-ignored (`results/raw/35/chromium/no-preference/R6/`, 61 MB).
 
 Each R6 session: read [plan2.md](plan2.md), then this file. The R5 rules in [plan.md](plan.md) and [STATE.md](STATE.md) still apply: the owner commits, nothing is posted upstream, and the harness hash must not change.
 
@@ -37,12 +37,29 @@ Registered 2026-12-02 (owner decision 9), before any walk. "Go to file below/abo
   - K3 of `#close-settings` passes by button (Enter, Space) and by `#dismiss-settings` from all 12 stops, so Escape works on the settings switches;
   - the one failure was the href rule on fresh Enter on Projects (D13). Rerun after the fix: PASS (r02), fixtures `ok`. **All 26 controls pass.**
   - Observation, not a check: after going up to Projects, the folder you came from becomes the hidden active row while focus is on `body`, the same split as lead C.
-- [x] 5 Derive → [walker/checks.json](walker/checks.json) (`node walker/derive.mjs`, 2026-12-02; no walk yet). **Waiting for the owner's commit**; the walk (step 6) starts only after it.
+- [x] 5 Derive → [walker/checks.json](walker/checks.json) (`node walker/derive.mjs`, 2026-12-02). The owner committed it in `2c6607b` before the walk (`4b416a7` had left it out).
   - `node walker/validate.mjs`: `conforms: true`, spec-ujg `07813cd38484`, clean; `meta.spec` in checks.json records the same commit, and `meta` holds the sha256 of every model source, the adapter, the app config and the predictions (`d44de3ca4628`);
   - **83 checks**: K4 48, K1 35; fresh 61, after ↓ 11, after ↑ 11. Same count as the dry derive at step 4;
   - coverage both ways: each of the 21 prediction rows maps to at least one check, and every check carries a prediction (the first derive left 2 checks with none: D16);
   - the walker lists all 83 checks from this file (`npx playwright test -c walker/playwright.config.ts --list`); harness hash still `a818a7f1cb44`.
-- [ ] 6 Walk on 35, Chromium; run each predicted FAIL and each surprise 2 more times; apply the counting rule
+- [x] 6 Walk on nc35, Chromium, 2026-12-02, against `walker/checks.json` as committed in `2c6607b` (checks hash `a6f44142808c` in every outcome). Records: `results/raw/35/chromium/no-preference/R6/` (`outcomes.jsonl` plus one folder per check).
+  - **Full walk (r01):** `VERSIONS=35 BROWSERS=chromium npm run walk`, 25 min. 83 checks: **26 PASS, 28 FAIL, 9 BLOCKED, 20 N/A, 0 ERROR**. Playwright's 28 failed tests are exactly the 28 FAIL verdicts. The fixture exit check was `ok` after each of the 71 checks that loaded a page; the other 12 are K4 stops after a sweep ended, which load no page.
+  - **Reruns (r02, r03):** `WALK_PREDICTED=fail … npm run walk -- --repeat-each=2`, 27 min: the 42 checks with a predicted FAIL, which include the surprises (C stops 5 to 11), twice each. Fixtures `ok` after every page load, no ERROR. 167 outcomes in all.
+  - **Against the predictions:**
+    - every predicted FAIL failed 3/3: A-button 2/2 checks, A-dismiss 11/11, L2 1/1, L1-actions 1/1, L1-item 1/1, B-enter (K1 and K2) 1/1, B-space 2/2, L1-like (K1 and K2) 1/1, and C at stops 1 to 4, 8/8;
+    - every predicted PASS passed: the other 24 K1 checks, `#dismiss` K4 from stops 1 to 11, and the settings controls (K1, K3 by button and by dismiss, K4 from all 12 stops);
+    - the 9 predicted BLOCKED checks blocked (`echo.txt` active after ↑), and the predicted N/A came out N/A (C-stop0 2/2, C-config 4/4);
+    - **one surprise, 14 checks:** C at stops 5 to 11 gave N/A 3/3, not FAIL. See S1 below.
+  - **Counting rule:**
+    - (1) every run shows its lead's mechanism: A 39/39 runs (focus on `body` after the picker's exit); L1 6/6 (no menu, or no picker, and `#open-item` attributed: the folder became `single`; L1-item ran with Space on "Actions"); L2 3/3 (picker still open, focus in "Filter file list"); B with Enter 3/3 (folder `single`, `#open-item` attributed); B with Space 6/6 (URL and folder unchanged); L1-like 3/3 (no dialog, folder `single`); C 24/24 (after ↓/↑ focus is still in the row of the stop, `single` or `alpha.txt`);
+    - (2) every control passed in the same walk (r01): fresh `#move-or-copy` K1 with Enter; fresh `#go-to-folder` K1 with Enter (Projects reached); K3 of `#close-settings` (Enter and Space); the `#row-neighbors` sweep reached stop 1 and recognized the user at `single`; K4 of `#dismiss` from stops 1 to 11;
+    - **so A, L1, L2, B (Enter and Space), L1-like and C count as found.** No result is INCONCLUSIVE, and the walker was not changed.
+  - **Surprises and observations, triaged:**
+    - **S1, prediction encoding, not a finding:** plan2.md row C says "from each stop inside a row", but `walker/predictions.json` encoded it as stops 1 to 11 without checking how many stops a row has. A row has 4 Tab stops (checkbox, name, "Sharing options", "Actions"; already visible in `walker/ax/folder-page.stops.json`). Stop 5 leaves the row, so the walker ends the sweep there (N/A in r01, r02 and r03, each with its own page load) and stops 6 to 11 are N/A without a page load. Neither a new lead nor a false positive. The prediction is left as registered, and C counts on stops 1 to 4.
+    - **S2, walker evidence, no verdict affected:** when the walker's own MoveStep Tabs into the crumbs, it records "`#crumb-neighbors` taken (focus moved from outside into Projects)". A member move needs a member to start from, so this is an attribution error. It affects no verdict: K2 looks only at sibling Journeys, and `#crumb-neighbors` is in the same Journey as `#go-to-folder`. Not fixed, because a walker fix means a full re-walk (counting rule); the owner decides. For the report.
+    - **K3 UX after an OutgoingTransition (POSSIBLE, by hand):** after `#go-to-folder` (to Projects) and `#open-item` (into `single`) focus is on `body` in all 6 runs where the transition was taken. This is a UX note (focus is not placed in the new folder), not a finding.
+    - **C detail:** from the row checkbox (stop 1), ↓/↑ change nothing, and the URL keeps no file id (shortcuts ignore inputs). From stops 2 to 4 the hidden active row moves (a file id enters the URL). Focus stays where it was in both cases.
+  - Verification: the harness hash is still `a818a7f1cb44`, and the working tree is clean apart from this file.
 - [ ] 7 Report → `report/ujg-proof.md`, with the tweaks in `ujg/TWEAKS.md`
 - [ ] 8 Optional: the same Graph on 33, 34 and Firefox
 
@@ -81,4 +98,4 @@ Each was decided before any walk.
   - picker stop 0 (the filter) is the only text field among its first 12 stops, so A's "non-text stops" are stops 1 to 11;
   - most settings stops are switches and radios (inputs, not text fields), so the "should pass" K4 prediction for `#dismiss-settings` stands as written.
 
-Tool calls under R6: about 150 so far, 25 of them in step 5 (over the plan's 120; the owner sets the stop line).
+Tool calls under R6: about 170 so far: 25 in step 5, 20 in step 6 (over the plan's 120; the owner sets the stop line).
