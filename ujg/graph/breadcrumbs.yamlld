@@ -1,0 +1,40 @@
+# Breadcrumbs of the folder page: one crumb per folder on the path. Every crumb enters the same entry of
+# #files; only the folder shown differs, so #go-to-folder uses toEntry, not an EntrySelector.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: graph/breadcrumbs.yamlld
+type: UJGDocument
+nodes:
+  - id: "#breadcrumbs"
+    type: Journey
+    label: Breadcrumbs
+    entries:
+      - id: "#breadcrumbs-entry"
+        type: JourneyEntry
+        state: "#crumb"
+    defaultEntry: "#breadcrumbs-entry"
+    states:
+      - id: "#crumb"
+        type: State
+        label: Crumb
+        entryTransitions:
+          - id: "#go-to-folder"
+            type: OutgoingTransition
+            label: Go to folder
+            toEntry: "#files-entry"
+            command:
+              id: "#cmd-go-to-folder"
+              type: Command
+              label: Go to folder
+  - id: "#crumbs"
+    type: StateCollection
+    label: Crumbs
+    memberState: "#crumb"
+    memberTransitions:
+      - id: "#crumb-neighbors"
+        type: AdjacentTransition
+        label: Neighboring crumbs
+        from: "#crumb"
+        to: "#crumb"

@@ -1,0 +1,132 @@
+# Keyboard materializations on nc35's Files app. Steps name move kinds and activations only; a platform
+# adapter performs them. Key names appear only as ShortcutStep hints in Core extensions (model rule).
+# Not materialized: #crumb-neighbors, #copy and #move (Copy and Move need the picker's own folder
+# navigation). Opening a row with a key while the row is reached by list navigation is not in Files'
+# published help, so it is not modeled.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld # for label only
+  - https://ujg.specs.openuji.org/ed/ns/observability.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/operability.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: operability/nc35-keyboard.yamlld
+type: UJGDocument
+nodes:
+  # ---- Entry transitions on the folder page ---------------------------------------------------------
+  - id: "#mat-go-to-folder"
+    type: TransitionMaterialization
+    label: Go to folder by keyboard
+    materializationTransition: "#go-to-folder"
+    materializationSourceState: "#crumb"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - { id: "#mat-go-to-folder-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-crumb" }
+      - { id: "#mat-go-to-folder-2", type: ActivationStep, previousStep: "#mat-go-to-folder-1", stepLocator: "#loc-crumb" }
+
+  - id: "#mat-open-item"
+    type: TransitionMaterialization
+    label: Open a row by keyboard
+    materializationTransition: "#open-item"
+    materializationSourceState: "#row"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - { id: "#mat-open-item-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-open" }
+      - { id: "#mat-open-item-2", type: ActivationStep, previousStep: "#mat-open-item-1", stepLocator: "#loc-open" }
+
+  - id: "#mat-move-or-copy"
+    type: TransitionMaterialization
+    label: Move or copy from the row menu by keyboard
+    materializationTransition: "#move-or-copy"
+    materializationSourceState: "#row"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - { id: "#mat-move-or-copy-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-actions" }
+      - { id: "#mat-move-or-copy-2", type: ActivationStep, previousStep: "#mat-move-or-copy-1", stepLocator: "#loc-actions" }
+      - { id: "#mat-move-or-copy-3", type: MoveStep, previousStep: "#mat-move-or-copy-2", stepMoveKind: ujgoperability:nextItem, stepLocator: "#loc-move-or-copy" }
+      - { id: "#mat-move-or-copy-4", type: ActivationStep, previousStep: "#mat-move-or-copy-3", stepLocator: "#loc-move-or-copy" }
+
+  - id: "#mat-open-settings"
+    type: TransitionMaterialization
+    label: Open Files settings by keyboard
+    materializationTransition: "#open-settings"
+    materializationSourceState: "#nav"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - { id: "#mat-open-settings-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-files-settings" }
+      - { id: "#mat-open-settings-2", type: ActivationStep, previousStep: "#mat-open-settings-1", stepLocator: "#loc-files-settings" }
+
+  # ---- Neighboring rows (Files help: Files settings > Keyboard shortcuts > Navigation) -----------------
+  - id: "#mat-row-neighbors-forward"
+    type: TransitionMaterialization
+    label: Go to the file below
+    materializationTransition: "#row-neighbors"
+    materializationDirection: ujgoperability:forward
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - id: "#mat-row-neighbors-forward-1"
+        type: ShortcutStep
+        stepLocator: "#loc-file-table"
+        extensions:
+          org.openuji.walker:
+            keyHint: ArrowDown
+            source: 'Files help, Files settings > Keyboard shortcuts > Navigation: "↓ Go to file below" (walker/ax/settings.aria.yaml; FilesAppSettingsShortcuts.vue at v35.0.3)'
+  - id: "#mat-row-neighbors-backward"
+    type: TransitionMaterialization
+    label: Go to the file above
+    materializationTransition: "#row-neighbors"
+    materializationDirection: ujgoperability:backward
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - id: "#mat-row-neighbors-backward-1"
+        type: ShortcutStep
+        stepLocator: "#loc-file-table"
+        extensions:
+          org.openuji.walker:
+            keyHint: ArrowUp
+            source: 'Files help, Files settings > Keyboard shortcuts > Navigation: "↑ Go to file above" (walker/ax/settings.aria.yaml; FilesAppSettingsShortcuts.vue at v35.0.3)'
+
+  # ---- Leaving the picker ---------------------------------------------------------------------------
+  - id: "#mat-close-button"
+    type: TransitionMaterialization
+    label: Close the picker with its Close button
+    materializationTransition: "#close"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - { id: "#mat-close-button-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-picker-close" }
+      - { id: "#mat-close-button-2", type: ActivationStep, previousStep: "#mat-close-button-1", stepLocator: "#loc-picker-close" }
+  - id: "#mat-close-dismiss"
+    type: TransitionMaterialization
+    label: Dismiss the picker
+    materializationTransition: "#close"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - id: "#mat-close-dismiss-1"
+        type: ShortcutStep
+        stepLocator: "#loc-picker"
+        extensions:
+          org.openuji.walker:
+            keyHint: Escape
+            source: Platform dismiss key of a modal dialog (APG dialog pattern). The model has no dismiss step (tweak T2).
+
+  # ---- Leaving Files settings -----------------------------------------------------------------------
+  - id: "#mat-close-settings-button"
+    type: TransitionMaterialization
+    label: Close Files settings with its Close button
+    materializationTransition: "#close-settings"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - { id: "#mat-close-settings-button-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-settings-close" }
+      - { id: "#mat-close-settings-button-2", type: ActivationStep, previousStep: "#mat-close-settings-button-1", stepLocator: "#loc-settings-close" }
+  - id: "#mat-close-settings-dismiss"
+    type: TransitionMaterialization
+    label: Dismiss Files settings
+    materializationTransition: "#close-settings"
+    materializationModality: ujgobservability:keyboard
+    materializationSteps:
+      - id: "#mat-close-settings-dismiss-1"
+        type: ShortcutStep
+        stepLocator: "#loc-settings"
+        extensions:
+          org.openuji.walker:
+            keyHint: Escape
+            source: Platform dismiss key of a modal dialog (APG dialog pattern). The model has no dismiss step (tweak T2).

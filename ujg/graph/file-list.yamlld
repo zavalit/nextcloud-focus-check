@@ -1,0 +1,55 @@
+# File list of the folder page: one row per file or folder. Opening a row enters a different entry per
+# row (folders enter #files, files open a viewer), so #open-item uses an EntrySelector; the viewer is out
+# of scope, so #files is its only candidate. "Move or copy" invokes the picker and returns to the row.
+# The row's Actions menu is not a State: it is the path of #move-or-copy in Operability.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: graph/file-list.yamlld
+type: UJGDocument
+nodes:
+  - id: "#file-list"
+    type: Journey
+    label: File list
+    entries:
+      - id: "#file-list-entry"
+        type: JourneyEntry
+        state: "#row"
+    defaultEntry: "#file-list-entry"
+    states:
+      - id: "#row"
+        type: State
+        label: Row
+        entryTransitions:
+          - id: "#open-item"
+            type: OutgoingTransition
+            label: Open
+            entrySelector: "#opened-item"
+            command:
+              id: "#cmd-open"
+              type: Command
+              label: Open
+          - id: "#move-or-copy"
+            type: InvokingTransition
+            label: Move or copy
+            toEntry: "#picker-entry"
+            command:
+              id: "#cmd-move-or-copy"
+              type: Command
+              label: Move or copy
+  - id: "#opened-item"
+    type: EntrySelector
+    label: Opened file or folder
+    candidateJourneys:
+      - "#files"
+  - id: "#rows"
+    type: StateCollection
+    label: Rows
+    memberState: "#row"
+    memberTransitions:
+      - id: "#row-neighbors"
+        type: AdjacentTransition
+        label: Neighboring rows
+        from: "#row"
+        to: "#row"

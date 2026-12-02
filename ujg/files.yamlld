@@ -1,0 +1,40 @@
+# R6: UJG model of the Nextcloud Files screens behind the R5 findings (plan2.md).
+# Root document. It imports every other document of the model; validate the closure with
+#   node walker/validate.mjs
+# Graph documents are version-free. Surface, Observability and Operability bind them to nc35.
+# The model names no bug. Roles and names come from the accessibility snapshots in walker/ax/.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: files.yamlld
+type: UJGDocument
+imports:
+  - graph/breadcrumbs.yamlld
+  - graph/file-list.yamlld
+  - graph/move-or-copy.yamlld
+  - graph/navigation.yamlld
+  - surface/nc35.yamlld
+  - observability/messages.en.yamlld
+  - observability/nc35.yamlld
+  - operability/nc35-keyboard.yamlld
+nodes:
+  - id: "#files"
+    type: Journey
+    label: Files folder
+    entries:
+      - id: "#files-entry"
+        type: JourneyEntry
+        label: Open a folder
+        state: "#folder-page"
+    defaultEntry: "#files-entry"
+    states:
+      # The folder page: breadcrumbs, the file list and the app navigation are on screen together and
+      # independent; moving in one does not move another.
+      - id: "#folder-page"
+        type: CompositeState
+        label: Folder page
+        subjourneys:
+          - "#breadcrumbs"
+          - "#file-list"
+          - "#navigation"

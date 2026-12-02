@@ -12,7 +12,12 @@
     "summarize": "node scripts/summarize.mjs",
     "screencast": "docker compose -f docker/compose.yml run --rm -e VERSIONS -e BROWSERS playwright npx playwright test -c screencast/playwright.config.ts",
     "screencast:convert": "node screencast/convert.mjs",
-    "try": "node --disable-warning=ExperimentalWarning screencast/try.mjs"
+    "try": "node --disable-warning=ExperimentalWarning screencast/try.mjs",
+    "walk": "docker compose -f docker/compose.yml run --rm -e VERSIONS -e BROWSERS -e WALK_CHECKS -e WALK_ONLY -e WALK_PREDICTED playwright npx playwright test -c walker/playwright.config.ts",
+    "walk:snapshot": "docker compose -f docker/compose.yml run --rm -e VERSIONS -e BROWSERS -e WALK_SNAPSHOT=1 playwright npx playwright test -c walker/playwright.config.ts",
+    "walk:validate": "node walker/validate.mjs",
+    "walk:derive": "node walker/derive.mjs",
+    "walk:report": "node walker/report.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1"

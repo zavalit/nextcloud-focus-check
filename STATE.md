@@ -1,11 +1,8 @@
 # Spike state
 
-Plan **R5** (simplified; L1 corrected in step 1.3) · Updated 2026-11-30 · Last commit `38321f9` (step 2, by the owner; content hash `a818a7f1cb44`, the same as every step 2 run) · **Uncommitted (for the owner to commit):**
-- step 3: [notes/03-root-cause.md](notes/03-root-cause.md), [notes/03-summary.md](notes/03-summary.md), the step 3 section of [report/duplicates.md](report/duplicates.md), `report/duplicates-raw/round4.jsonl`, `results/matrix.md`, `results/summary.json`;
-- step 4: [report/README.md](report/README.md), `report/evidence/`, [report/recommendations.md](report/recommendations.md);
-- [notes/recommendation-inputs.md](notes/recommendation-inputs.md) and this file.
+Plan **R5** (complete) · Updated 2026-12-02 · Last commit `3eea28b` (R5 steps 3 and 4 and the screencasts, by the owner; content hash `a818a7f1cb44`). **R6** (the UJG proof) is a separate spike: [plan2.md](plan2.md), [STATE2.md](STATE2.md).
 
-No harness file has changed, so all step 3 runs record `38321f9` and `a818a7f1cb44`. The raw runs in `results/raw/` are git-ignored.
+No harness file has changed since R5, so the content hash is still `a818a7f1cb44`. The raw runs in `results/raw/` are git-ignored.
 
 Each session: read [plan.md](plan.md), then this file. The R1–R4 plan and the long version of this file are in commit `7420318`.
 
@@ -62,6 +59,8 @@ Tool calls under R5: about 205 (1.1 and 1.2: about 33; 1.3: about 22; 1.4: about
 - **A:** FAIL on 33, 34 and 35, in Chromium and Firefox. Close button, Copy and Move each fail 10/10 in every pair.
 - **L1:** FAIL in every pair. Enter on the Actions button, Enter on the menu item, and the impact check each fail 10/10. The Space control passes 3/3.
 - **L2:** FAIL in every pair, 10/10. The control passes 3/3.
+
+**Lead B (registered 2026-12-02, low priority):** Enter on a breadcrumb opens the active file instead of going to the crumb's folder. Covered by R6, not by a harness run: see [STATE2.md](STATE2.md#lead-b).
 
 The step 2 statuses below are kept as written.
 

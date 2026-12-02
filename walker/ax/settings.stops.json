@@ -1,0 +1,255 @@
+{
+ "reachedBy": {
+  "i": 34,
+  "aria": "- link \"Files settings\":",
+  "tag": "a",
+  "roleAttr": null,
+  "href": "#",
+  "inRow": false,
+  "inDialog": false,
+  "inMenu": false,
+  "inNav": "Files"
+ },
+ "stable": true,
+ "initialFocus": {
+  "aria": "- link \"General\":",
+  "tag": "a",
+  "roleAttr": null,
+  "href": "#settings-section_settings",
+  "inRow": false,
+  "inDialog": true,
+  "inMenu": false,
+  "inNav": "Settings navigation"
+ },
+ "stops": [
+  {
+   "i": 0,
+   "aria": "- link \"General\":",
+   "tag": "a",
+   "roleAttr": null,
+   "href": "#settings-section_settings",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": "Settings navigation"
+  },
+  {
+   "i": 1,
+   "aria": "- link \"Appearance\":",
+   "tag": "a",
+   "roleAttr": null,
+   "href": "#settings-section_appearance",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": "Settings navigation"
+  },
+  {
+   "i": 2,
+   "aria": "- link \"Additional settings\":",
+   "tag": "a",
+   "roleAttr": null,
+   "href": "#settings-section_api-settings",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": "Settings navigation"
+  },
+  {
+   "i": 3,
+   "aria": "- link \"Warnings\":",
+   "tag": "a",
+   "roleAttr": null,
+   "href": "#settings-section_warning",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": "Settings navigation"
+  },
+  {
+   "i": 4,
+   "aria": "- link \"WebDAV\":",
+   "tag": "a",
+   "roleAttr": null,
+   "href": "#settings-section_webdav",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": "Settings navigation"
+  },
+  {
+   "i": 5,
+   "aria": "- link \"Keyboard shortcuts\":",
+   "tag": "a",
+   "roleAttr": null,
+   "href": "#settings-section_keyboard-shortcuts",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": "Settings navigation"
+  },
+  {
+   "i": 6,
+   "aria": "- switch \"Sort favorites first\" [checked]",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 7,
+   "aria": "- switch \"Sort folders before files\" [checked]",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 8,
+   "aria": "- switch \"Enable folder tree view\" [checked]",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 9,
+   "aria": "- radio \"All files\" [checked]",
+   "tag": "input",
+   "roleAttr": null,
+   "href": null,
+   "inputType": "radio",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 10,
+   "aria": "- radio \"Personal files\"",
+   "tag": "input",
+   "roleAttr": null,
+   "href": null,
+   "inputType": "radio",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 11,
+   "aria": "- switch \"Show hidden files\"",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 12,
+   "aria": "- switch \"Show file type column\"",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 13,
+   "aria": "- switch \"Show file extensions\" [checked]",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 14,
+   "aria": "- switch \"Crop image previews\" [checked]",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 15,
+   "aria": "- checkbox \"Show recommendations\" [checked]",
+   "tag": "input",
+   "roleAttr": null,
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 16,
+   "aria": "- switch \"Show folder description\" [checked]",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 17,
+   "aria": "- switch \"Warn before changing a file extension\" [checked]",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 18,
+   "aria": "- switch \"Warn before deleting a file\"",
+   "tag": "input",
+   "roleAttr": "switch",
+   "href": null,
+   "inputType": "checkbox",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 19,
+   "aria": "- button \"Copy to clipboard WebDAV URL\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 20,
+   "aria": "- link \"How to access files using WebDAV\":",
+   "tag": "a",
+   "roleAttr": null,
+   "href": "https://docs.nextcloud.com/server/stable/go.php?to=user-webdav",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "$comment": "App config for the R6 walk of Nextcloud 35's Files app (nc35). Everything app-specific that is not in the UJG model lives here: where to start, how to reset fixtures, which members the walker may act on, and which producer-defined ObservationEvents mean presence, activation and 'current'.",
+  "app": "Nextcloud 35.0.3, Files app",
+  "model": "ujg/files.yamlld",
+  "locale": "#en",
+  "start": {
+    "url": "/apps/files/files?dir=/Projects/focus-fixtures",
+    "entry": "#files-entry"
+  },
+  "events": {
+    "presence": "#presence",
+    "activation": "#activation",
+    "current": "#current"
+  },
+  "fixtures": {
+    "module": "scripts/seed-fixtures.mjs",
+    "reset": "resetDestructive",
+    "check": "exitCheck"
+  },
+  "members": {
+    "#row": {
+      "safe": ["single"],
+      "why": "single is a folder; every other row is a text file whose default action opens it in Text, which locks the file (STATE.md incident). The walker acts only on the first safe row, and any activation while a row outside this list is current is BLOCKED."
+    },
+    "#crumb": {
+      "safe": ["Projects"],
+      "why": "The walker acts only on the Projects crumb. All files (the root) would leave the folder whose heading the folder-page binding recognizes; the root heading was not snapshotted. The current crumb (focus-fixtures) does not change the folder."
+    }
+  },
+  "k4Cap": 12
+}

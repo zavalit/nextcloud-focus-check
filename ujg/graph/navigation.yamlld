@@ -1,0 +1,55 @@
+# App navigation of the folder page (a child of #folder-page) and the Files settings it invokes.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: graph/navigation.yamlld
+type: UJGDocument
+nodes:
+  - id: "#navigation"
+    type: Journey
+    label: App navigation
+    entries:
+      - id: "#navigation-entry"
+        type: JourneyEntry
+        state: "#nav"
+    defaultEntry: "#navigation-entry"
+    states:
+      - id: "#nav"
+        type: State
+        label: Navigation
+        entryTransitions:
+          - id: "#open-settings"
+            type: InvokingTransition
+            label: Files settings
+            toEntry: "#settings-entry"
+            command:
+              id: "#cmd-files-settings"
+              type: Command
+              label: Files settings
+  - id: "#files-settings"
+    type: Journey
+    label: Files settings
+    entries:
+      - id: "#settings-entry"
+        type: JourneyEntry
+        state: "#settings"
+    defaultEntry: "#settings-entry"
+    states:
+      - id: "#settings"
+        type: State
+        label: Settings
+    transitions:
+      - id: "#close-settings"
+        type: Transition
+        label: Close
+        from: "#settings"
+        to: "#settings-closed"
+        command:
+          id: "#cmd-close-settings"
+          type: Command
+          label: Close
+    exits:
+      - id: "#settings-closed"
+        type: JourneyExit
+        label: Closed

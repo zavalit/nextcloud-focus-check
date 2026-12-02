@@ -1,0 +1,238 @@
+{
+ "stable": true,
+ "initialFocus": {
+  "aria": "- textbox \"Filter file list\":",
+  "tag": "input",
+  "roleAttr": null,
+  "href": null,
+  "inputType": "text",
+  "inRow": false,
+  "inDialog": true,
+  "inMenu": false,
+  "inNav": ""
+ },
+ "stops": [
+  {
+   "i": 0,
+   "aria": "- textbox \"Filter file list\":",
+   "tag": "input",
+   "roleAttr": null,
+   "href": null,
+   "inputType": "text",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 1,
+   "aria": "- button \"All files\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 2,
+   "aria": "- button \"Recent\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 3,
+   "aria": "- button \"Favorites\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 4,
+   "aria": "- button \"All files\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 5,
+   "aria": "- button \"Projects\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 6,
+   "aria": "- button \"focus-fixtures\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 7,
+   "aria": "- button \"Create directory\": New",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 8,
+   "aria": "- button \"Name\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 9,
+   "aria": "- button \"Size\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 10,
+   "aria": "- button \"Modified\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 11,
+   "aria": "- row \"alpha .txt 107 B January 2026\":",
+   "tag": "tr",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 12,
+   "aria": "- row \"bravo .txt 107 B January 2026\":",
+   "tag": "tr",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 13,
+   "aria": "- row \"charlie .txt 109 B January 2026\":",
+   "tag": "tr",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 14,
+   "aria": "- row \"delta .txt 107 B January 2026\":",
+   "tag": "tr",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 15,
+   "aria": "- row \"echo .txt 106 B January 2026\":",
+   "tag": "tr",
+   "roleAttr": null,
+   "href": null,
+   "inRow": true,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 16,
+   "aria": "- button \"Copy to focus-fixtures\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 17,
+   "aria": "- button \"Close\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false
+  },
+  {
+   "i": 18,
+   "aria": "- textbox \"Filter file list\":",
+   "tag": "input",
+   "roleAttr": null,
+   "href": null,
+   "inputType": "text",
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 19,
+   "aria": "- button \"All files\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  },
+  {
+   "i": 20,
+   "aria": "- button \"Recent\"",
+   "tag": "button",
+   "roleAttr": null,
+   "href": null,
+   "inRow": false,
+   "inDialog": true,
+   "inMenu": false,
+   "inNav": ""
+  }
+ ]
+}

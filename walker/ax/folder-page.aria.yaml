@@ -1,0 +1,171 @@
+- text: Keyboard navigation help
+- button "Skip to app navigation"
+- button "Skip to main content"
+- banner:
+  - link "Go to Dashboard":
+    - /url: /
+  - navigation "Applications":
+    - button "Open apps menu"
+    - button "Open apps menu, currently in Files": Files
+  - search:
+    - combobox "Apps, files, messages, and more"
+  - button "Notifications"
+  - button "Search contacts"
+  - navigation "Settings menu":
+    - button "Settings menu"
+    - text: Avatar of Focus Tester — Away
+- navigation "Files":
+  - searchbox "Search here"
+  - button "Clear search"
+  - button "Search scope options"
+  - list "Views":
+    - listitem:
+      - link "All files":
+        - /url: /apps/files/files
+    - listitem:
+      - link "Personal files":
+        - /url: /apps/files/personal
+    - listitem:
+      - link "Recent":
+        - /url: /apps/files/recent
+    - listitem:
+      - link "Favorites":
+        - /url: /apps/files/favorites
+    - listitem:
+      - link "Shares":
+        - /url: /apps/files/shareoverview
+      - button "Open menu"
+    - listitem:
+      - link "Tags":
+        - /url: /apps/files/tags
+    - listitem:
+      - link "Folder tree" [expanded]:
+        - /url: /apps/files/folders
+      - button "Collapse menu"
+      - list:
+        - listitem:
+          - link "Projects" [expanded]:
+            - /url: /apps/files/folders/94?dir=/Projects
+          - button "Collapse menu"
+          - list:
+            - listitem:
+              - link "focus-fixtures" [expanded]:
+                - /url: /apps/files/folders/2844?dir=/Projects/focus-fixtures
+              - button "Collapse menu"
+              - list:
+                - listitem:
+                  - link "single":
+                    - /url: /apps/files/folders/2850?dir=/Projects/focus-fixtures/single
+                  - button "Open menu"
+        - listitem:
+          - link "Reports":
+            - /url: /apps/files/folders/104?dir=/Reports
+          - button "Open menu"
+    - listitem:
+      - link "Deleted files":
+        - /url: /apps/files/trashbin
+  - list:
+    - listitem:
+      - link "788 B used":
+        - /url: "#"
+    - listitem:
+      - link "Files settings":
+        - /url: "#"
+- button "Close navigation" [expanded]
+- main:
+  - heading "focus-fixtures - All files" [level=1]
+  - button "New"
+  - navigation "Current directory path":
+    - list:
+      - listitem:
+        - button "All files"
+      - listitem:
+        - button "Projects"
+      - listitem:
+        - button "focus-fixtures"
+  - button "Type"
+  - button "Modified"
+  - button "Tags"
+  - button "People"
+  - button "Switch to grid view"
+  - table "List of your files and folders. Column headers with buttons are sortable. This list is not fully rendered for performance reasons. The files will be rendered as you navigate through the list.":
+    - caption: List of your files and folders. Column headers with buttons are sortable. This list is not fully rendered for performance reasons. The files will be rendered as you navigate through the list.
+    - rowgroup:
+      - row "Toggle selection for all files and folders Name Actions Size Modified":
+        - columnheader "Toggle selection for all files and folders":
+          - checkbox "Toggle selection for all files and folders"
+        - columnheader "Name":
+          - button "Name"
+        - columnheader "Actions"
+        - columnheader "Size":
+          - button "Size"
+        - columnheader "Modified":
+          - button "Modified"
+    - rowgroup:
+      - 'row "Toggle selection for folder \"single\" Open folder single: single Sharing options Actions < 1 KB January 2026"':
+        - cell "Toggle selection for folder \"single\"":
+          - checkbox "Toggle selection for folder \"single\""
+        - 'cell "Open folder single: single"':
+          - 'button "Open folder single: single"': single
+        - cell "Sharing options Actions":
+          - button "Sharing options"
+          - button "Actions"
+        - cell "< 1 KB"
+        - cell "January 2026"
+      - 'row "Toggle selection for file \"alpha.txt\" View: alpha.txt Sharing options Actions < 1 KB January 2026"':
+        - cell "Toggle selection for file \"alpha.txt\"":
+          - checkbox "Toggle selection for file \"alpha.txt\""
+        - 'cell "View: alpha.txt"':
+          - 'button "View: alpha.txt"': alpha .txt
+        - cell "Sharing options Actions":
+          - button "Sharing options"
+          - button "Actions"
+        - cell "< 1 KB"
+        - cell "January 2026"
+      - 'row "Toggle selection for file \"bravo.txt\" View: bravo.txt Sharing options Actions < 1 KB January 2026"':
+        - cell "Toggle selection for file \"bravo.txt\"":
+          - checkbox "Toggle selection for file \"bravo.txt\""
+        - 'cell "View: bravo.txt"':
+          - 'button "View: bravo.txt"': bravo .txt
+        - cell "Sharing options Actions":
+          - button "Sharing options"
+          - button "Actions"
+        - cell "< 1 KB"
+        - cell "January 2026"
+      - 'row "Toggle selection for file \"charlie.txt\" View: charlie.txt Sharing options Actions < 1 KB January 2026"':
+        - cell "Toggle selection for file \"charlie.txt\"":
+          - checkbox "Toggle selection for file \"charlie.txt\""
+        - 'cell "View: charlie.txt"':
+          - 'button "View: charlie.txt"': charlie .txt
+        - cell "Sharing options Actions":
+          - button "Sharing options"
+          - button "Actions"
+        - cell "< 1 KB"
+        - cell "January 2026"
+      - 'row "Toggle selection for file \"delta.txt\" View: delta.txt Sharing options Actions < 1 KB January 2026"':
+        - cell "Toggle selection for file \"delta.txt\"":
+          - checkbox "Toggle selection for file \"delta.txt\""
+        - 'cell "View: delta.txt"':
+          - 'button "View: delta.txt"': delta .txt
+        - cell "Sharing options Actions":
+          - button "Sharing options"
+          - button "Actions"
+        - cell "< 1 KB"
+        - cell "January 2026"
+      - 'row "Toggle selection for file \"echo.txt\" View: echo.txt Sharing options Actions < 1 KB January 2026"':
+        - cell "Toggle selection for file \"echo.txt\"":
+          - checkbox "Toggle selection for file \"echo.txt\""
+        - 'cell "View: echo.txt"':
+          - 'button "View: echo.txt"': echo .txt
+        - cell "Sharing options Actions":
+          - button "Sharing options"
+          - button "Actions"
+        - cell "< 1 KB"
+        - cell "January 2026"
+    - rowgroup:
+      - row "Total rows summary 5 files · 1 folder < 1 KB":
+        - rowheader "Total rows summary"
+        - cell "5 files · 1 folder"
+        - cell
+        - cell "< 1 KB"
+        - cell

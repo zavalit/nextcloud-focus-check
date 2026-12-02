@@ -2,6 +2,8 @@
 
 Plan revision **R5** (2026-11-30) · Progress: [STATE.md](STATE.md) · The R1–R4 plan (10 phases, FM-01 to FM-11) is in commit `7420318` (`git show 7420318:plan.md`); older notes cite its section numbers.
 
+R6 (the UJG proof, 2026-12-02) is a separate spike: [plan2.md](plan2.md) and [STATE2.md](STATE2.md).
+
 ## Goal
 
 Find out whether three leads (A, L1, L2) are real, previously unreported keyboard focus defects in Nextcloud 33.0.11, 34.0.6 and 35.0.3. "All are already known" and "none reproduces" are valid outcomes; the report says so explicitly. Findings feed UJG Operability, Journey Mesh and a focus-discovery skill through [notes/recommendation-inputs.md](notes/recommendation-inputs.md).
@@ -82,3 +84,4 @@ The report lists these as predictions only. Their predictions and evidence stay 
 - the v9 opening-race timing sweeps (family B in FM-06b and FM-09);
 - FM-06a (the deletion warning is off by default; dropped by the owner), FM-06b (the Delete hotkey), FM-07 (the password prompt over the edit-account dialog), FM-09 (user status), FM-10 (unified search) and FM-11 (quick probes);
 - reduced motion, stock Chrome and the deferred items of R4.
+

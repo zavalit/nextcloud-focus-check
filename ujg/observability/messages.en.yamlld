@@ -1,0 +1,59 @@
+# English accessible names of nc35's Files UI, as computed in the step 1 snapshots (walker/ax/*.aria.yaml).
+# ${...} placeholders are the parts that differ per instance; an argument called "name" carries the
+# instance key (see observability/nc35.yamlld, #key-name).
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/l10n.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: observability/messages.en.yamlld
+type: UJGDocument
+nodes:
+  - { id: "#en", type: Locale, localeCode: en }
+
+  # Folder page (folder-page.aria.yaml: heading "focus-fixtures - All files" [level=1] in main)
+  - { id: "#msg-folder-heading", type: MessageMeta, argumentNames: [name], defaultLocale: "#en" }
+  - { id: "#msg-folder-heading-en", type: Message, messageMeta: "#msg-folder-heading", locale: "#en", messageValue: "${name} - All files" }
+
+  # Breadcrumbs (navigation "Current directory path" > list > button "All files" | "Projects" | "focus-fixtures")
+  - { id: "#msg-current-directory-path", type: MessageMeta, defaultLocale: "#en" }
+  - { id: "#msg-current-directory-path-en", type: Message, messageMeta: "#msg-current-directory-path", locale: "#en", messageValue: Current directory path }
+  - { id: "#msg-crumb", type: MessageMeta, argumentNames: [name], defaultLocale: "#en" }
+  - { id: "#msg-crumb-en", type: Message, messageMeta: "#msg-crumb", locale: "#en", messageValue: "${name}" }
+
+  # File list (table with this caption; rows named after their selection checkbox first)
+  - { id: "#msg-file-table", type: MessageMeta, defaultLocale: "#en" }
+  - id: "#msg-file-table-en"
+    type: Message
+    messageMeta: "#msg-file-table"
+    locale: "#en"
+    messageValue: >-
+      List of your files and folders. Column headers with buttons are sortable. This list is not fully rendered for
+      performance reasons. The files will be rendered as you navigate through the list.
+  - { id: "#msg-row", type: MessageMeta, argumentNames: [kind, name, details], defaultLocale: "#en" }
+  - { id: "#msg-row-en", type: Message, messageMeta: "#msg-row", locale: "#en", messageValue: "Toggle selection for ${kind} \"${name}\" ${details}" }
+  # Row name button: 'Open folder single: single', 'View: alpha.txt'
+  - { id: "#msg-open", type: MessageMeta, argumentNames: [action, name], defaultLocale: "#en" }
+  - { id: "#msg-open-en", type: Message, messageMeta: "#msg-open", locale: "#en", messageValue: "${action}: ${name}" }
+  # Row Actions button, and the menu it opens (menu "Actions", outside the row in the accessibility tree)
+  - { id: "#msg-actions", type: MessageMeta, defaultLocale: "#en" }
+  - { id: "#msg-actions-en", type: Message, messageMeta: "#msg-actions", locale: "#en", messageValue: Actions }
+  - { id: "#msg-move-or-copy", type: MessageMeta, defaultLocale: "#en" }
+  - { id: "#msg-move-or-copy-en", type: Message, messageMeta: "#msg-move-or-copy", locale: "#en", messageValue: Move or copy }
+
+  # Picker (picker.aria.yaml: dialog "Choose destination", buttons "Copy to focus-fixtures" and "Close")
+  - { id: "#msg-picker", type: MessageMeta, defaultLocale: "#en" }
+  - { id: "#msg-picker-en", type: Message, messageMeta: "#msg-picker", locale: "#en", messageValue: Choose destination }
+  - { id: "#msg-close", type: MessageMeta, defaultLocale: "#en" }
+  - { id: "#msg-close-en", type: Message, messageMeta: "#msg-close", locale: "#en", messageValue: Close }
+  - { id: "#msg-copy-to", type: MessageMeta, argumentNames: [folder], defaultLocale: "#en" }
+  - { id: "#msg-copy-to-en", type: Message, messageMeta: "#msg-copy-to", locale: "#en", messageValue: "Copy to ${folder}" }
+  # Not in the step 1 snapshot: the picker shows no Move button while the destination is the source folder.
+  # The name is from the Files UI with another destination (R5 FM-08 Move runs). Presence only; not walked.
+  - { id: "#msg-move-to", type: MessageMeta, argumentNames: [folder], defaultLocale: "#en" }
+  - { id: "#msg-move-to-en", type: Message, messageMeta: "#msg-move-to", locale: "#en", messageValue: "Move to ${folder}" }
+
+  # App navigation (navigation "Files" > list > link "Files settings") and the settings dialog
+  - { id: "#msg-files-nav", type: MessageMeta, defaultLocale: "#en" }
+  - { id: "#msg-files-nav-en", type: Message, messageMeta: "#msg-files-nav", locale: "#en", messageValue: Files }
+  - { id: "#msg-files-settings", type: MessageMeta, defaultLocale: "#en" }
+  - { id: "#msg-files-settings-en", type: Message, messageMeta: "#msg-files-settings", locale: "#en", messageValue: Files settings }

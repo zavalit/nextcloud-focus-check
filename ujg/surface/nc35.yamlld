@@ -1,0 +1,26 @@
+# Surfaces of Nextcloud 35's Files app: one per State, CompositeState and Command of the Graph.
+# No SurfaceInstances are authored; they are runtime occurrences (rows, crumbs, folders).
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld # for label only
+  - https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: surface/nc35.yamlld
+type: UJGDocument
+nodes:
+  # States and the CompositeState
+  - { id: "#surface-folder-page", type: Surface, label: Folder page, graphNode: "#folder-page" }
+  - { id: "#surface-crumb", type: Surface, label: Breadcrumb, graphNode: "#crumb" }
+  - { id: "#surface-row", type: Surface, label: File list row, graphNode: "#row" }
+  - { id: "#surface-nav", type: Surface, label: App navigation, graphNode: "#nav" }
+  - { id: "#surface-picker", type: Surface, label: Move or copy picker dialog, graphNode: "#picker" }
+  - { id: "#surface-settings", type: Surface, label: Files settings dialog, graphNode: "#settings" }
+  # Commands
+  - { id: "#surface-go-to-folder", type: Surface, label: Breadcrumb button, graphNode: "#cmd-go-to-folder" }
+  - { id: "#surface-open", type: Surface, label: Row name button, graphNode: "#cmd-open" }
+  - { id: "#surface-move-or-copy", type: Surface, label: Move or copy menu item, graphNode: "#cmd-move-or-copy" }
+  - { id: "#surface-close-picker", type: Surface, label: Picker Close button, graphNode: "#cmd-close-picker" }
+  - { id: "#surface-copy", type: Surface, label: Picker Copy button, graphNode: "#cmd-copy" }
+  - { id: "#surface-move", type: Surface, label: Picker Move button, graphNode: "#cmd-move" }
+  - { id: "#surface-files-settings", type: Surface, label: Files settings link, graphNode: "#cmd-files-settings" }
+  - { id: "#surface-close-settings", type: Surface, label: Settings Close button, graphNode: "#cmd-close-settings" }

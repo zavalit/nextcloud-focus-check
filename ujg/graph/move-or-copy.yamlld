@@ -1,0 +1,58 @@
+# The "Move or copy" picker, invoked from a row. Each of its exits resumes the row it was invoked from.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: graph/move-or-copy.yamlld
+type: UJGDocument
+nodes:
+  - id: "#move-or-copy-picker"
+    type: Journey
+    label: Move or copy picker
+    entries:
+      - id: "#picker-entry"
+        type: JourneyEntry
+        state: "#picker"
+    defaultEntry: "#picker-entry"
+    states:
+      - id: "#picker"
+        type: State
+        label: Picker
+    transitions:
+      - id: "#close"
+        type: Transition
+        label: Close
+        from: "#picker"
+        to: "#picker-closed"
+        command:
+          id: "#cmd-close-picker"
+          type: Command
+          label: Close
+      - id: "#copy"
+        type: Transition
+        label: Copy
+        from: "#picker"
+        to: "#picker-copied"
+        command:
+          id: "#cmd-copy"
+          type: Command
+          label: Copy
+      - id: "#move"
+        type: Transition
+        label: Move
+        from: "#picker"
+        to: "#picker-moved"
+        command:
+          id: "#cmd-move"
+          type: Command
+          label: Move
+    exits:
+      - id: "#picker-closed"
+        type: JourneyExit
+        label: Closed
+      - id: "#picker-copied"
+        type: JourneyExit
+        label: Copied
+      - id: "#picker-moved"
+        type: JourneyExit
+        label: Moved

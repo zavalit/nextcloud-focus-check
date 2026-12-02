@@ -1,0 +1,132 @@
+# Observability of nc35's Files app: how a tool recognizes each Surface in the running app.
+# Roles, names and nesting come from the step 1 snapshots (walker/ax/). Accessible names are MessageMeta
+# nodes in messages.en.yamlld.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld # for label only
+  - https://ujg.specs.openuji.org/ed/ns/observability.context.jsonld
+  - "@base": https://example.com/nc-files/
+id: observability/nc35.yamlld
+type: UJGDocument
+nodes:
+  # ---- Events -------------------------------------------------------------------------------------
+  - id: "#presence"
+    type: ObservationEvent
+    label: Presence
+  - id: "#activation"
+    type: ObservationEvent
+    label: Activation
+    requiredInputModalityProfiles:
+      - id: "#keyboard-profile"
+        type: InputModalityProfile
+        label: Keyboard
+        inputModalities:
+          - ujgobservability:keyboard
+  # Producer-defined: the user is at this instance (for example, the row that list navigation has reached).
+  - id: "#current"
+    type: ObservationEvent
+    label: Current
+
+  # ---- Instance keys ------------------------------------------------------------------------------
+  # The key of an instance is the "name" argument of its accessible name's MessageMeta. The value
+  # "${name}" refers to that argument (there is no standard way to say this; see tweak log).
+  - id: "#key-name"
+    type: AccessibleFeature
+    label: Name argument of the accessible name
+    accessibleFeatureName: name
+    accessibleFeatureValue: "${name}"
+  - { id: "#resolve-folder", type: SurfaceInstanceResolver, label: Folder shown, instanceKeyFeature: "#key-name" }
+  - { id: "#resolve-crumb", type: SurfaceInstanceResolver, label: Crumb folder, instanceKeyFeature: "#key-name" }
+  - { id: "#resolve-row", type: SurfaceInstanceResolver, label: Row file or folder, instanceKeyFeature: "#key-name" }
+
+  # ---- Locators -----------------------------------------------------------------------------------
+  - { id: "#loc-main", type: AccessibleLocator, role: main }
+  - id: "#loc-folder-heading"
+    type: AccessibleLocator
+    role: heading
+    accessibleName: "#msg-folder-heading"
+    accessibleFeatures:
+      - { id: "#feat-level-1", type: AccessibleFeature, accessibleFeatureName: level, accessibleFeatureValue: "1" }
+    contextLocators: ["#loc-main"]
+  - { id: "#loc-crumb-nav", type: AccessibleLocator, role: navigation, accessibleName: "#msg-current-directory-path" }
+  - { id: "#loc-crumb", type: AccessibleLocator, role: button, accessibleName: "#msg-crumb", contextLocators: ["#loc-crumb-nav"] }
+  - { id: "#loc-file-table", type: AccessibleLocator, role: table, accessibleName: "#msg-file-table" }
+  - { id: "#loc-row", type: AccessibleLocator, role: row, accessibleName: "#msg-row", contextLocators: ["#loc-file-table"] }
+  - { id: "#loc-open", type: AccessibleLocator, role: button, accessibleName: "#msg-open", contextLocators: ["#loc-row"] }
+  - { id: "#loc-actions", type: AccessibleLocator, role: button, accessibleName: "#msg-actions", contextLocators: ["#loc-row"] }
+  - { id: "#loc-row-menu", type: AccessibleLocator, role: menu, accessibleName: "#msg-actions" }
+  - { id: "#loc-move-or-copy", type: AccessibleLocator, role: menuitem, accessibleName: "#msg-move-or-copy", contextLocators: ["#loc-row-menu"] }
+  - { id: "#loc-picker", type: AccessibleLocator, role: dialog, accessibleName: "#msg-picker" }
+  - { id: "#loc-picker-close", type: AccessibleLocator, role: button, accessibleName: "#msg-close", contextLocators: ["#loc-picker"] }
+  - { id: "#loc-picker-copy", type: AccessibleLocator, role: button, accessibleName: "#msg-copy-to", contextLocators: ["#loc-picker"] }
+  - { id: "#loc-picker-move", type: AccessibleLocator, role: button, accessibleName: "#msg-move-to", contextLocators: ["#loc-picker"] }
+  - { id: "#loc-files-nav", type: AccessibleLocator, role: navigation, accessibleName: "#msg-files-nav" }
+  - { id: "#loc-files-settings", type: AccessibleLocator, role: link, accessibleName: "#msg-files-settings", contextLocators: ["#loc-files-nav"] }
+  - { id: "#loc-settings", type: AccessibleLocator, role: dialog, accessibleName: "#msg-files-settings" }
+  - { id: "#loc-settings-close", type: AccessibleLocator, role: button, accessibleName: "#msg-close", contextLocators: ["#loc-settings"] }
+  # The row that list navigation has reached is shown as a highlight. No row in the folder-page snapshot
+  # carries a current or selected state, and no snapshot was taken after an arrow key, so the model uses
+  # the highlight. Caveat, tweak T3.
+  - id: "#loc-row-highlight"
+    type: CustomLocator
+    label: Highlighted row
+    extensions:
+      org.openuji.walker:
+        css: .files-list__row--active
+        note: Visual highlight class of the row reached with the arrow keys; not exposed to assistive technology.
+
+  # ---- Presence of States and the CompositeState --------------------------------------------------
+  - id: "#bind-folder-page"
+    type: ObservationBinding
+    observeSurface: "#surface-folder-page"
+    observationEvent: "#presence"
+    surfaceInstanceResolver: "#resolve-folder"
+    expectedMatchCount: 1
+    locators: ["#loc-folder-heading"]
+  - id: "#bind-crumb"
+    type: ObservationBinding
+    observeSurface: "#surface-crumb"
+    observationEvent: "#presence"
+    surfaceInstanceResolver: "#resolve-crumb"
+    locators: ["#loc-crumb"]
+  - id: "#bind-row"
+    type: ObservationBinding
+    observeSurface: "#surface-row"
+    observationEvent: "#presence"
+    surfaceInstanceResolver: "#resolve-row"
+    locators: ["#loc-row"]
+  - id: "#bind-row-current"
+    type: ObservationBinding
+    observeSurface: "#surface-row"
+    observationEvent: "#current"
+    surfaceInstanceResolver: "#resolve-row"
+    locators: ["#loc-row", "#loc-row-highlight"]
+  - id: "#bind-nav"
+    type: ObservationBinding
+    observeSurface: "#surface-nav"
+    observationEvent: "#presence"
+    expectedMatchCount: 1
+    locators: ["#loc-files-nav"]
+  - id: "#bind-picker"
+    type: ObservationBinding
+    observeSurface: "#surface-picker"
+    observationEvent: "#presence"
+    expectedMatchCount: 1
+    locators: ["#loc-picker"]
+  - id: "#bind-settings"
+    type: ObservationBinding
+    observeSurface: "#surface-settings"
+    observationEvent: "#presence"
+    expectedMatchCount: 1
+    locators: ["#loc-settings"]
+
+  # ---- Activation of the walked Commands (keyboard required by #activation) -----------------------
+  - { id: "#bind-go-to-folder", type: ObservationBinding, observeSurface: "#surface-go-to-folder", observationEvent: "#activation", locators: ["#loc-crumb"] }
+  - { id: "#bind-open", type: ObservationBinding, observeSurface: "#surface-open", observationEvent: "#activation", locators: ["#loc-open"] }
+  - { id: "#bind-move-or-copy", type: ObservationBinding, observeSurface: "#surface-move-or-copy", observationEvent: "#activation", locators: ["#loc-move-or-copy"] }
+  - { id: "#bind-close-picker", type: ObservationBinding, observeSurface: "#surface-close-picker", observationEvent: "#activation", locators: ["#loc-picker-close"] }
+  - { id: "#bind-files-settings", type: ObservationBinding, observeSurface: "#surface-files-settings", observationEvent: "#activation", locators: ["#loc-files-settings"] }
+  - { id: "#bind-close-settings", type: ObservationBinding, observeSurface: "#surface-close-settings", observationEvent: "#activation", locators: ["#loc-settings-close"] }
+  # Presence only (not walked: Copy and Move need the picker's own folder navigation)
+  - { id: "#bind-copy", type: ObservationBinding, observeSurface: "#surface-copy", observationEvent: "#presence", locators: ["#loc-picker-copy"] }
+  - { id: "#bind-move", type: ObservationBinding, observeSurface: "#surface-move", observationEvent: "#presence", locators: ["#loc-picker-move"] }
