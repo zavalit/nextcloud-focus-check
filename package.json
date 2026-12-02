@@ -9,7 +9,10 @@
     "gate": "docker compose -f docker/compose.yml run --rm playwright sh -c 'npm ci --no-audit --no-fund && node tests/phase1/landing-and-gate.mjs'",
     "versions": "node scripts/versions.mjs",
     "pw": "docker compose -f docker/compose.yml run --rm -e VERSIONS -e BROWSERS -e MOTIONS playwright npx playwright test -c tests/playwright.config.ts",
-    "summarize": "node scripts/summarize.mjs"
+    "summarize": "node scripts/summarize.mjs",
+    "screencast": "docker compose -f docker/compose.yml run --rm -e VERSIONS -e BROWSERS playwright npx playwright test -c screencast/playwright.config.ts",
+    "screencast:convert": "node screencast/convert.mjs",
+    "try": "node --disable-warning=ExperimentalWarning screencast/try.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1"

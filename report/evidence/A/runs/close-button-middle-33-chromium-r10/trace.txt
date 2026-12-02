@@ -1,0 +1,58 @@
+# A close-button-middle, Nextcloud 33, chromium 159.0.8154.6, r10, started 2026-11-30T20:22:35.060Z
+# harness commit 38321f9, content hash a818a7f1cb44
+# times relative to the Space that opens the picker; generated from r10.jsonl
+
++    0 ms  key Space  (target button[menuitem] "Move or copy")
++   25 ms  route /apps/files/files/909?dir=/Projects/focus-fixtures
++   25 ms  active row charlie.txt (route fileid 909)
++   81 ms  dialog-added #1 "Choose destination"
++   81 ms  dialog-added #2 "Filter file list All files Recent Favorites Projects focus-f"
++   96 ms  detector outside-modal on button[menuitem] "Move or copy"
++  218 ms  activeElement = body
++  218 ms  detector focus-on-body on null phase start
++  385 ms  focusin   input "Filter file list" (in dialog)
++  396 ms  focus-trap stack length 1
++  396 ms  detector focus-on-body on input "Filter file list" (in dialog) phase end
++  456 ms  CHECKPOINT dialog-stable: focus input "Filter file list" (in dialog)
++  523 ms  key Tab  (target input "Filter file list" (in dialog))
++  524 ms  focusin   button "All files" (in dialog)
++  533 ms  key Tab  (target button "All files" (in dialog))
++  534 ms  focusin   button "Recent" (in dialog)
++  541 ms  key Tab  (target button "Recent" (in dialog))
++  541 ms  focusin   button "Favorites" (in dialog)
++  550 ms  key Tab  (target button "Favorites" (in dialog))
++  550 ms  focusin   button "All files" (in dialog)
++  558 ms  key Tab  (target button "All files" (in dialog))
++  559 ms  focusin   button "Projects" (in dialog)
++  567 ms  key Tab  (target button "Projects" (in dialog))
++  568 ms  focusin   button "focus-fixtures" (in dialog)
++  575 ms  key Tab  (target button "focus-fixtures" (in dialog))
++  575 ms  focusin   button "Create directory" (in dialog)
++  584 ms  key Tab  (target button "Create directory" (in dialog))
++  585 ms  focusin   button "Name" (in dialog)
++  593 ms  key Tab  (target button "Name" (in dialog))
++  594 ms  focusin   button "Size" (in dialog)
++  602 ms  key Tab  (target button "Size" (in dialog))
++  603 ms  focusin   button "Modified" (in dialog)
++  611 ms  key Tab  (target button "Modified" (in dialog))
++  611 ms  focusin   tr "single 59 B January 2026" (in dialog)
++  619 ms  key Tab  (target tr "single 59 B January 2026" (in dialog))
++  620 ms  focusin   tr "alpha .txt 107 B January 2026" (in dialog)
++  627 ms  key Tab  (target tr "alpha .txt 107 B January 2026" (in dialog))
++  627 ms  focusin   tr "bravo .txt 107 B January 2026" (in dialog)
++  638 ms  key Tab  (target tr "bravo .txt 107 B January 2026" (in dialog))
++  638 ms  focusin   tr "delta .txt 107 B January 2026" (in dialog)
++  647 ms  key Tab  (target tr "delta .txt 107 B January 2026" (in dialog))
++  647 ms  focusin   tr "echo .txt 106 B January 2026" (in dialog)
++  654 ms  key Tab  (target tr "echo .txt 106 B January 2026" (in dialog))
++  655 ms  focusin   button "Copy to focus-fixtures" (in dialog)
++  663 ms  key Tab  (target button "Copy to focus-fixtures" (in dialog))
++  664 ms  focusin   button "Close" (in dialog)
++  671 ms  key Enter  (target button "Close" (in dialog))
++  681 ms  focus-trap stack length 0
++  962 ms  activeElement = body
++  962 ms  detector focus-on-body on null phase start
++  974 ms  dialog-removed #1 "Choose destination" (trap stack 0)
++  974 ms  dialog-removed #2 "Filter file list All files Recent Favorites Projects focus-f" (trap stack 0)
++  974 ms  detector focused-removed on button "Close" (in dialog)
++ 2065 ms  CHECKPOINT after-close: focus body

@@ -1,0 +1,30 @@
+# L1 space-on-menuitem, Nextcloud 35, chromium 159.0.8154.6, r03, started 2026-11-30T17:31:08.440Z
+# harness commit 8432c5c, content hash a818a7f1cb44
+# times relative to the first ArrowDown; generated from r03.jsonl
+
++    0 ms  key ArrowDown  (target button "Actions")
++   10 ms  route /apps/files/files/1283?dir=/Projects/focus-fixtures
++   10 ms  active row single (route fileid 1283)
++  347 ms  CHECKPOINT after-arrowdown: focus button "Actions"
++  436 ms  key Space  (target button "Actions")
++  627 ms  focusin   button[menuitem] "Add to favorites"
++  642 ms  key ArrowDown  (target button[menuitem] "Add to favorites")
++  643 ms  focusin   button[menuitem] "Details"
++  650 ms  key ArrowDown  (target button[menuitem] "Details")
++  650 ms  focusin   button[menuitem] "Manage tags"
++  659 ms  key ArrowDown  (target button[menuitem] "Manage tags")
++  659 ms  focusin   button[menuitem] "View"
++  666 ms  key ArrowDown  (target button[menuitem] "View")
++  666 ms  focusin   button[menuitem] "Rename"
++  673 ms  key ArrowDown  (target button[menuitem] "Rename")
++  673 ms  focusin   button[menuitem] "Move or copy"
++  691 ms  CHECKPOINT item-focused: focus button[menuitem] "Move or copy"
++  762 ms  key Space  (target button[menuitem] "Move or copy")
++  800 ms  route /apps/files/files/1280?dir=/Projects/focus-fixtures
++  800 ms  active row charlie.txt (route fileid 1280)
++  861 ms  dialog-added #1 "Choose destination"
++  861 ms  dialog-added #2 "Filter file list All files Recent Favorites Projects focus-f"
++  877 ms  detector outside-modal on button[menuitem] "Move or copy"
++ 1198 ms  focusin   input "Filter file list" (in dialog)
++ 1326 ms  focus-trap stack length 1
++ 1624 ms  CHECKPOINT after-space: focus input "Filter file list" (in dialog)

@@ -2,6 +2,8 @@
 
 Step 1.5 (pre-check), 2026-11-30. Step 3 extends this file with the full search (server#58380 and its links, more queries per root cause).
 
+**Final status (step 3, 2026-11-30): A RELATED, L1 RELATED, L2 NOVEL.** No lead is DUPLICATE, REGRESSION or FIXED-UPSTREAM-UNRELEASED. Reasoning: [Final status](#final-status). The pre-check below is kept as written; where it differs, the step 3 sections apply.
+
 Repositories: `nextcloud/server`, `nextcloud-libraries/nextcloud-vue`, `nextcloud-libraries/nextcloud-dialogs` (it ships the file picker). For the L1 mechanism, also `vueuse/vueuse`. All searches cover open and closed issues and pull requests (`gh search issues --include-prs`). Raw results: [duplicates-raw/](duplicates-raw/).
 
 ## Result of the pre-check
@@ -126,3 +128,112 @@ Round 1 used three to five terms per query. GitHub requires every term to match,
 
 - **L2, nextcloud-vue, "allowInInput":** [#9068](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9068) [stable8] feat(useHotKey): add `allowInInput` option to allow hotkey while focus (merged); [#9014](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9014) feat(useHotKey): add `allowInInput` option to allow hotkey while focus is on an  (merged)
 
+
+---
+
+# Step 3: full search (2026-11-30)
+
+The pre-check above stays as written. This section adds server#58380 and its links, re-checks of the step 1.5 hits, a fourth round of queries aimed at the traced root causes, and the final status of each lead. Root causes with permalinks are in [notes/03-root-cause.md](../notes/03-root-cause.md).
+
+## Final status
+
+| Lead | Status | Reasoning |
+|---|---|---|
+| **A.** Focus goes to `body` after the Move or copy picker closes (Close button, Copy, Move) | **RELATED** (unchanged) | No issue or pull request reports focus loss after a dialog opened from a Files row menu, or after the file picker. [server#43270](https://github.com/nextcloud/server/issues/43270) has the same symptom and the same library mechanism on the user-status dialog. It was fixed in `user_status`, which passes `setReturnFocus`. By design ([vue#3030](https://github.com/nextcloud-libraries/nextcloud-vue/pull/3030)), the app handles focus after `close-after-click`. Files and `@nextcloud/dialogs` pass no return target, and the picker builder has no option for one. So the cause sits in a layer that nothing tracks. Reported upstream, this would be a new issue. |
+| **L1.** Enter runs the active row's default action instead of the focused control's | **RELATED** (unchanged; the closest prior art is new) | [server#62245](https://github.com/nextcloud/server/issues/62245) (closed 2026-08-02) involved the same handler and the same symptom: Enter on a focused control was cancelled by Files' Enter hotkey. The cause was `prevent: true` on every Enter. The fix, [server#62367](https://github.com/nextcloud/server/pull/62367) with backports [#62769](https://github.com/nextcloud/server/pull/62769) (stable33) and [#62770](https://github.com/nextcloud/server/pull/62770) (stable34), is in all three tested versions. It limited the hotkey to an **active row** and kept that case on purpose; L1 is that case. Removing `prevent` also moved the listener into the capture phase, which links L1 to [vue#9164](https://github.com/nextcloud-libraries/nextcloud-vue/issues/9164) and [vueuse#5620](https://github.com/vueuse/vueuse/issues/5620). **Not a REGRESSION:** #62245's scenario has no active row, and the source at all three tags guards it with `isActive`; that scenario was not re-run. Nothing tracks Enter being taken while a row is active. |
+| **L2.** Escape does not close the Move or copy picker while focus is in its filter field | **NOVEL** | No hit reports it. The origin is [vue#7514](https://github.com/nextcloud-libraries/nextcloud-vue/pull/7514) (merged 2025-11-28), which moved NcModal's Escape to `useHotKey` without `allowInInput`. That option exists ([vue#9014](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9014), [vue#9068](https://github.com/nextcloud-libraries/nextcloud-vue/pull/9068)) but NcModal does not use it. [vue#7967](https://github.com/nextcloud-libraries/nextcloud-vue/issues/7967) (open) proposes scoping hotkeys like the focus trap; it is a design discussion, not this defect. vue#9164 mentions inputs only to say that they are *not* affected by its bug. |
+
+None of the leads is FIXED-UPSTREAM-UNRELEASED: all three root causes are unchanged on server `master` `5056b03`, `nextcloud-vue` `main` `a1ea4d7` and `nextcloud-dialogs` `main` `636c9a8`, and no open pull request touches them ([notes/03-root-cause.md](../notes/03-root-cause.md), "Upstream state").
+
+## server#58380 and the issues it links
+
+[server#58380](https://github.com/nextcloud/server/issues/58380), "Accessibility initiative 2026", closed 2026-08-25.
+- Its body is one sentence with no links, and no comment links an issue.
+- Its 7 sub-issues:
+
+  | Sub-issue | Topic |
+  |---|---|
+  | [#56611](https://github.com/nextcloud/server/issues/56611) | Screen readers say "open/review" without the file name in the file table; fixed by #61658 |
+  | [#58381](https://github.com/nextcloud/server/issues/58381) | Dashboard scrollbar contrast |
+  | [#58382](https://github.com/nextcloud/server/issues/58382) | App navigation with wide letter spacing |
+  | [#58383](https://github.com/nextcloud/server/issues/58383) | Files data with wide letter spacing |
+  | [#58385](https://github.com/nextcloud/server/issues/58385) | Unified search chips are not in the tab sequence |
+  | [#58386](https://github.com/nextcloud/server/issues/58386) | Tab order of the file-list actions after "select all" |
+  | [#58387](https://github.com/nextcloud/server/issues/58387) | Toast timeout setting |
+
+- Its cross-references: nextcloud/notifications#2839 (contrast) and server#62689 (toast timeout).
+
+None of these concerns A, L1 or L2.
+
+## Re-checks of the step 1.5 hits (2026-11-30)
+
+| Hit | State then | State now |
+|---|---|---|
+| [vue#9164](https://github.com/nextcloud-libraries/nextcloud-vue/issues/9164) | open | open, no comments |
+| [vueuse#5620](https://github.com/vueuse/vueuse/issues/5620) | open | open |
+| [vueuse#5621](https://github.com/vueuse/vueuse/pull/5621) | open | open, updated 2026-11-27 |
+| [server#28942](https://github.com/nextcloud/server/issues/28942) | open | **closed 2026-11-30 16:41 UTC as completed**. Closing comment: since #49432 (Nextcloud 31), Files' arrow keys are ignored while typing in a field, and the Viewer's arrows ignore the sidebar and text fields. That is a different condition from L1's ArrowDown on a button. |
+| [vue#7415](https://github.com/nextcloud-libraries/nextcloud-vue/pull/7415) | open | open |
+| [server#43270](https://github.com/nextcloud/server/issues/43270) | closed | closed |
+
+## Round 4 queries
+
+35 queries, one or two terms each, aimed at the traced root causes. All cover open and closed issues and pull requests (`gh search issues --include-prs`, limit 100). Raw results: [duplicates-raw/round4.jsonl](duplicates-raw/round4.jsonl).
+
+"By title" counts titles that match the lead's keywords after removing dependency, translation and backport noise:
+- A: focus, return, trap, keyboard, a11y, accessibility, picker, dialog.
+- L1: enter, hotkey, shortcut, keyboard, active file, arrow, capture, passive, default action.
+- L2: escape, close, filter, hotkey, keyboard, input.
+
+| Lead | Repository | Query | Hits | By title | Hits judged by title (other than those read in detail) |
+|---|---|---|---|---|---|
+| A | server | moveOrCopy | 0 | 0 | |
+| A | server | Choose destination | 1 | 0 | |
+| A | server | focus body | 0 | 0 | |
+| A | server | activeElement | 9 | 1 | #35624 focus-trap stack overflow on link share |
+| A | server | BITV focus | 8 | 8 | #42957, #43202, #40710, #39434, #39413, #35201: other surfaces or styling, all closed |
+| A | server | focus menu action | 0 | 0 | |
+| A | nextcloud-vue | close-after-click | 100 | 17 | Focus-trap and popover fixes from 2019 to 2025 (#7277, #5783, #4406, #3021, #3022, #3024, #3028, #622), #7946 (NcSelect in NcModal), #2754 (closed navigation) |
+| A | nextcloud-vue | afterEnter | 1 | 1 | #9067 (trap while hidden; known from Phase 0) |
+| A | nextcloud-vue | spawnDialog | 25 | 18 | API, typing and position changes (#6195 to #6905, #8408, #8532); none about focus |
+| A | nextcloud-vue | NcDialog focus | 0 | 0 | |
+| A | nextcloud-vue | focus trap body | 0 | 0 | |
+| A | nextcloud-vue | NcActions focus | 6 | 3 | #5313, #5317, #4775: focus inside the opening menu |
+| A | nextcloud-dialogs | focus | 49 | 5 | #935, #1138 (picker focus outline and styling), #2611, toast items #2254, #2324 |
+| A | nextcloud-dialogs | return focus | 3 | 0 | |
+| A | nextcloud-dialogs | accessibility | 19 | 4 | Toast items #1629, #2254, #2324; #1074 (dialog name wrapping) |
+| A | nextcloud-dialogs | a11y | 9 | 0 | |
+| L1 | server | triggerDefaultAction | 1 | 1 | #62367 (read in detail) |
+| L1 | server | defaultFileAction | 2 | 0 | |
+| L1 | server | active file | 19 | 3 | #45594 (active row highlight), #17536 (old API), #49432 |
+| L1 | server | Enter opens | 3 | 2 | #61655, #62157 (unified search shortcuts) |
+| L1 | server | useHotKey | 28 | 6 | #65056, #66112 ("A" hotkey on non-Latin layouts), #65057 (reload shortcut), #53437, #49432, #62367 |
+| L1 | server | keyboard navigation files | 0 | 0 | |
+| L1 | nextcloud-vue | onKeyStroke | 3 | 1 | #5899 (useHotKey introduced) |
+| L1 | nextcloud-vue | capture phase | 1 | 0 | |
+| L1 | nextcloud-vue | passive | 23 | 2 | #6688 (NcPopover transitionend), #5899 |
+| L1 | nextcloud-vue | hotkey enter | 0 | 0 | |
+| L2 | nextcloud-vue | NcModal Escape | 1 | 1 | #9164 (known) |
+| L2 | nextcloud-vue | Escape text field | 0 | 0 | |
+| L2 | nextcloud-vue | allowInModal | 7 | 3 | #7514, #7967 (read in detail), #7966 (hidden modals) |
+| L2 | nextcloud-vue | escape ignored | 0 | 0 | |
+| L2 | nextcloud-dialogs | Escape | 100 | 0 | The cap was reached, and no non-noise title mentions Escape or closing |
+| L2 | nextcloud-dialogs | close picker | 0 | 0 | |
+| L2 | nextcloud-dialogs | filter input | 2 | 0 | |
+| L2 | server | Escape picker | 0 | 0 | |
+| L2 | server | escape filter | 7 | 3 | LDAP filter escaping (#61320, #37201, #49421) |
+
+## Hits examined in detail (step 3)
+
+| Hit | Lead | State | Relevance |
+|---|---|---|---|
+| [server#62245](https://github.com/nextcloud/server/issues/62245) | L1 | closed 2026-08-02 | Public share: the Download button does not respond to Enter or Space; the cause was Files' Enter hotkey |
+| [server#62367](https://github.com/nextcloud/server/pull/62367), [#62769](https://github.com/nextcloud/server/pull/62769), [#62770](https://github.com/nextcloud/server/pull/62770) | L1 | merged (master, stable33, stable34) | Prevent and stop only for the active row; this shaped the current handler (see Final status) |
+| [server#28942](https://github.com/nextcloud/server/issues/28942) | L1 | closed 2026-11-30 | Arrow keys while typing; fixed by ignoring inputs, a different condition |
+| [server#49432](https://github.com/nextcloud/server/pull/49432) | L1 | merged 2024-12-17 | Added Files keyboard shortcuts (fixes #1444 and #30484); the origin of the row hotkeys |
+| [server#53437](https://github.com/nextcloud/server/pull/53437) | L1 | merged 2025-08-05 | Moved the app-level hotkeys into a composable; the row Enter hotkey is unchanged |
+| [server#56611](https://github.com/nextcloud/server/issues/56611) | — | closed 2026-07-08 | Sub-issue of #58380; screen-reader row names; not related |
+| [server#58386](https://github.com/nextcloud/server/issues/58386) | — | closed 2026-02-20 | Sub-issue of #58380; tab order after "select all"; not related |
+| [server#42958](https://github.com/nextcloud/server/issues/42958) | A | closed 2024-02-05 | BITV: focus does not return to the sharing sidebar after its details close; same symptom family on another surface |
+| [vue#7514](https://github.com/nextcloud-libraries/nextcloud-vue/pull/7514) | L2 | merged 2025-11-28 | NcModal Escape moved to `useHotKey` (+ `allowInModal`); the origin of L2 |
+| [vue#7967](https://github.com/nextcloud-libraries/nextcloud-vue/issues/7967) | L1, L2 | open | Proposal: scope hotkeys like the focus trap instead of using `allowInModal` |

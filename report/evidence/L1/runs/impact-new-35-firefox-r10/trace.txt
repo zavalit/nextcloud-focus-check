@@ -1,0 +1,97 @@
+# L1 impact-new, Nextcloud 35, firefox 159.0, r10, started 2026-11-30T22:01:30.544Z
+# harness commit 38321f9, content hash a818a7f1cb44
+# times relative to the first ArrowDown; generated from r10.jsonl
+
++    0 ms  key ArrowDown  (target button "Actions")
++   33 ms  route /apps/files/files/2421?dir=/Projects/focus-fixtures
++   33 ms  active row single (route fileid 2421)
++  369 ms  CHECKPOINT after-arrowdown: focus button "Actions"
++  456 ms  key Shift+Shift  (target button "Actions")
++  457 ms  key Shift+Tab  (target button "Actions")
++  458 ms  focusin   button "Sharing options"
++  473 ms  key Shift+Shift  (target button "Sharing options")
++  474 ms  key Shift+Tab  (target button "Sharing options")
++  474 ms  focusin   button "View: charlie.txt"
++  487 ms  key Shift+Shift  (target button "View: charlie.txt")
++  488 ms  key Shift+Tab  (target button "View: charlie.txt")
++  489 ms  focusin   input "Toggle selection for file "charlie.txt""
++  501 ms  key Shift+Shift  (target input "Toggle selection for file "charlie.txt"")
++  502 ms  key Shift+Tab  (target input "Toggle selection for file "charlie.txt"")
++  502 ms  focusin   button "Actions"
++  515 ms  key Shift+Shift  (target button "Actions")
++  516 ms  key Shift+Tab  (target button "Actions")
++  517 ms  focusin   button "Sharing options"
++  529 ms  key Shift+Shift  (target button "Sharing options")
++  530 ms  key Shift+Tab  (target button "Sharing options")
++  531 ms  focusin   button "View: bravo.txt"
++  544 ms  key Shift+Shift  (target button "View: bravo.txt")
++  544 ms  key Shift+Tab  (target button "View: bravo.txt")
++  545 ms  focusin   input "Toggle selection for file "bravo.txt""
++  559 ms  key Shift+Shift  (target input "Toggle selection for file "bravo.txt"")
++  560 ms  key Shift+Tab  (target input "Toggle selection for file "bravo.txt"")
++  561 ms  focusin   button "Actions"
++  574 ms  key Shift+Shift  (target button "Actions")
++  575 ms  key Shift+Tab  (target button "Actions")
++  575 ms  focusin   button "Sharing options"
++  588 ms  key Shift+Shift  (target button "Sharing options")
++  589 ms  key Shift+Tab  (target button "Sharing options")
++  589 ms  focusin   button "View: alpha.txt"
++  603 ms  key Shift+Shift  (target button "View: alpha.txt")
++  604 ms  key Shift+Tab  (target button "View: alpha.txt")
++  605 ms  focusin   input "Toggle selection for file "alpha.txt""
++  618 ms  key Shift+Shift  (target input "Toggle selection for file "alpha.txt"")
++  619 ms  key Shift+Tab  (target input "Toggle selection for file "alpha.txt"")
++  619 ms  focusin   button "Actions"
++  630 ms  key Shift+Shift  (target button "Actions")
++  630 ms  key Shift+Tab  (target button "Actions")
++  631 ms  focusin   button "Sharing options"
++  644 ms  key Shift+Shift  (target button "Sharing options")
++  645 ms  key Shift+Tab  (target button "Sharing options")
++  645 ms  focusin   button "Open folder single: single"
++  658 ms  key Shift+Shift  (target button "Open folder single: single")
++  658 ms  key Shift+Tab  (target button "Open folder single: single")
++  658 ms  focusin   input "Toggle selection for folder "single""
++  671 ms  key Shift+Shift  (target input "Toggle selection for folder "single"")
++  671 ms  key Shift+Tab  (target input "Toggle selection for folder "single"")
++  672 ms  focusin   button "Modified"
++  685 ms  key Shift+Shift  (target button "Modified")
++  686 ms  key Shift+Tab  (target button "Modified")
++  686 ms  focusin   button "Size"
++  700 ms  key Shift+Shift  (target button "Size")
++  701 ms  key Shift+Tab  (target button "Size")
++  701 ms  focusin   button "Name"
++  713 ms  key Shift+Shift  (target button "Name")
++  713 ms  key Shift+Tab  (target button "Name")
++  714 ms  focusin   input "Toggle selection for all files and folders"
++  726 ms  key Shift+Shift  (target input "Toggle selection for all files and folders")
++  726 ms  key Shift+Tab  (target input "Toggle selection for all files and folders")
++  727 ms  focusin   button "Switch to grid view"
++  739 ms  key Shift+Shift  (target button "Switch to grid view")
++  740 ms  key Shift+Tab  (target button "Switch to grid view")
++  740 ms  focusin   button "People"
++  752 ms  key Shift+Shift  (target button "People")
++  753 ms  key Shift+Tab  (target button "People")
++  753 ms  focusin   button "Tags"
++  767 ms  key Shift+Shift  (target button "Tags")
++  767 ms  key Shift+Tab  (target button "Tags")
++  768 ms  focusin   button "Modified"
++  780 ms  key Shift+Shift  (target button "Modified")
++  780 ms  key Shift+Tab  (target button "Modified")
++  781 ms  focusin   button "Type"
++  793 ms  key Shift+Shift  (target button "Type")
++  793 ms  key Shift+Tab  (target button "Type")
++  794 ms  focusin   button "focus-fixtures"
++  806 ms  key Shift+Shift  (target button "focus-fixtures")
++  807 ms  key Shift+Tab  (target button "focus-fixtures")
++  808 ms  focusin   a[button] "Projects"
++  823 ms  key Shift+Shift  (target a[button] "Projects")
++  823 ms  key Shift+Tab  (target a[button] "Projects")
++  824 ms  focusin   a[button] "All files"
++  838 ms  key Shift+Shift  (target a[button] "All files")
++  839 ms  key Shift+Tab  (target a[button] "All files")
++  839 ms  focusin   button "New"
++  893 ms  CHECKPOINT new-focused: focus button "New"
++  947 ms  key Enter  (target button "New")
++  985 ms  route /apps/files/files/2421?dir=/Projects/focus-fixtures/single
++ 1140 ms  active row none (route fileid 2421)
++ 2591 ms  CHECKPOINT after-enter: focus button "New"

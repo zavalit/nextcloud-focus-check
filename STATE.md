@@ -1,6 +1,11 @@
 # Spike state
 
-Plan **R5** (simplified; L1 corrected in step 1.3) · Updated 2026-11-30 · Last commit `8432c5c` (step 1.5, by the owner) · **Uncommitted:** step 2: `tests/fm/lead-a.spec.ts` (changed), `tests/fm/lead-l1.spec.ts` and `tests/fm/lead-l2.spec.ts` (new), `results/summary.json`, `results/matrix.md` and this file. Commit the three specs unchanged: every step 2 run recorded commit `8432c5c` and content hash `a818a7f1cb44`, which matches the tree only with these files as they are.
+Plan **R5** (simplified; L1 corrected in step 1.3) · Updated 2026-11-30 · Last commit `38321f9` (step 2, by the owner; content hash `a818a7f1cb44`, the same as every step 2 run) · **Uncommitted (for the owner to commit):**
+- step 3: [notes/03-root-cause.md](notes/03-root-cause.md), [notes/03-summary.md](notes/03-summary.md), the step 3 section of [report/duplicates.md](report/duplicates.md), `report/duplicates-raw/round4.jsonl`, `results/matrix.md`, `results/summary.json`;
+- step 4: [report/README.md](report/README.md), `report/evidence/`, [report/recommendations.md](report/recommendations.md);
+- [notes/recommendation-inputs.md](notes/recommendation-inputs.md) and this file.
+
+No harness file has changed, so all step 3 runs record `38321f9` and `a818a7f1cb44`. The raw runs in `results/raw/` are git-ignored.
 
 Each session: read [plan.md](plan.md), then this file. The R1–R4 plan and the long version of this file are in commit `7420318`.
 
@@ -17,10 +22,15 @@ Each session: read [plan.md](plan.md), then this file. The R1–R4 plan and the 
   - **Vue 3 detection settled for `spawnDialog`:** the picker is Vue 3.5.45 (nested copy), detected through `__vue_app__` on its mount container.
 - [x] 1.5 Duplicate pre-check for A, L1 and L2 → [report/duplicates.md](report/duplicates.md). 39 queries in 3 repositories (plus vueuse for L1's mechanism); 15 hits read in detail. **No lead is a duplicate**: A and L1 are RELATED, and L2 has no prior art. **Decision: continue with step 2.**
 - [x] 2 Reproduce on 35 with Chromium → [Step 2 results](#step-2-results-35-chromium). **Every lead reproduces as predicted**: A, L1 and L2 are FAIL 10/10 or more; both controls pass.
-- [ ] 3 Confirm on 33, 34 and 35 in Chromium and Firefox; root cause; full duplicate search. **Needs owner decisions first** (see Open questions).
-- [ ] 4 Report
+- [x] 3 Confirm on 33, 34 and 35 in Chromium and Firefox; root cause; full duplicate search → **[notes/03-summary.md](notes/03-summary.md)**. **Every lead reproduces on every version and browser:** 42 FAIL cells, each 10/10 (11/11 for one cell); 12 control cells PASS; nothing FLAKY, BLOCKED or INCONCLUSIVE. Each of the 457 runs shows its lead's predicted mechanism.
+  - [x] Root cause → [notes/03-root-cause.md](notes/03-root-cause.md). The mechanism is the same on all three versions: the relevant sources are identical at the tags, apart from import paths and one unrelated button condition. All three root causes are unchanged upstream as of today.
+  - [x] Full duplicate search → [report/duplicates.md](report/duplicates.md), step 3 section. **A RELATED, L1 RELATED, L2 NOVEL**; no duplicate, no regression, nothing fixed upstream. New closest prior art for L1: [server#62245](https://github.com/nextcloud/server/issues/62245), fixed by #62367 and backported to 33 and 34. That fix limited the Enter hotkey to an active row, which is exactly L1's case.
+  - [x] Smoke pass: 1 run of each of the 9 conditions on 33, 34 and 35 in Firefox and on 33 and 34 in Chromium, 45 runs. Every run behaved as on 35 in Chromium; no run was BLOCKED, and the fixtures were unchanged.
+  - [x] Full batch: 9 more runs per FAIL cell and 2 more per control, on the 5 new version × browser pairs. 335 runs, 2026-11-30 20:20 to 22:24 UTC. Every run was checked: verdict check, mechanism, fixtures before and after, the server effect of Copy and Move, and the harness hash. The only page errors are benign `ResizeObserver loop` notifications.
+- [x] 4 Report → **[report/README.md](report/README.md)**. It includes the outcome, method, caveats, deviations, verdicts and everything not run. Also: `report/evidence/{A,L1,L2}/` (steps, expected versus actual, trace excerpts, root cause, 9 representative runs with screenshots, 8 MB), [report/duplicates.md](report/duplicates.md) (final status linked from the top), and [report/recommendations.md](report/recommendations.md) (14 inputs condensed into 6 points). Run right after step 3, as the owner asked. **The R5 spike is complete.**
+- [x] After R5 (owner request, 2026-12-02): screencasts → [report/screencasts/index.html](report/screencasts/index.html). Nine narrated videos on 35 in Chromium, one per scenario, with an overlay for focus, the active row and focus on `body`. Code in `screencast/`; it is outside the harness hash, so the hash stays `a818a7f1cb44`. Not verdict runs: each video's outcome matched its lead (7 FAIL, 2 controls PASS), and the fixtures were unchanged after each run. To reproduce one by hand: `npm run try -- <id>` (steps in `screencast/scenarios.mjs`).
 
-Tool calls under R5 so far: about 120 (1.1 and 1.2: about 33; 1.3: about 22; 1.4: about 17; 1.5 with the plan decisions: about 23; 2: about 25). The stop line is 150 (owner, 2026-11-30).
+Tool calls under R5: about 205 (1.1 and 1.2: about 33; 1.3: about 22; 1.4: about 17; 1.5 with the plan decisions: about 23; 2: about 25; 3: about 70; 4: about 15). The stop line is 250 (owner, 2026-11-30, second raise).
 
 ## Step 2 results (35, Chromium)
 
@@ -48,16 +58,23 @@ Tool calls under R5 so far: about 120 (1.1 and 1.2: about 33; 1.3: about 22; 1.4
 
 ## Leads
 
+**Verdicts after step 3** ([notes/03-summary.md](notes/03-summary.md)):
+- **A:** FAIL on 33, 34 and 35, in Chromium and Firefox. Close button, Copy and Move each fail 10/10 in every pair.
+- **L1:** FAIL in every pair. Enter on the Actions button, Enter on the menu item, and the impact check each fail 10/10. The Space control passes 3/3.
+- **L2:** FAIL in every pair, 10/10. The control passes 3/3.
+
+The step 2 statuses below are kept as written.
+
 | Lead | Status | Evidence |
 |---|---|---|
 | **A.** Focus goes to `body` after a dialog opened from a row menu | **FAIL on 35, Chromium (step 2)** with the Close button (11/11), Copy (10/10) and Move (10/10). Focus went to `body` whether the Actions button stayed (Close, Copy) or was removed (Move). The 1.4 trace shows the mechanism: focus is on `body` before the picker's trap activates. With defaults, A applies to FM-08 only (see step 1.4). | [02b-inventory](notes/02b-inventory.md) §3, `results/raw/35/chromium/no-preference/FM-08/` |
 | **L1.** Enter runs the active file's action instead of the focused control's | **FAIL on 35, Chromium (step 2).** Enter on the row's Actions button and Enter on a menu item both ran the active row's default action, 10/10 each. Space on the item worked 3/3, so there is no WCAG 2.1.1 failure. Impact check: Enter on "New" did the same, 10/10. Before registration, the Phase 2b probe saw it in 2 of 2 runs. The mechanism is traced in source. **Corrected in 1.3:** arrows *inside* the open menu do not move the active row; the prediction was rewritten before any L1 run (plan.md). | `results/raw/35/chromium/no-preference/L1/`, `results/raw/35/chromium/no-preference/FM-05/vue3-detect/`, `results/selftest/35/*/no-preference/HARNESS/arrowto/` |
 | **L2.** Escape does not close the Move or copy picker while focus is in its filter field (its initial focus) | **FAIL on 35, Chromium (step 2):** 10/10. Control: after one Tab, Escape closed the picker 3/3. That fits the mechanism found in source: NcModal 9.14.1 registers Escape through `useHotKey` without `allowInInput`, so Escape in a text field is ignored. This is unchanged on `main`. Step 3 traces it in `@nextcloud/dialogs`. It likely affects every v9 modal whose focus is in a text field; those are not added as cases. | `results/raw/35/chromium/no-preference/L2/`, `results/raw/35/chromium/no-preference/FM-08/escape-middle/`, [report/duplicates.md](report/duplicates.md) |
 
-Duplicate pre-check (1.5):
-- A is RELATED: server#43270 has the same mechanism, fixed for user status only.
-- L1 is RELATED: vue#9164 and vueuse#5620 report the same capture-phase registration, on NcModal's Escape; server#28942 reports that Files' arrow keys are not scoped to focus.
-- L2 has no prior art.
+Duplicate status after the full search (step 3; reasoning in [report/duplicates.md](report/duplicates.md)):
+- **A is RELATED.** server#43270 has the same library mechanism, fixed in `user_status` only. Nothing tracks the Files and dialogs layer, which passes no return target.
+- **L1 is RELATED.** server#62245 (fixed by #62367 and its backports) had the same handler and symptom without an active row. That fix kept the active-row case. vue#9164 and vueuse#5620 report the capture-phase registration. server#28942 was closed on 2026-11-30 and concerns arrows in text fields.
+- **L2 is NOVEL.** Its origin is vue#7514; NcModal does not use `allowInInput`.
 
 Seen but not pursued (n = 2, no prediction): in the Viewer, the Text editor keeps Tab, and one Escape did not close the Viewer.
 
@@ -110,15 +127,17 @@ Not pursued, because no registered expectation source covers them:
 - With defaults, Delete in the row menu removes the row and focus falls to `body`. There is no dialog, so the APG dialog rule does not apply.
 - In the Viewer, the Text editor keeps Tab. Editors commonly do, and one Escape is not enough evidence of a keyboard trap.
 
-## Open questions (for the owner, before step 3)
+## Open questions
 
-1. **Budget.** Step 3 would use more than the 30 tool calls left before the stop line of 150.
-   - Runs: 7 failing cells (6 verdict cells plus the L1 impact check) × 3 versions × 2 browsers × 10 runs = 420, minus the 70 done = 350 runs.
-   - Time: step 2 averaged about 42 s per run including resets, so about 4 hours.
-   - The runs need few tool calls. The root-cause permalinks and the full duplicate search need many more.
-   - Raise the stop line, or narrow step 3?
-2. **Scope.** Does step 3 include the L1 impact check (evidence, not a verdict) and the two controls (3 runs per version and browser, 36 runs)? The plan says "every FAIL or FLAKY". The controls would show whether the cause is the same on every version.
-3. **The new lead** (Step 2 results: the active row after "Move or copy"). Keep it as a lead only? It would combine A and L1 into one keystroke that opens a file.
+None blocking. The spike is complete. Whether to report A, L1 and L2 upstream is the owner's decision; the plan does not allow the agent to post upstream. One judgment call the owner may want to revisit: L1 is classed RELATED to server#62245, not REGRESSION, because #62245's scenario had no active row and its fix covers that scenario (see report/duplicates.md).
+
+Answered by the owner on 2026-11-30 (second round):
+- **Budget:** the stop line is raised to 250.
+- **Scope:** step 3 runs with the controls.
+
+Applied as defaults (the owner did not say otherwise):
+- **The L1 impact check is in step 3,** because it is a FAIL cell.
+- **The new lead stays a lead only** (plan rule: no new cases). Source: `FileEntryActions.vue` L338 sets the active row whenever a row action runs.
 
 ## Recommendation inputs
 

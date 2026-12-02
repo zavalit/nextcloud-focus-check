@@ -1,0 +1,28 @@
+# L1 enter-on-menuitem, Nextcloud 33, firefox 159.0, r10, started 2026-11-30T21:31:51.997Z
+# harness commit 38321f9, content hash a818a7f1cb44
+# times relative to the first ArrowDown; generated from r10.jsonl
+
++    0 ms  key ArrowDown  (target button "Actions")
++   23 ms  route /apps/files/files/2146?dir=/Projects/focus-fixtures
++   23 ms  active row single (route fileid 2146)
++  354 ms  CHECKPOINT after-arrowdown: focus button "Actions"
++  412 ms  key Space  (target button "Actions")
++  554 ms  focusin   button[menuitem] "Add to favorites"
++  572 ms  key ArrowDown  (target button[menuitem] "Add to favorites")
++  572 ms  focusin   button[menuitem] "Details"
++  584 ms  key ArrowDown  (target button[menuitem] "Details")
++  584 ms  focusin   button[menuitem] "Manage tags"
++  597 ms  key ArrowDown  (target button[menuitem] "Manage tags")
++  598 ms  focusin   button[menuitem] "View"
++  610 ms  key ArrowDown  (target button[menuitem] "View")
++  611 ms  focusin   button[menuitem] "Rename"
++  629 ms  key ArrowDown  (target button[menuitem] "Rename")
++  630 ms  focusin   button[menuitem] "Move or copy"
++  655 ms  CHECKPOINT item-focused: focus button[menuitem] "Move or copy"
++  701 ms  key Enter  (target button[menuitem] "Move or copy")
++  714 ms  route /apps/files/files/2146?dir=/Projects/focus-fixtures/single
++  795 ms  detector focused-removed on button[menuitem] "Move or copy"
++  796 ms  activeElement = body
++  796 ms  active row none (route fileid 2146)
++  796 ms  detector focus-on-body on null phase start
++ 7076 ms  CHECKPOINT after-enter: focus body

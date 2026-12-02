@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nextcloud focus spike: screencasts</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fafafa; --fg: #18181b; --mut: #52525b; --card: #fff; --line: #e4e4e7; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111113; --fg: #f4f4f5; --mut: #a1a1aa; --card: #1c1c1f; --line: #2e2e33; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; } h2 { font-size: 22px; margin: 48px 0 6px; } h3 { font-size: 17px; margin: 0; }
+  p { margin: 0 0 12px; } .lead { color: var(--mut); max-width: 75ch; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 20px 0; font-size: 14.5px; }
+  .sw { display: inline-block; width: 22px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 18px 0; }
+  .card header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .pill { font: 700 12.5px/1 system-ui, sans-serif; padding: 5px 9px; border-radius: 999px; color: #fff; background: #52525b; }
+  .pill.FAIL { background: #dc2626; } .pill.PASS { background: #15803d; }
+  .tag { font-size: 12.5px; color: var(--mut); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+  .watch { font-size: 15px; }
+  video { width: 100%; aspect-ratio: 1440 / 900; background: #000; border-radius: 8px; display: block; }
+  .speed { display: flex; gap: 6px; align-items: center; margin: 8px 0 12px; font-size: 14px; color: var(--mut); }
+  .speed button { font: inherit; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+  .speed button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .dur { margin-left: auto; }
+  dl { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; margin: 0; font-size: 15px; } dt { color: var(--mut); font-weight: 600; } dd { margin: 0; }
+  .src { margin: 10px 0 0; font-size: 12.5px; color: var(--mut); } code { font-size: 12px; }
+  nav a { margin-right: 14px; }
+  .try { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px; }
+  .try summary { cursor: pointer; font-weight: 600; } .try p { margin: 8px 0 4px; color: var(--mut); } .try ol { margin: 4px 0 0; padding-left: 22px; }
+</style></head>
+<body><main>
+<h1>Screencasts of the three leads</h1>
+<p class="lead">Each video replays one scenario from the spike with the same keyboard-only steps as the verdict runs in <code>tests/fm/lead-*.spec.ts</code>. The overlay makes keyboard focus visible. These are demonstration runs recorded separately: they are slower, they are narrated, and they are not part of the verdict counts. The result shown on each card and at the end of each video was read from the page in that recording.</p>
+<nav><a href="#A">Lead A</a><a href="#L1">Lead L1</a><a href="#L2">Lead L2</a></nav>
+<div class="legend">
+  <div><span class="sw" style="border:3px solid #e11d8f"></span><b>Magenta box</b>: the element with keyboard focus (<code>document.activeElement</code>).</div>
+  <div><span class="sw" style="border:2px dashed #d97706;background:rgba(251,191,36,.15)"></span><b>Amber dashed box</b>: Files' "active row" (what Enter acts on in Files). Hidden while a dialog is open; the panel still names it.</div>
+  <div><span class="sw" style="border:4px solid #dc2626"></span><b>Red frame</b>: nothing has focus (<code>&lt;body&gt;</code>). The next Tab starts from the top of the page.</div>
+  <div><span class="sw" style="background:#18181b"></span><b>Top bar</b>: the scenario, what should happen, the current step, and the last key pressed.</div>
+  <div><span class="sw" style="background:#18181b"></span><b>Bottom-right panel</b>: current focus, active row, and a log of keys and focus moves with milliseconds since the key.</div>
+  <div><b>Tip</b>: the drop to <code>&lt;body&gt;</code> while the picker opens lasts about 0.2 s. Use 0.25× around the Space key, or read it in the log.</div>
+</div>
+<section id="A"><h2>Lead A: focus is lost when the &quot;Move or copy&quot; picker closes</h2><p class="lead">The picker is opened from a file row's Actions menu. When it closes (Close, Copy or Move), focus should return to the row's Actions button, or to the next row if the row is gone. It goes to &lt;body&gt; instead, so a keyboard user loses their place.</p>
+<article class="card" id="nc35-chromium-A-1-close-button">
+  <header><h3>Close the &quot;Move or copy&quot; picker with its Close button</h3><span class="pill FAIL">FAIL</span></header>
+  <p class="watch"><b>Watch for:</b> Right after Space on &quot;Move or copy&quot;, the red frame flashes briefly: the menu has closed and focus is on &lt;body&gt; until the picker takes it (see the log). After Enter on Close, the red frame comes back and stays.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/A-1-close-button.jpg" src="nc35-chromium/A-1-close-button.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">37 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>Focus returns to charlie.txt's Actions button.</dd><dt>Actual</dt><dd><b>Focus is on &lt;body&gt; (nothing focused). The Actions button is still on the page.</b></dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- A-1</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>Enter: the row menu opens.</li><li>ArrowDown until &quot;Move or copy&quot; is focused, then Space (not Enter; see L1).</li><li>The picker &quot;Choose destination&quot; opens, with focus in &quot;Filter file list&quot;. Tab until the Close (×) button is focused, then Enter.</li><li>Check: focus should be on charlie.txt's ⋯. It is on &lt;body&gt; (red frame). Press Tab once: focus starts again at the top of the page.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-A/close-button/r02.jsonl</code></p>
+</article>
+<article class="card" id="nc35-chromium-A-2-copy">
+  <header><h3>Copy charlie.txt to &quot;single&quot; with the picker</h3><span class="pill FAIL">FAIL</span></header>
+  <p class="watch"><b>Watch for:</b> The same brief red flash when the picker opens. After &quot;Copy to single&quot; the picker closes and the red frame stays: focus did not go back to the Actions button.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/A-2-copy.jpg" src="nc35-chromium/A-2-copy.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">49 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>Focus returns to charlie.txt's Actions button.</dd><dt>Actual</dt><dd><b>Focus is on &lt;body&gt; (nothing focused). The Actions button is still on the page.</b></dd><dt>Note</dt><dd>The copy did happen on the server; the folder is reset after the recording.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- A-2</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>Enter: the row menu opens.</li><li>ArrowDown until &quot;Move or copy&quot; is focused, then Space.</li><li>In the picker, Tab to the folder &quot;single&quot; in its list, then Enter: the picker opens that folder.</li><li>Tab to &quot;Copy to single&quot;, then Enter.</li><li>Check: focus should be on charlie.txt's ⋯. It is on &lt;body&gt; (red frame). The copy is real; the folder is reset when you close the window.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-A/copy/r01.jsonl</code></p>
+</article>
+<article class="card" id="nc35-chromium-A-3-move">
+  <header><h3>Move charlie.txt to &quot;single&quot; with the picker</h3><span class="pill FAIL">FAIL</span></header>
+  <p class="watch"><b>Watch for:</b> The same brief red flash when the picker opens. After &quot;Move to single&quot; charlie.txt's row disappears; focus should go to delta.txt but the red frame shows it is on &lt;body&gt;.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/A-3-move.jpg" src="nc35-chromium/A-3-move.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">49 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>The row is gone, so focus goes to the next row (delta.txt) or the file list.</dd><dt>Actual</dt><dd><b>Focus is on &lt;body&gt; (nothing focused).</b></dd><dt>Note</dt><dd>The move did happen on the server; the folder is reset after the recording.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- A-3</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>Enter: the row menu opens.</li><li>ArrowDown until &quot;Move or copy&quot; is focused, then Space.</li><li>In the picker, Tab to the folder &quot;single&quot; in its list, then Enter: the picker opens that folder.</li><li>Tab to &quot;Move to single&quot;, then Enter.</li><li>Check: charlie.txt's row disappears. Focus should be on delta.txt's row or the list. It is on &lt;body&gt; (red frame). The folder is reset when you close the window.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-A/move/r01.jsonl</code></p>
+</article></section>
+<section id="L1"><h2>Lead L1: Enter does what the &quot;active row&quot; wants, not what has focus</h2><p class="lead">After an arrow key, Files marks a row as active (amber dashed box) even while focus is on another control (magenta box). Enter then runs the active row's default action (here: open the folder &quot;single&quot;) instead of activating the focused button or menu item. Space still works.</p>
+<article class="card" id="nc35-chromium-L1-1-enter-on-actions">
+  <header><h3>Enter on the row's Actions button</h3><span class="pill FAIL">FAIL</span></header>
+  <p class="watch"><b>Watch for:</b> After ArrowDown, the magenta focus box stays on charlie.txt's ⋯ button while the amber dashed box (Files' active row) jumps to &quot;single&quot;. Enter then opens the folder &quot;single&quot; instead of the menu.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/L1-1-enter-on-actions.jpg" src="nc35-chromium/L1-1-enter-on-actions.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">29 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>The Actions menu opens.</dd><dt>Actual</dt><dd><b>No menu. Files ran the active row's default action instead: it opened the folder &quot;single&quot;.</b></dd><dt>Note</dt><dd>Enter went to the active row, not to the element that has keyboard focus.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- L1-1</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>ArrowDown once. Focus stays on the ⋯ button, but Files makes the first row, &quot;single&quot;, its active row (amber dashed box).</li><li>Enter. Only while the active row is &quot;single&quot;: if it is a text file, Enter opens it in the editor and locks it.</li><li>Check: the menu should open. Instead Files opens the folder &quot;single&quot;.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-L1/enter-on-actions/r01.jsonl</code></p>
+</article>
+<article class="card" id="nc35-chromium-L1-2-enter-on-menuitem">
+  <header><h3>Enter on the menu item &quot;Move or copy&quot;</h3><span class="pill FAIL">FAIL</span></header>
+  <p class="watch"><b>Watch for:</b> Space opens the menu, ArrowDown reaches &quot;Move or copy&quot; with the active row still on &quot;single&quot;. Enter on the item opens the folder &quot;single&quot;; no picker.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/L1-2-enter-on-menuitem.jpg" src="nc35-chromium/L1-2-enter-on-menuitem.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">36 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>The &quot;Move or copy&quot; picker opens.</dd><dt>Actual</dt><dd><b>No picker. Files opened the active row, the folder &quot;single&quot;.</b></dd><dt>Note</dt><dd>Enter went to the active row, not to the focused menu item.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- L1-2</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>ArrowDown once: the active row becomes &quot;single&quot; (amber dashed box); focus stays on ⋯.</li><li>Space: the row menu opens.</li><li>ArrowDown until &quot;Move or copy&quot; is focused (the active row stays &quot;single&quot;).</li><li>Enter.</li><li>Check: the picker should open. Instead Files opens the folder &quot;single&quot;.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-L1/enter-on-menuitem/r01.jsonl</code></p>
+</article>
+<article class="card" id="nc35-chromium-L1-3-space-on-menuitem">
+  <header><h3>Space on the menu item &quot;Move or copy&quot;</h3><span class="pill PASS">PASS</span><span class="tag">control</span></header>
+  <p class="watch"><b>Watch for:</b> Control. The same path, but Space on the item: the picker opens. The item works; only Enter is taken by the active row.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/L1-3-space-on-menuitem.jpg" src="nc35-chromium/L1-3-space-on-menuitem.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">34 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>The &quot;Move or copy&quot; picker opens.</dd><dt>Actual</dt><dd><b>The picker opened.</b></dd><dt>Note</dt><dd>Control: Space works, so the item is reachable by keyboard (no WCAG 2.1.1 failure). Only Enter is taken.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- L1-3</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>ArrowDown once: the active row becomes &quot;single&quot;; focus stays on ⋯.</li><li>Space: the row menu opens.</li><li>ArrowDown until &quot;Move or copy&quot; is focused.</li><li>Space (not Enter).</li><li>Check: the picker opens. This is the control: the item works, only Enter is taken by the active row.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-L1/space-on-menuitem/r01.jsonl</code></p>
+</article>
+<article class="card" id="nc35-chromium-L1-4-enter-on-new">
+  <header><h3>Enter on the &quot;New&quot; button</h3><span class="pill FAIL">FAIL</span><span class="tag">impact check</span></header>
+  <p class="watch"><b>Watch for:</b> Impact check. With &quot;single&quot; still the active row, Shift+Tab up to &quot;New&quot; and press Enter: the folder &quot;single&quot; opens instead of the New menu.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/L1-4-enter-on-new.jpg" src="nc35-chromium/L1-4-enter-on-new.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">32 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>The &quot;New&quot; menu opens.</dd><dt>Actual</dt><dd><b>No menu. Files ran the active row's default action instead: it opened the folder &quot;single&quot;.</b></dd><dt>Note</dt><dd>Enter went to the active row, not to the element that has keyboard focus.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- L1-4</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>ArrowDown once: the active row becomes &quot;single&quot;; focus stays on ⋯.</li><li>Shift+Tab until the toolbar's &quot;New&quot; button is focused.</li><li>Enter.</li><li>Check: the &quot;New&quot; menu should open. Instead Files opens the folder &quot;single&quot;.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-L1/impact-new/r01.jsonl</code></p>
+</article></section>
+<section id="L2"><h2>Lead L2: Escape does not close the picker from its filter field</h2><p class="lead">The picker opens with focus in its filter field. Escape is ignored while focus is in a text field, so Escape does nothing until the user Tabs out of the field.</p>
+<article class="card" id="nc35-chromium-L2-1-escape-in-filter">
+  <header><h3>Escape while focus is in the picker's filter field</h3><span class="pill FAIL">FAIL</span></header>
+  <p class="watch"><b>Watch for:</b> The picker opens with focus in its empty filter field. Escape is pressed (see the key chip and the log) and nothing happens: the picker is still open 3 s later.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/L2-1-escape-in-filter.jpg" src="nc35-chromium/L2-1-escape-in-filter.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">30 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>Escape closes the picker.</dd><dt>Actual</dt><dd><b>The picker is still open 3 s later. Focus is still on input &quot;Filter file list&quot; in the dialog.</b></dd><dt>Note</dt><dd>Escape is ignored while focus is in a text field, and the picker puts focus there when it opens.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- L2-1</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>Enter: the row menu opens.</li><li>ArrowDown until &quot;Move or copy&quot; is focused, then Space.</li><li>The picker opens with focus in its empty &quot;Filter file list&quot; field. Press Escape.</li><li>Check: the picker should close. It stays open; pressing Escape again changes nothing.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-L2/escape-filter-empty/r01.jsonl</code></p>
+</article>
+<article class="card" id="nc35-chromium-L2-2-escape-after-tab">
+  <header><h3>One Tab out of the filter field, then Escape</h3><span class="pill PASS">PASS</span><span class="tag">control</span></header>
+  <p class="watch"><b>Watch for:</b> Control. One Tab to &quot;All files&quot;, then Escape: the picker closes. Focus then lands on &lt;body&gt; (red frame), which is lead A again.</p>
+  <video controls preload="metadata" playsinline poster="nc35-chromium/L2-2-escape-after-tab.jpg" src="nc35-chromium/L2-2-escape-after-tab.mp4"></video>
+  <div class="speed" role="group" aria-label="Playback speed">Speed: <button type="button" data-rate="0.25">0.25×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="1" aria-pressed="true">1×</button><span class="dur">31 s · nc35-chromium</span></div>
+  <dl><dt>Expected</dt><dd>Escape closes the picker.</dd><dt>Actual</dt><dd><b>The picker closed. Focus is now on &lt;body&gt; (nothing focused).</b></dd><dt>Note</dt><dd>Escape works from other controls, so only the text field swallows it. Focus then lands on &lt;body&gt;: that is lead A again.</dd></dl>
+  <details class="try"><summary>Try it yourself: <code>npm run try -- L2-2</code></summary>
+    <p>Focus starts on charlie.txt's Actions (⋯) button. Use only the keyboard from here on; do not click inside the page. The command resets the folder, opens a browser logged in as the test user, and Tabs to that button for you. Click the window's title bar (not the page) before you start.</p>
+    <ol><li>Enter: the row menu opens.</li><li>ArrowDown until &quot;Move or copy&quot; is focused, then Space.</li><li>The picker opens with focus in &quot;Filter file list&quot;. Tab once: focus moves to &quot;All files&quot;.</li><li>Escape.</li><li>Check: the picker closes (control). Then focus is on &lt;body&gt; (red frame), which is lead A again.</li></ol>
+  </details>
+  <p class="src">Run record: <code>results/screencast-runs/35/chromium/no-preference/SCREENCAST-L2/escape-after-tab/r01.jsonl</code></p>
+</article></section>
+</main>
+<script>
+document.querySelectorAll('.card').forEach(c => {
+  const v = c.querySelector('video')
+  c.querySelectorAll('.speed button').forEach(b => b.addEventListener('click', () => {
+    v.playbackRate = Number(b.dataset.rate)
+    c.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', String(x === b)))
+  }))
+})
+</script>
+</body></html>

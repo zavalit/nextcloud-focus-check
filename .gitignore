@@ -8,3 +8,4 @@ results/logs/
 docker/local-test.env
 results/superseded/
 results/selftest/
+results/screencast-runs/

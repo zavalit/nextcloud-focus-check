@@ -1,0 +1,18 @@
+# L2 escape-filter-empty, Nextcloud 34, firefox 159.0, r10, started 2026-11-30T22:17:23.817Z
+# harness commit 38321f9, content hash a818a7f1cb44
+# times relative to the Space that opens the picker; generated from r10.jsonl
+
++    0 ms  key Space  (target button[menuitem] "Move or copy")
++   42 ms  route /apps/files/files/2414?dir=/Projects/focus-fixtures
++   43 ms  active row charlie.txt (route fileid 2414)
++   95 ms  dialog-added #1 "Choose destination"
++   96 ms  dialog-added #2 "Filter file list All files Recent Favorites Projects focus-f"
++  101 ms  detector outside-modal on button[menuitem] "Move or copy"
++  226 ms  activeElement = body
++  226 ms  detector focus-on-body on null phase start
++  365 ms  focusin   input "Filter file list" (in dialog)
++  388 ms  focus-trap stack length 1
++  388 ms  detector focus-on-body on input "Filter file list" (in dialog) phase end
++  569 ms  CHECKPOINT dialog-stable: focus input "Filter file list" (in dialog)
++  670 ms  key Escape  (target input "Filter file list" (in dialog))
++ 4226 ms  CHECKPOINT after-escape: focus input "Filter file list" (in dialog)

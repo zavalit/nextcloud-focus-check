@@ -1,0 +1,80 @@
+# A move-middle, Nextcloud 35, firefox 159.0, r10, started 2026-11-30T21:12:56.359Z
+# harness commit 38321f9, content hash a818a7f1cb44
+# times relative to the Space that opens the picker; generated from r10.jsonl
+
++    0 ms  key Space  (target button[menuitem] "Move or copy")
++   69 ms  route /apps/files/files/2082?dir=/Projects/focus-fixtures
++   69 ms  active row charlie.txt (route fileid 2082)
++  143 ms  dialog-added #1 "Choose destination"
++  144 ms  dialog-added #2 "Filter file list All files Recent Favorites Projects focus-f"
++  156 ms  detector outside-modal on button[menuitem] "Move or copy"
++  272 ms  activeElement = body
++  272 ms  detector focus-on-body on null phase start
++  425 ms  focusin   input "Filter file list" (in dialog)
++  447 ms  focus-trap stack length 1
++  447 ms  detector focus-on-body on input "Filter file list" (in dialog) phase end
++  522 ms  CHECKPOINT dialog-stable: focus input "Filter file list" (in dialog)
++  606 ms  key Tab  (target input "Filter file list" (in dialog))
++  608 ms  focusin   button "All files" (in dialog)
++  623 ms  key Tab  (target button "All files" (in dialog))
++  624 ms  focusin   button "Recent" (in dialog)
++  642 ms  key Tab  (target button "Recent" (in dialog))
++  644 ms  focusin   button "Favorites" (in dialog)
++  659 ms  key Tab  (target button "Favorites" (in dialog))
++  660 ms  focusin   button "All files" (in dialog)
++  676 ms  key Tab  (target button "All files" (in dialog))
++  678 ms  focusin   button "Projects" (in dialog)
++  696 ms  key Tab  (target button "Projects" (in dialog))
++  696 ms  focusin   button "focus-fixtures" (in dialog)
++  714 ms  key Tab  (target button "focus-fixtures" (in dialog))
++  715 ms  focusin   button "Create directory" (in dialog)
++  730 ms  key Tab  (target button "Create directory" (in dialog))
++  731 ms  focusin   button "Name" (in dialog)
++  745 ms  key Tab  (target button "Name" (in dialog))
++  746 ms  focusin   button "Size" (in dialog)
++  761 ms  key Tab  (target button "Size" (in dialog))
++  762 ms  focusin   button "Modified" (in dialog)
++  779 ms  key Tab  (target button "Modified" (in dialog))
++  780 ms  focusin   tr "single 59 B January 2026" (in dialog)
++  798 ms  key Enter  (target tr "single 59 B January 2026" (in dialog))
++  805 ms  detector focused-removed on tr "single 59 B January 2026" (in dialog)
++  810 ms  focusin   input "Filter file list" (in dialog)
++  905 ms  CHECKPOINT picker-in-destination: focus input "Filter file list" (in dialog)
++ 1005 ms  key Tab  (target input "Filter file list" (in dialog))
++ 1007 ms  focusin   button "All files" (in dialog)
++ 1027 ms  key Tab  (target button "All files" (in dialog))
++ 1028 ms  focusin   button "Recent" (in dialog)
++ 1050 ms  key Tab  (target button "Recent" (in dialog))
++ 1052 ms  focusin   button "Favorites" (in dialog)
++ 1075 ms  key Tab  (target button "Favorites" (in dialog))
++ 1075 ms  focusin   button "All files" (in dialog)
++ 1093 ms  key Tab  (target button "All files" (in dialog))
++ 1097 ms  focusin   button "Projects" (in dialog)
++ 1122 ms  key Tab  (target button "Projects" (in dialog))
++ 1123 ms  focusin   button "focus-fixtures" (in dialog)
++ 1148 ms  key Tab  (target button "focus-fixtures" (in dialog))
++ 1149 ms  focusin   button "single" (in dialog)
++ 1166 ms  key Tab  (target button "single" (in dialog))
++ 1167 ms  focusin   button "Create directory" (in dialog)
++ 1181 ms  key Tab  (target button "Create directory" (in dialog))
++ 1182 ms  focusin   button "Name" (in dialog)
++ 1198 ms  key Tab  (target button "Name" (in dialog))
++ 1198 ms  focusin   button "Size" (in dialog)
++ 1212 ms  key Tab  (target button "Size" (in dialog))
++ 1213 ms  focusin   button "Modified" (in dialog)
++ 1232 ms  key Tab  (target button "Modified" (in dialog))
++ 1233 ms  focusin   tr "only .txt 59 B January 2026" (in dialog)
++ 1246 ms  key Tab  (target tr "only .txt 59 B January 2026" (in dialog))
++ 1247 ms  focusin   button "Copy to single" (in dialog)
++ 1262 ms  key Tab  (target button "Copy to single" (in dialog))
++ 1263 ms  focusin   button "Move to single" (in dialog)
++ 1278 ms  key Enter  (target button "Move to single" (in dialog))
++ 1281 ms  dialog-removed #1 "Choose destination" (trap stack 0)
++ 1281 ms  dialog-removed #2 "Filter file list All files Recent Favorites Projects focus-f" (trap stack 0)
++ 1281 ms  detector focused-removed on button "Move to single" (in dialog)
++ 1282 ms  activeElement = body
++ 1282 ms  focus-trap stack length 0
++ 1282 ms  detector focus-on-body on null phase start
++ 1369 ms  route /apps/files/files/2079?dir=/Projects/focus-fixtures
++ 1369 ms  active row none (route fileid 2079)
++ 2901 ms  CHECKPOINT after-close: focus body
