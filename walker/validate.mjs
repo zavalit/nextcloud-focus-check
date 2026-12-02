@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { PROCESSOR, REPO, defaultApp } from './load.mjs'
+import { PROCESSOR, REPO, defaultApp, specVersion } from './load.mjs'
 
 const file = resolve(REPO, process.argv[2] ?? JSON.parse(readFileSync(defaultApp(), 'utf8')).model)
 const { validateDocument } = await import(pathToFileURL(PROCESSOR).href)
@@ -16,6 +16,7 @@ const r = await validateDocument(readFileSync(file, 'utf8'), { source: pathToFil
 const sources = r.closure?.sources.map(s => relative(REPO, fileURLToPath(s.source))) ?? []
 console.log(JSON.stringify({
 	root: relative(REPO, file),
+	spec: specVersion(),
 	conforms: r.conforms,
 	incomplete: r.incomplete,
 	sources,

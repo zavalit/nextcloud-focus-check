@@ -1,0 +1,121 @@
+{
+ "takenAt": "2026-12-02T14:26:04.282Z",
+ "start": "/apps/files/files?dir=/Projects/focus-fixtures",
+ "arrowDown": {
+  "focusBefore": {
+   "aria": null,
+   "tag": "body"
+  },
+  "focusAfter": {
+   "aria": null,
+   "tag": "body"
+  },
+  "urlBefore": "/apps/files/files?dir=/Projects/focus-fixtures",
+  "urlAfter": "/apps/files/files/2874?dir=/Projects/focus-fixtures",
+  "classChanges": [
+   {
+    "row": "single < 1 KB January 2026",
+    "added": [
+     "files-list__row--active"
+    ],
+    "removed": []
+   }
+  ],
+  "tableAriaChanged": false,
+  "tableAriaAfter": [
+   "- table \"List of your files and folders. Column headers with buttons are sortable. This list is not fully rendered for performance reasons. The files will be rendered as you navigate through the list.\":",
+   "  - caption: List of your files and folders. Column headers with buttons are sortable. This list is not fully rendered for performance reasons. The files will be rendered as you navigate through the list.",
+   "  - rowgroup:",
+   "    - row \"Toggle selection for all files and folders Name Actions Size Modified\":",
+   "      - columnheader \"Toggle selection for all files and folders\":",
+   "        - checkbox \"Toggle selection for all files and folders\"",
+   "      - columnheader \"Name\":",
+   "        - button \"Name\"",
+   "      - columnheader \"Actions\"",
+   "      - columnheader \"Size\":",
+   "        - button \"Size\"",
+   "      - columnheader \"Modified\":"
+  ]
+ },
+ "arrowUp": {
+  "focusBefore": {
+   "aria": null,
+   "tag": "body"
+  },
+  "focusAfter": {
+   "aria": null,
+   "tag": "body"
+  },
+  "urlBefore": "/apps/files/files?dir=/Projects/focus-fixtures",
+  "urlAfter": "/apps/files/files/2873?dir=/Projects/focus-fixtures",
+  "classChanges": [
+   {
+    "row": "echo .txt < 1 KB January 2026",
+    "added": [
+     "files-list__row--active"
+    ],
+    "removed": []
+   }
+  ],
+  "tableAriaChanged": false,
+  "tableAriaAfter": [
+   "- table \"List of your files and folders. Column headers with buttons are sortable. This list is not fully rendered for performance reasons. The files will be rendered as you navigate through the list.\":",
+   "  - caption: List of your files and folders. Column headers with buttons are sortable. This list is not fully rendered for performance reasons. The files will be rendered as you navigate through the list.",
+   "  - rowgroup:",
+   "    - row \"Toggle selection for all files and folders Name Actions Size Modified\":",
+   "      - columnheader \"Toggle selection for all files and folders\":",
+   "        - checkbox \"Toggle selection for all files and folders\"",
+   "      - columnheader \"Name\":",
+   "        - button \"Name\"",
+   "      - columnheader \"Actions\"",
+   "      - columnheader \"Size\":",
+   "        - button \"Size\"",
+   "      - columnheader \"Modified\":"
+  ]
+ },
+ "headings": {
+  "/Projects": "- heading \"Projects - All files\" [level=1]",
+  "/Projects/focus-fixtures": "- heading \"focus-fixtures - All files\" [level=1]",
+  "/Projects/focus-fixtures/single": "- heading \"single - All files\" [level=1]"
+ },
+ "hrefRoundTrip": [
+  {
+   "name": "All files",
+   "href": "/apps/files/files",
+   "landed": "/apps/files/files",
+   "equal": true
+  },
+  {
+   "name": "Projects",
+   "href": "/apps/files/files/94?dir=/Projects",
+   "landed": "/apps/files/files/94?dir=/Projects",
+   "equal": true
+  }
+ ],
+ "fixtures": {
+  "ok": true,
+  "root": [
+   "Projects/",
+   "Reports/",
+   "readme.txt",
+   "todo.txt"
+  ],
+  "destructive": {
+   "Projects/focus-fixtures": [
+    "alpha.txt",
+    "bravo.txt",
+    "charlie.txt",
+    "delta.txt",
+    "echo.txt",
+    "single/"
+   ],
+   "Projects/focus-fixtures/single": [
+    "only.txt"
+   ]
+  },
+  "filesChecked": 10,
+  "changed": [],
+  "trashItems": 0,
+  "problems": []
+ }
+}

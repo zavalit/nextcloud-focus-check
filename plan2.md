@@ -12,6 +12,8 @@ A separate spike after R5, started 2026-12-02 · Progress: [STATE2.md](STATE2.md
 
 **Goal.** Show that the same bugs fall out of an ordinary UJG model of these screens: Graph topology plus its Surface, Observability and Operability bindings, none of which mentions a bug. A generic tool walks the real app from that model.
 
+**What R6 can claim** (added 2026-12-02, before any walk): a generic tool, driven by a model that names no bug, reproduces the known bugs. R6 does not measure how many unknown bugs the approach would find: the modeler knew the bugs and modeled only the screens behind them. The should-pass checks are its test for false alarms.
+
 **Owner decisions (do not reopen):**
 1. **UJG stays platform-agnostic.** The spec provides Graph topology, Surface, Observability (the link to the running app) and modality IRIs such as `ujgobservability:keyboard`. Everything keyboard-specific is **tooling**, never spec: keys, gestures per role, the checks.
 2. **Observability and Operability will be rewritten.** Use them as they are in ED. Log every gap or friction as a tweak; tweak them if something is still valuable. Do not invent replacement layers.
@@ -19,7 +21,9 @@ A separate spike after R5, started 2026-12-02 · Progress: [STATE2.md](STATE2.md
 4. **Model only the screens behind the findings.** Use nested YAML-LD, composable, split into files joined by UJG `imports`.
 5. **B is a low-priority lead.** R6 covers it; no separate harness run.
 6. **K3 is UJG's own check** (added 2026-12-02, after step 4): an InvokingTransition's exit "resumes the source State", so the user must be at that State again (focus in it). No new postcondition is needed; T1 is closed.
-7. **Leaving a Journey** (added 2026-12-02): the owner will propose `defaultExit` on Journey, parallel to `defaultEntry`, so a model need not name Escape (T2). Until it is in ED, the model keeps the ShortcutStep with the Escape hint.
+7. **Dismissing a dialog** (added 2026-12-02; spec-ujg `0b493a3`): a dismiss is its own local Transition from the dialog's State into an exit (ED Graph, JourneyExit). The model has `#dismiss` (picker → closed) and `#dismiss-settings` (settings → closed), each with one ShortcutStep on the dialog carrying the Escape hint. `defaultExit` was tried and withdrawn the same day. T2 is closed. Five prediction rows were relabeled from "#close by dismiss" to `#dismiss`; their keys, stops and expected behavior are unchanged.
+8. **Per-key verdicts are UJG's** (added 2026-12-02; spec-ujg `0b493a3`): every activation gesture performs an ActivationStep, a runner that checks several gestures performs the step once with each, and each materialization is its own claim. T5 is closed. A transition has at most one primary `TransitionMaterialization`; alternatives are `FallbackTransitionMaterialization`s, and this model needs none.
+9. **Being at a member means focus** (added 2026-12-02, before any walk): with a keyboard "the user is at the object that has focus" (ED Operability), so `#row-neighbors` ("Go to file below/above") is taken only when focus moves into the neighboring row. Files instead moves a hidden active row and leaves focus where it was. That split is a finding (lead C), not something UJG must model: the model has no "current" event and no CSS locator, and the active row's class is only a safety guard in the app config. Walking a materialization after another one is a path of two transitions; which paths to walk is test coverage.
 
 **Standing project rules** (from STATE.md):
 - Each R6 session reads this file, then [STATE2.md](STATE2.md).
@@ -57,8 +61,8 @@ A separate spike after R5, started 2026-12-02 · Progress: [STATE2.md](STATE2.md
 | `files.yamlld` | Root `UJGDocument`; imports all other documents. Journey `#files`: its entry's `state` is CompositeState `#folder-page`, whose `subjourneys` are breadcrumbs, file list and navigation. They are co-present and independent. |
 | `graph/breadcrumbs.yamlld` | State `#crumb`. StateCollection `#crumbs` with AdjacentTransition `#crumb-neighbors`. `#crumb` lists OutgoingTransition `#go-to-folder` (Command "Go to folder") with **`toEntry`** to `#files`' entry: every crumb enters the same entry, and only the folder shown differs. |
 | `graph/file-list.yamlld` | State `#row`. StateCollection `#rows` with AdjacentTransition `#row-neighbors`. `#row` lists two entry transitions. **`#open-item`** is an OutgoingTransition with an **EntrySelector**, because folders enter `#files` while files open a viewer; `candidateJourneys` is `#files`, and the viewer is out of scope. **`#move-or-copy`** is an InvokingTransition into the picker. The Actions menu is not a State; it is the path in Operability. |
-| `graph/move-or-copy.yamlld` | Picker journey: State `#picker`. Transitions `#close`, `#copy` and `#move`, each with a Command, go to the exits closed, copied and moved. |
-| `graph/navigation.yamlld` | The navigation journey (a child of `#folder-page`) has State `#nav`, which lists InvokingTransition `#open-settings`. The settings journey has State `#settings` and Transition `#close-settings`, which goes to an exit. |
+| `graph/move-or-copy.yamlld` | Picker journey: State `#picker`. Transitions `#close`, `#copy` and `#move`, each with a Command, go to the exits closed, copied and moved. Transition `#dismiss`, without a Command, also goes to closed (decision 7). |
+| `graph/navigation.yamlld` | The navigation journey (a child of `#folder-page`) has State `#nav`, which lists InvokingTransition `#open-settings`. The settings journey has State `#settings` and Transition `#close-settings`, which goes to an exit; Transition `#dismiss-settings` goes to the same exit (decision 7). |
 
 ### Surface (`surface/nc35.yamlld`)
 
@@ -69,16 +73,14 @@ One `Surface` for each State, CompositeState and Command above, through `graphNo
 - **`ObservationEvent`s:**
   - *presence*.
   - *activation*: `requiredInputModalityProfiles` holds one profile with `inputModalities: ujgobservability:keyboard`. This is the spec's hook for checking the keyboard.
-  - *current*: producer-defined, "the user is at this instance".
+  - ~~*current*~~: none (decision 9). The user is at an instance when focus is inside it.
 - **`ObservationBinding`s:**
   - *presence* for every State and CompositeState Surface.
   - *activation* for the Command Surfaces that are walked: "Go to folder", "Open", "Move or copy", the picker's "Close", "Files settings" and the settings "Close". "Copy" and "Move" get presence only.
 - **`AccessibleLocator`s:**
   - role, `accessibleName` (a MessageMeta) and `contextLocators` (for example, menu item "Move or copy" inside a menu inside a row; button "Actions" inside a row).
   - `SurfaceInstanceResolver`s for rows, crumbs and the current folder.
-- **`CustomLocator`s** (Core `extensions` carry the adapter detail; each is a caveat and tweak T3):
-  - *current* on `#row`: the current row is visible only as a highlight, the `.files-list__row--active` class.
-  - The current-folder key, if no accessible feature carries it.
+- ~~`CustomLocator`s~~: none (decision 9). The folder key comes from the page heading; the active row's class is a safety guard in the app config.
 
 ### Operability (`operability/nc35-keyboard.yamlld`)
 
@@ -88,7 +90,8 @@ Keyboard materializations. Every entry transition names its `materializationSour
 |---|---|
 | `#move-or-copy` (source `#row`) | MoveStep `nextStop` to "Actions" → ActivationStep → MoveStep `nextItem` to "Move or copy" → ActivationStep |
 | `#go-to-folder` (source `#crumb`), `#open-item` (source `#row`), `#open-settings` (source `#nav`) | MoveStep `nextStop` to the control → ActivationStep |
-| `#close`, `#close-settings` | Materialization 1: MoveStep `nextStop` to "Close" → ActivationStep. Materialization 2: a single `ShortcutStep` on the dialog, with the hint `Escape` in `extensions` (the platform dismiss key; tweak T2) |
+| `#close`, `#close-settings` | MoveStep `nextStop` to "Close" → ActivationStep |
+| `#dismiss`, `#dismiss-settings` | A single `ShortcutStep` on the dialog, with the hint `Escape` in `extensions` (APG dialog; decision 7) |
 | `#row-neighbors` | `materializationDirection` forward and backward. One `ShortcutStep` each, with the hint ArrowDown or ArrowUp. Source: Files' published help, Settings → Keyboard shortcuts → "Go to file below/above" (`apps/files/src/components/FilesAppSettings/FilesAppSettingsShortcuts.vue` at v35.0.3) |
 
 - `#crumb-neighbors`, `#copy` and `#move` are not materialized. Copy and Move would need the picker's own folder navigation.
@@ -113,25 +116,26 @@ Keyboard materializations. Every entry transition names its `materializationSour
   - check that the transition was taken, through the destination's ObservationBinding;
   - perform each ActivationStep once per gesture;
   - plus the adapter's href rule.
-- **K2, siblings stay put** (Graph's CompositeState independence): a materialization aimed at one child journey must not make a sibling take a transition.
-  - Attribution is through instance keys. Example: the new folder equals the file list's *current* row, so `#open-item` was taken.
+- **K2, siblings stay put** (Graph's CompositeState independence): a materialization aimed at one child journey must not make a sibling take a transition. K2 is supporting evidence only: it rests on the model's claim that the children are independent, and K1 carries each finding without it.
+  - Attribution is through instance keys. Example: the new folder equals the key of a row that was on the page, so `#open-item` was taken.
 - **K3, the source State resumes** (Graph: an invoked journey's exit "resumes the source State"; owner decision 6):
   - After the exit, the user must be at the source State again: focus is inside the instance that its Surface binding locates.
   - After an OutgoingTransition, the same check is a UX observation only.
-- **K4, a shortcut works from anywhere** (ShortcutStep: "without reaching it first"):
+- **K4, a shortcut works from anywhere** (ShortcutStep: "acts on that object without the user reaching it first"):
   - A materialization that starts with a ShortcutStep must work from every focus stop inside its source State's Surface (the first instance), starting with the initial focus.
   - The sweep is capped at 12 stops.
 - **Getting there:** a materialization whose source State is not on the start page is reached first, by a passing fresh-configuration path; for example, `#move-or-copy` before `#close`.
 - **Configurations:**
   - every materialization on the folder page runs fresh;
-  - it runs again after each AdjacentTransition materialization on that page (`#row-neighbors` forward and backward), performed from the first stop where its K4 sweep passed.
+  - it runs again after each AdjacentTransition materialization on that page (`#row-neighbors` forward and backward), performed once from the initial focus, whatever its own result (decision 9).
 - **Gestures:** vary one ActivationStep at a time, in step order. Earlier steps use a gesture that already passed in the same configuration.
 - **Order:** K4 sweeps, then fresh K1, then the other configurations.
 
 **App config** (`apps/nextcloud-35.json`):
 - the start URL;
 - fixture hooks;
-- **safe members:** `single`. Any activation while a non-safe row is *current* is BLOCKED, because Text would open and lock the file (STATE.md incident).
+- **safe members:** `single` for rows, and `Projects` for crumbs (D3).
+- **guard** (decision 9): Files keeps a hidden active row, marked by the class `files-list__row--active`. Any activation while a row outside the safe members carries that class is BLOCKED, because Text would open and lock the file (STATE.md incident). The guard is app config, not model.
 
 **Generic safety:** never type while focus is in an editable region (the existing `tabTo` guard), and reset the fixtures and run the exit check after every check.
 
@@ -152,25 +156,27 @@ Add an npm script `walk`, modeled on `screencast`: `docker compose -f docker/com
 
 | Bug | Check | Materialization, configuration | Expected |
 |---|---|---|---|
-| A | K3 | `#close` by button, fresh; `#close` by dismiss from each non-text stop | Focus on `body`, not inside a `#row` |
+| A | K3 | `#close` by button, fresh; `#dismiss` from each non-text stop | Focus on `body`, not inside a `#row` |
 | L1 | K1 | `#move-or-copy`, Enter on "Actions", after `#row-neighbors` forward | No menu; `#open-item` taken (opens `single`) |
 | L1 | K1 | `#move-or-copy`, Space on "Actions" then Enter on "Move or copy", same configuration | No picker; `#open-item` taken |
-| L2 | K4 | `#close` dismiss from the initial focus (filter field) | Picker still open |
+| L2 | K4 | `#dismiss` from the initial focus (filter field) | Picker still open |
 | B | K1, K2 | `#go-to-folder` to "Projects", Enter, after `#row-neighbors` forward | Lands on `single`, not the href; attributed to the file list |
 | B | K1 | `#go-to-folder`, Space, every configuration (role button) | Nothing happens |
 | L1-like | K1, K2 | `#open-settings`, Enter, after `#row-neighbors` forward | No dialog; `#open-item` taken |
-| none | BLOCKED | Every activation after `#row-neighbors` backward | `echo.txt` is current, which is not a safe member |
+| C (new, decision 9) | K4 | `#row-neighbors` forward and backward, from each stop inside a row | Focus stays where it was; only the hidden active row moves (seen from `body` in step 1b) |
+| C | K1 | `#row-neighbors` after the configuration's arrow key | N/A: focus is in no row |
+| none | BLOCKED | Every activation after `#row-neighbors` backward | `echo.txt` is the active row (guard), which is not a safe member |
 
-Classes: A, L1 and L2 are APG. B with Enter is a WCAG 2.1.1 candidate (no key works). B with Space is APG.
+Classes: A, L1 and L2 are APG. B with Enter is a WCAG 2.1.1 candidate (no key works). B with Space is APG. C comes from UJG itself: a member move puts the user, and so focus, in the neighboring row, as Files' own help ("Go to file below/above") promises.
 
 - **Should pass:**
   - every other K1 check, including Space on "Actions", "Move or copy" ~~and "Files settings"~~ in every configuration. If step 1 shows another control with role button that is really a link (like the crumb), add its Space check to the FAIL predictions before the freeze;
     - *Deviation after step 1 (2026-12-02):* "Files settings" is a link (`<a href="#">`, role link) in the snapshot, and links take Enter only (APG Link pattern), so there is no Space check for it. Step 1 found no other modeled control with role button that is really a link: the crumbs "All files" and "Projects" are (B's Space row covers them), and so are the two skip links, which are not modeled.
-  - K4 of `#close` from stops that are not text fields;
-  - fresh `#open-settings`, with K3 and K4 of `#close-settings` (the FM-01 control).
+  - K4 of `#dismiss` from stops that are not text fields;
+  - fresh `#open-settings`, with K3 of `#close-settings` and K3 and K4 of `#dismiss-settings` (the FM-01 control).
 - **Possible, triaged by hand:**
   - K3 UX after `#go-to-folder` or `#open-item`;
-  - K4 of `#row-neighbors` from the row checkbox (hotkeys ignore inputs).
+  - ~~K4 of `#row-neighbors` from the row checkbox (hotkeys ignore inputs)~~: superseded by C, which predicts FAIL from every stop.
 
 ## Steps
 
@@ -182,6 +188,8 @@ Classes: A, L1 and L2 are APG. B with Enter is a WCAG 2.1.1 candidate (no key wo
    - the settings dialog.
 
    Write them to `walker/ax/`. All roles and names in the model come from these snapshots.
+
+   *Step 1b (added 2026-12-02, throwaway):* a calibration snapshot, `walker/ax/calibration.json`. It covers what ↓ and ↑ change on a fresh page, the headings of other folders, and whether crumb hrefs survive navigation. Only arrow keys are pressed.
 2. **Write the UJG model** (Layer 1). Run `node walker/validate.mjs` until it reports `conforms: true` for `ujg/files.yamlld` and its import closure.
 3. **Write `web-adapter.json` and the app config.** Cite APG sections and Files' help.
 4. **Honesty audit.**
@@ -196,10 +204,10 @@ Classes: A, L1 and L2 are APG. B with Enter is a WCAG 2.1.1 candidate (no key wo
    - surprises triaged (a new lead or a false positive, with its cause);
    - **tweaks for the rewrite**, each with the place in the model that needed it:
      - T1: closed by the owner (decision 6); K3 follows from InvokingTransition;
-     - T2: leaving a Journey without naming Escape: `defaultExit` (decision 7);
-     - T3: a standard "current item" event instead of a CustomLocator;
+     - T2: closed: a dismiss is its own Transition (decision 7);
+     - T3: closed: not a UJG gap (decision 9); Files' hidden active row is app behavior, and its split from focus is lead C;
      - T4: sibling side effects of a step (K2);
-     - T5: ED's "met by one working materialization" hides gesture failures such as L1;
+     - T5: closed by the spec: each gesture and each materialization is its own claim (decision 8);
      - T6: the cost of a MessageMeta for every name;
      - T7 to T12: found while modeling, see `ujg/TWEAKS.md`.
 
@@ -208,7 +216,27 @@ Classes: A, L1 and L2 are APG. B with Enter is a WCAG 2.1.1 candidate (no key wo
 
 **Budget:** about 120 tool calls. The owner sets the stop line.
 
+## Counting rule (added 2026-12-02, before any walk)
+
+A predicted FAIL counts as found only if both hold:
+1. **Its run shows the predicted mechanism:**
+   - A: focus on `body` after the exit;
+   - L1: no menu or picker, and the folder became `single` (`#open-item` attributed);
+   - L2: the picker still present at the end of the destination wait, with focus in the filter field;
+   - B with Enter: the URL never equals the crumb's href, and the folder became `single`;
+   - B with Space: neither the URL nor the folder changed;
+   - C: focus is in the row where the stop was (or nowhere), not in its neighbor.
+2. **The control for the same machinery passes in the same walk:**
+   - path and picker recognition: fresh `#move-or-copy` K1 (Enter);
+   - folder recognition and the href rule: fresh `#go-to-folder` K1 with Enter;
+   - the K3 machinery: K3 of `#close-settings` (FM-01), and a `#row-neighbors` sweep reaching stop 1 (focus in a row recognized);
+   - dismiss recognition: K4 of `#dismiss` from a non-text stop.
+
+If the control fails, the FAIL is INCONCLUSIVE until the walker is fixed. Every walker fix is logged, re-derived and committed, and the whole walk runs again.
+
 ## Verification
+
+- `walker/checks.json` records the spec-ujg commit it was derived against (`meta.spec`), and `node walker/validate.mjs` prints it.
 
 - `node walker/validate.mjs` reports `conforms: true` for the whole import closure.
 - `walker/checks.json` is committed before the first walk, and every prediction row maps to a check.

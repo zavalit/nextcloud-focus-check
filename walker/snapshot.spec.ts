@@ -112,3 +112,49 @@ test('R6 step 1: accessibility snapshots', async ({ page, startRun, baseURL }) =
 		'',
 	].join('\n'))
 })
+
+// R6 step 1b (2026-12-02): calibrate the model's assumptions that step 1 did not cover. Throwaway, NOT a verdict
+// run. Keys pressed: ArrowDown and ArrowUp only (no Enter or Space). Other folders are opened by URL (setup).
+// Writes walker/ax/calibration.json:
+//   arrowDown / arrowUp: on a fresh folder page with focus on body, which table rows changed class, the URL,
+//                        and the table's ARIA snapshot (does any accessible state mark the reached row?)
+//   headings:            the level-1 heading of other folders (the folder-page binding's name template)
+//   hrefRoundTrip:       each crumb href, and the URL after loading it (the walker's href rule compares them)
+test('R6 step 1b: calibration', async ({ page, startRun, baseURL }) => {
+	test.setTimeout(240_000)
+	await resetDestructive(baseURL)
+	const rec = await startRun('R6-AX', 'calibration', { purpose: 'R6 step 1b calibration, not a verdict run' })
+	const rows = () => page.evaluate(() => [...document.querySelectorAll('table tr')].map(tr => ({ cls: String(tr.className).split(/\s+/).filter(Boolean), text: (tr as HTMLElement).innerText.replace(/\s+/g, ' ').trim().slice(0, 50) })))
+	const diff = (a: any[], b: any[]) => b.map((r, i) => ({ row: r.text, added: r.cls.filter((c: string) => !a[i]?.cls.includes(c)), removed: (a[i]?.cls ?? []).filter((c: string) => !r.cls.includes(c)) })).filter(d => d.added.length || d.removed.length)
+	const path = () => { const u = new URL(page.url()); return u.pathname + u.search }
+	const out: any = { takenAt: new Date().toISOString(), start: START }
+	for (const key of ['ArrowDown', 'ArrowUp']) {
+		await load(page, rec)
+		const before = await rows(), urlBefore = path(), focusBefore = await focused(page)
+		const tableBefore = await page.getByRole('table').first().ariaSnapshot()
+		await press(page, rec, key)
+		await page.waitForTimeout(800)
+		const tableAfter = await page.getByRole('table').first().ariaSnapshot()
+		out[key === 'ArrowDown' ? 'arrowDown' : 'arrowUp'] = { focusBefore, focusAfter: await focused(page), urlBefore, urlAfter: path(), classChanges: diff(before, await rows()), tableAriaChanged: tableBefore !== tableAfter, tableAriaAfter: tableAfter.split('\n').slice(0, 12) }
+	}
+	out.headings = {}
+	for (const dir of ['/Projects', '/Projects/focus-fixtures', '/Projects/focus-fixtures/single']) {
+		await page.goto(`/apps/files/files?dir=${dir}`)
+		await page.getByRole('row').nth(1).waitFor({ timeout: 60_000 })
+		await page.waitForTimeout(800)
+		out.headings[dir] = (await page.getByRole('main').getByRole('heading', { level: 1 }).first().ariaSnapshot()).split('\n')[0]
+	}
+	await load(page, rec)
+	const crumbs = await page.getByRole('navigation', { name: 'Current directory path' }).getByRole('button').evaluateAll(els => els.map(e => ({ name: (e.textContent ?? '').trim(), href: e.getAttribute('href') })))
+	out.hrefRoundTrip = []
+	for (const c of crumbs.filter(c => c.href)) {
+		await page.goto(c.href!)
+		await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
+		await page.waitForTimeout(800)
+		out.hrefRoundTrip.push({ ...c, landed: path(), equal: path() === c.href })
+	}
+	await page.goto('about:blank')
+	out.fixtures = await exitCheck(baseURL)
+	rec.observe('calibration', out)
+	writeFileSync(join(OUT, 'calibration.json'), JSON.stringify(out, null, 1) + '\n')
+})

@@ -45,27 +45,65 @@
   "activation": {
     "$comment": "ActivationStep gestures by the computed role of the object the user is at. Every listed gesture must perform the object's default action; a gesture marked optional is checked, but its failure is a UX observation, not a FAIL.",
     "button": {
-      "gestures": [{ "key": "Enter" }, { "key": "Space" }],
+      "gestures": [
+        {
+          "key": "Enter"
+        },
+        {
+          "key": "Space"
+        }
+      ],
       "source": "APG Button pattern, Keyboard Interaction: 'Space: Activates the button. Enter: Activates the button.' (https://www.w3.org/WAI/ARIA/apg/patterns/button/#keyboardinteraction). A menu button: 'Enter: opens the menu ... Space: Opens the menu' (https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/#keyboardinteraction)."
     },
     "link": {
-      "gestures": [{ "key": "Enter" }],
+      "gestures": [
+        {
+          "key": "Enter"
+        }
+      ],
       "source": "APG Link pattern, Keyboard Interaction: 'Enter: Executes the link and moves focus to the link target.' (https://www.w3.org/WAI/ARIA/apg/patterns/link/#keyboardinteraction)"
     },
     "menuitem": {
-      "gestures": [{ "key": "Enter" }, { "key": "Space", "optional": true }],
+      "gestures": [
+        {
+          "key": "Enter"
+        },
+        {
+          "key": "Space",
+          "optional": true
+        }
+      ],
       "source": "APG Menu and Menubar pattern, Keyboard Interaction: 'Enter: ... activates the item and closes the menu'; 'Space (Optional): When focus is on a menuitem that does not have a submenu, activates the menuitem and closes the menu.' (https://www.w3.org/WAI/ARIA/apg/patterns/menubar/#keyboardinteraction)"
     },
     "tab": {
-      "gestures": [{ "key": "Enter" }, { "key": "Space" }],
+      "gestures": [
+        {
+          "key": "Enter"
+        },
+        {
+          "key": "Space"
+        }
+      ],
       "source": "APG Tabs pattern, manual activation: 'Space or Enter: Activates the tab if it was not activated automatically on focus.' (https://www.w3.org/WAI/ARIA/apg/patterns/tabs/#keyboardinteraction)"
     },
     "checkbox": {
-      "gestures": [{ "key": "Space" }],
+      "gestures": [
+        {
+          "key": "Space"
+        }
+      ],
       "source": "APG Checkbox pattern: 'Space: toggles the checkbox' (https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/#keyboardinteraction)."
     },
     "switch": {
-      "gestures": [{ "key": "Space" }, { "key": "Enter", "optional": true }],
+      "gestures": [
+        {
+          "key": "Space"
+        },
+        {
+          "key": "Enter",
+          "optional": true
+        }
+      ],
       "source": "APG Switch pattern: 'Space: toggles the switch. Enter (Optional): toggles the switch' (https://www.w3.org/WAI/ARIA/apg/patterns/switch/#keyboardinteraction)."
     }
   },
@@ -77,7 +115,7 @@
     "hintNamespace": "org.openuji.walker",
     "hintKey": "keyHint",
     "rule": "A ShortcutStep performs the key in its Core extensions hint, without moving to its stepLocator first (ED Operability: 'the user performs the shortcut that the stepLocator object exposes, without reaching it first'). A ShortcutStep without a hint is BLOCKED (no accessibility-API key source is read by this adapter).",
-    "source": "ED Operability, ShortcutStep; APG Dialog (Modal) pattern: 'Escape: Closes the dialog.' (https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#keyboardinteraction) for the dismiss hints."
+    "source": "ED Operability, ShortcutStep ('acts on that object without the user reaching it first'); APG Dialog (Modal) pattern 'Escape: Closes the dialog.' (https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#keyboardinteraction) for the model's dismiss hints."
   },
   "returnFocus": {
     "rule": "When an invoked Journey reaches an exit, the source State resumes (UJG Graph, InvokingTransition), so the user is at it again: on the keyboard, focus is inside the instance that the source State's Surface binding locates.",

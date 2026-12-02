@@ -12,14 +12,16 @@
 //       sibling child Journey take a transition (attributed through instance keys).
 //   K3  Graph InvokingTransition: an invoked Journey's exit resumes the source State, so the user is at it
 //       again (focus inside its Surface instance); after an OutgoingTransition the same check is UX only.
-//   K4  ED ShortcutStep "without reaching it first": a materialization that starts with a ShortcutStep
-//       must work from every focus stop inside its source State's Surface (first instance), starting
-//       with the initial focus, capped at app.k4Cap stops.
+//   K4  ED ShortcutStep "acts on that object without the user reaching it first": a materialization that
+//       starts with a ShortcutStep must work from every focus stop inside its source State's Surface (first
+//       instance), starting with the initial focus, capped at app.k4Cap stops.
+// Configurations: every start-page materialization also runs after each AdjacentTransition materialization on
+// the start page, performed once from the initial focus whatever its own result (a path of two materializations).
 // Missing details are never filled in: an unsupported move kind, role, feature or hint stops derivation.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join, relative, resolve } from 'node:path'
-import { loadModel, REPO, defaultApp } from './load.mjs'
+import { loadModel, REPO, defaultApp, specVersion } from './load.mjs'
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : dflt }
 const paths = {
@@ -120,7 +122,6 @@ function probe(bindingId) {
 }
 const firstBinding = (node, event) => { const s = surfaceOf(node); const b = s && bindingsOf(s, event)[0]; return b ? probe(b.id) : null }
 const presenceOf = node => firstBinding(node, EV.presence)
-const currentOf = node => firstBinding(node, EV.current)
 
 // ---- Destinations and attribution --------------------------------------------------------------------
 function destination(t, strict = true) {
@@ -133,10 +134,11 @@ function destination(t, strict = true) {
 		return { kind: 'enter', invoking: M.is(t, 'InvokingTransition'), states: states.map(S), probe: p }
 	}
 	if (memberOf.has(t)) {
+		// The user is at a member when focus is inside it (ED Operability, keyboard), so its presence binding is enough.
 		const st = memberOf.get(t).memberState
-		const p = currentOf(st)
-		if (!need_(p, `member transition ${S(t)}: no '${app.events.current}' binding for ${S(st)}`)) return null
-		return { kind: 'member', state: S(st), probe: p, order: presenceOf(st) }
+		const p = presenceOf(st)
+		if (!need_(p && probes[p]?.key, `member transition ${S(t)}: ${S(st)} needs a keyed presence binding`)) return null
+		return { kind: 'member', state: S(st), probe: p }
 	}
 	if (owner.exit.has(n.to)) {
 		const j = M.get(owner.exit.get(n.to))
@@ -155,7 +157,7 @@ for (const t of [...listedBy.keys(), ...memberOf.keys(), ...owner.local.keys()])
 	const journey = S(journeyOf(t))
 	if (d.kind === 'enter') {
 		const src = sourceStatesOf(t)[0]
-		observables.push({ kind: 'enter', transition: S(t), journey, sourceState: S(src), probe: d.probe, keyed: !!probes[d.probe]?.key, sourceCurrent: currentOf(src) })
+		observables.push({ kind: 'enter', transition: S(t), journey, sourceState: S(src), probe: d.probe, keyed: !!probes[d.probe]?.key, sourcePresence: probes[d.probe]?.key ? presenceOf(src) : null })
 	} else if (d.kind === 'member') observables.push({ kind: 'member', transition: S(t), journey, probe: d.probe })
 	else if (d.kind === 'exit') {
 		const g = exitGroups.get(d.journey) ?? { kind: 'exit', transitions: [], journey: d.journey, absent: d.absent }
@@ -164,7 +166,7 @@ for (const t of [...listedBy.keys(), ...memberOf.keys(), ...owner.local.keys()])
 	}
 }
 observables.push(...exitGroups.values())
-const watch = [...new Set(observables.flatMap(o => [o.probe, o.sourceCurrent, ...(o.absent ?? [])]).filter(Boolean))]
+const watch = [...new Set(observables.flatMap(o => [o.probe, o.sourcePresence, ...(o.absent ?? [])]).filter(Boolean))]
 
 // ---- Materializations -------------------------------------------------------------------------------
 const KEYBOARD = expand(adapter.modality)
@@ -203,14 +205,14 @@ function resolveStep(s, i, mat) {
 }
 
 const materializations = {}
-for (const m of M.ofType('TransitionMaterialization').filter(m => m.materializationModality === KEYBOARD)) {
+for (const m of [...M.ofType('TransitionMaterialization'), ...M.ofType('FallbackTransitionMaterialization')].filter(m => m.materializationModality === KEYBOARD)) {
 	const t = m.materializationTransition
 	const src = m.materializationSourceState ?? sourceStatesOf(t)[0]
 	const steps = orderedSteps(m).map((s, i) => resolveStep(s, i, m))
 	const srcPresence = presenceOf(src)
 	need(srcPresence, `${S(m.id)}: no presence binding for its source State ${S(src)}`)
 	materializations[S(m.id)] = {
-		id: S(m.id), label: m.label, transition: S(t),
+		id: S(m.id), label: m.label, primary: M.is(m.id, 'TransitionMaterialization'), transition: S(t),
 		transitionType: M.get(t).type.find(x => /Transition$/.test(x)),
 		journey: S(journeyOf(t)), siblings: siblingsOf(journeyOf(t)).map(S),
 		sourceState: S(src), onStart: startStates.includes(src),
@@ -239,10 +241,10 @@ for (const m of mats) {
 }
 
 // ---- Checks ------------------------------------------------------------------------------------------
-const short = id => id.replace(/^#mat-/, '')
+const short = id => id.replace(/^#(mat-)?/, '')
 const fresh = { id: 'fresh' }
 const configs = [fresh, ...mats.filter(m => m.onStart && m.transitionType === 'AdjacentTransition' && m.shortcutFirst)
-	.map(m => ({ id: `after-${short(m.id)}`, via: m.id, fromStop: { k4: `K4.${short(m.id)}.fresh.` } }))]
+	.map(m => ({ id: `after-${short(m.id)}`, via: m.id, from: 'initial focus' }))]
 
 function variants(m) {
 	const acts = m.steps.filter(s => s.kind === 'activate')
@@ -297,6 +299,7 @@ const out = {
 	$comment: 'Generated by walker/derive.mjs; do not edit. The walk (walker/walk.spec.ts) reads only this file.',
 	meta: {
 		generatedAt: new Date().toISOString(),
+		spec: specVersion(),
 		model: { root: app.model, sources: M.docs.map(d => ({ file: relative(REPO, d.file), sha256: sha(d.file) })) },
 		adapter: { file: relative(REPO, paths.adapter), sha256: sha(paths.adapter) },
 		app: { file: relative(REPO, paths.app), sha256: sha(paths.app) },
@@ -306,7 +309,7 @@ const out = {
 	app: { app: app.app, fixtures: app.fixtures, members: app.members, k4Cap: app.k4Cap },
 	start: { url: app.start.url, state: S(startState), probe: presenceOf(startState) },
 	probes, watch, observables,
-	currentProbes: Object.fromEntries(Object.keys(app.members ?? {}).map(st => [st, currentOf(full(st))]).filter(([, p]) => p)),
+	guard: app.guard ? { state: app.guard.state, css: app.guard.css, safe: app.guard.safe, probe: presenceOf(full(app.guard.state)) } : null,
 	materializations,
 	configurations: configs,
 	checks,

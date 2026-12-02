@@ -7,6 +7,7 @@
 // relative values against the document's @base. Nested node objects are indexed and replaced by their IRI.
 // Core `extensions` stay opaque.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -35,6 +36,12 @@ function edTerms() {
 		}
 	}
 	return { terms, prefixes }
+}
+
+// The spec-ujg version the model is read and validated against (recorded in checks.json and by validate).
+export function specVersion() {
+	const git = (...a) => { try { return execFileSync('git', ['-C', SPEC_UJG, ...a], { encoding: 'utf8' }).trim() } catch { return null } }
+	return { commit: git('rev-parse', '--short=12', 'HEAD'), edDirty: !!git('status', '--porcelain', '--', 'specs/ed') }
 }
 
 // The app config to use when none is given: the only JSON file in walker/apps/ (keeps app names out of the code).

@@ -1,5 +1,5 @@
 {
-  "$comment": "App config for the R6 walk of Nextcloud 35's Files app (nc35). Everything app-specific that is not in the UJG model lives here: where to start, how to reset fixtures, which members the walker may act on, and which producer-defined ObservationEvents mean presence, activation and 'current'.",
+  "$comment": "App config for the R6 walk of Nextcloud 35's Files app (nc35). Everything app-specific that is not in the UJG model lives here: where to start, how to reset fixtures, which members the walker may activate through, the safety guard, and which producer-defined ObservationEvents mean presence and activation.",
   "app": "Nextcloud 35.0.3, Files app",
   "model": "ujg/files.yamlld",
   "locale": "#en",
@@ -9,8 +9,7 @@
   },
   "events": {
     "presence": "#presence",
-    "activation": "#activation",
-    "current": "#current"
+    "activation": "#activation"
   },
   "fixtures": {
     "module": "scripts/seed-fixtures.mjs",
@@ -19,13 +18,25 @@
   },
   "members": {
     "#row": {
-      "safe": ["single"],
-      "why": "single is a folder; every other row is a text file whose default action opens it in Text, which locks the file (STATE.md incident). The walker acts only on the first safe row, and any activation while a row outside this list is current is BLOCKED."
+      "safe": [
+        "single"
+      ],
+      "why": "single is a folder; every other row is a text file whose default action opens it in Text, which locks the file (STATE.md incident). The walker activates only through the first safe row."
     },
     "#crumb": {
-      "safe": ["Projects"],
+      "safe": [
+        "Projects"
+      ],
       "why": "The walker acts only on the Projects crumb. All files (the root) would leave the folder whose heading the folder-page binding recognizes; the root heading was not snapshotted. The current crumb (focus-fixtures) does not change the folder."
     }
+  },
+  "guard": {
+    "$comment": "App-specific safety, not part of the model. Files keeps a hidden 'active' row that the arrow keys move without moving focus (walker/ax/calibration.json: the row gains this class, focus stays where it was, the accessibility tree does not change). Files' Enter hotkey acts on that row, so any activation while a row outside 'safe' carries the class is BLOCKED.",
+    "state": "#row",
+    "css": ".files-list__row--active",
+    "safe": [
+      "single"
+    ]
   },
   "k4Cap": 12
 }

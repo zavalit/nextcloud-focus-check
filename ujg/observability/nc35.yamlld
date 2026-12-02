@@ -22,10 +22,6 @@ nodes:
         label: Keyboard
         inputModalities:
           - ujgobservability:keyboard
-  # Producer-defined: the user is at this instance (for example, the row that list navigation has reached).
-  - id: "#current"
-    type: ObservationEvent
-    label: Current
 
   # ---- Instance keys ------------------------------------------------------------------------------
   # The key of an instance is the "name" argument of its accessible name's MessageMeta. The value
@@ -64,16 +60,6 @@ nodes:
   - { id: "#loc-files-settings", type: AccessibleLocator, role: link, accessibleName: "#msg-files-settings", contextLocators: ["#loc-files-nav"] }
   - { id: "#loc-settings", type: AccessibleLocator, role: dialog, accessibleName: "#msg-files-settings" }
   - { id: "#loc-settings-close", type: AccessibleLocator, role: button, accessibleName: "#msg-close", contextLocators: ["#loc-settings"] }
-  # The row that list navigation has reached is shown as a highlight. No row in the folder-page snapshot
-  # carries a current or selected state, and no snapshot was taken after an arrow key, so the model uses
-  # the highlight. Caveat, tweak T3.
-  - id: "#loc-row-highlight"
-    type: CustomLocator
-    label: Highlighted row
-    extensions:
-      org.openuji.walker:
-        css: .files-list__row--active
-        note: Visual highlight class of the row reached with the arrow keys; not exposed to assistive technology.
 
   # ---- Presence of States and the CompositeState --------------------------------------------------
   - id: "#bind-folder-page"
@@ -89,18 +75,14 @@ nodes:
     observationEvent: "#presence"
     surfaceInstanceResolver: "#resolve-crumb"
     locators: ["#loc-crumb"]
+  # The user is at a row when focus is inside it (ED Operability: with a keyboard, the user is at the object
+  # that has focus). No "current" event is needed; the app's hidden active row is not part of the model (lead C).
   - id: "#bind-row"
     type: ObservationBinding
     observeSurface: "#surface-row"
     observationEvent: "#presence"
     surfaceInstanceResolver: "#resolve-row"
     locators: ["#loc-row"]
-  - id: "#bind-row-current"
-    type: ObservationBinding
-    observeSurface: "#surface-row"
-    observationEvent: "#current"
-    surfaceInstanceResolver: "#resolve-row"
-    locators: ["#loc-row", "#loc-row-highlight"]
   - id: "#bind-nav"
     type: ObservationBinding
     observeSurface: "#surface-nav"

@@ -1,4 +1,6 @@
 # The "Move or copy" picker, invoked from a row. Each of its exits resumes the row it was invoked from.
+# Dismissing it is its own Transition, #dismiss, into the same exit as Close (ED Graph: "dismissing a modal
+# ... can be modeled as a local Transition from the modal State to a JourneyExit"). The key is not in Graph.
 "@context":
   - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
   - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
@@ -46,6 +48,11 @@ nodes:
           id: "#cmd-move"
           type: Command
           label: Move
+      - id: "#dismiss"
+        type: Transition
+        label: Dismiss
+        from: "#picker"
+        to: "#picker-closed"
     exits:
       - id: "#picker-closed"
         type: JourneyExit

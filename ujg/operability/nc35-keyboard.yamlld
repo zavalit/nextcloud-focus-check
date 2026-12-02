@@ -1,7 +1,7 @@
 # Keyboard materializations on nc35's Files app. Steps name move kinds and activations only; a platform
 # adapter performs them. Key names appear only as ShortcutStep hints in Core extensions (model rule).
 # Not materialized: #crumb-neighbors, #copy and #move (Copy and Move need the picker's own folder
-# navigation). Opening a row with a key while the row is reached by list navigation is not in Files'
+# navigation). Each materialized transition has one primary TransitionMaterialization and no fallback. Opening a row with a key while the row is reached by list navigation is not in Files'
 # published help, so it is not modeled.
 "@context":
   - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
@@ -94,19 +94,20 @@ nodes:
     materializationSteps:
       - { id: "#mat-close-button-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-picker-close" }
       - { id: "#mat-close-button-2", type: ActivationStep, previousStep: "#mat-close-button-1", stepLocator: "#loc-picker-close" }
-  - id: "#mat-close-dismiss"
+
+  - id: "#mat-dismiss"
     type: TransitionMaterialization
     label: Dismiss the picker
-    materializationTransition: "#close"
+    materializationTransition: "#dismiss"
     materializationModality: ujgobservability:keyboard
     materializationSteps:
-      - id: "#mat-close-dismiss-1"
+      - id: "#mat-dismiss-1"
         type: ShortcutStep
         stepLocator: "#loc-picker"
         extensions:
           org.openuji.walker:
             keyHint: Escape
-            source: Platform dismiss key of a modal dialog (APG dialog pattern). The model has no dismiss step (tweak T2).
+            source: APG Dialog (Modal) pattern, keyboard interaction (the key that closes the dialog). The dialog does not expose it through the accessibility API, so it is a hint.
 
   # ---- Leaving Files settings -----------------------------------------------------------------------
   - id: "#mat-close-settings-button"
@@ -117,16 +118,16 @@ nodes:
     materializationSteps:
       - { id: "#mat-close-settings-button-1", type: MoveStep, stepMoveKind: ujgoperability:nextStop, stepLocator: "#loc-settings-close" }
       - { id: "#mat-close-settings-button-2", type: ActivationStep, previousStep: "#mat-close-settings-button-1", stepLocator: "#loc-settings-close" }
-  - id: "#mat-close-settings-dismiss"
+  - id: "#mat-dismiss-settings"
     type: TransitionMaterialization
     label: Dismiss Files settings
-    materializationTransition: "#close-settings"
+    materializationTransition: "#dismiss-settings"
     materializationModality: ujgobservability:keyboard
     materializationSteps:
-      - id: "#mat-close-settings-dismiss-1"
+      - id: "#mat-dismiss-settings-1"
         type: ShortcutStep
         stepLocator: "#loc-settings"
         extensions:
           org.openuji.walker:
             keyHint: Escape
-            source: Platform dismiss key of a modal dialog (APG dialog pattern). The model has no dismiss step (tweak T2).
+            source: APG Dialog (Modal) pattern, keyboard interaction (the key that closes the dialog). The dialog does not expose it through the accessibility API, so it is a hint.

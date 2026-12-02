@@ -49,6 +49,11 @@ nodes:
           id: "#cmd-close-settings"
           type: Command
           label: Close
+      - id: "#dismiss-settings"
+        type: Transition
+        label: Dismiss
+        from: "#settings"
+        to: "#settings-closed"
     exits:
       - id: "#settings-closed"
         type: JourneyExit

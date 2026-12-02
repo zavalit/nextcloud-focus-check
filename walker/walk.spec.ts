@@ -7,11 +7,14 @@
 // harness: no programmatic focus, no clicks, no injected state changes. Reads use Playwright's accessibility
 // locators (getByRole) and the harness tracer.
 //
+// With a keyboard, the user is at the object that has focus (ED Operability, runner rule 3). So the user is at
+// an instance of a State when focus is inside the element its presence binding locates, and a member move
+// (AdjacentTransition) is taken when focus moves into the neighboring member.
+//
 // Laws (see derive.mjs): K1 ED runner rules plus the href rule; K2 siblings stay put; K3 the source State
 // resumes after an invoked Journey's exit (UX only after an OutgoingTransition); K4 a ShortcutStep works
-// from every stop.
-// Verdicts: PASS, FAIL, BLOCKED (safety rule, missing dependency, editable region), N/A (K4 stop beyond
-// the Surface, or a member move with no neighbor in that direction).
+// from every stop. Verdicts: PASS, FAIL, BLOCKED (app guard, missing dependency, editable region), N/A (K4
+// stop outside the Surface, or a member move with no member or neighbor to move from or to).
 // Records: results/raw/<v>/<b>/<motion>/R6/<check>/rNN.jsonl (harness Recorder) and R6/outcomes.jsonl.
 import { test, press, active, waitDialogStable, waitDialogGone, ROOT, type Recorder } from '../tests/support/harness.ts'
 import type { Locator, Page } from '@playwright/test'
@@ -80,14 +83,16 @@ function parseAriaLine(line: string) {
 	return { role: m[1], name }
 }
 const nameOf = async (l: Locator) => parseAriaLine(((await l.ariaSnapshot({ timeout: 2000 }).catch(() => '')) || '').split('\n')[0])
-async function keysOf(page: Page, P: any): Promise<(string | null)[]> {
-	const l = loc(page, P.locator)
+async function keysIn(l: Locator, P: any): Promise<(string | null)[]> {
 	const n = await l.count()
 	const re = nameRegex(findLoc(P.locator, P.key.locator).name)
 	const keys: (string | null)[] = []
 	for (let i = 0; i < n; i++) keys.push(re.exec((await nameOf(l.nth(i))).name)?.groups?.[P.key.arg] ?? null)
 	return keys
 }
+const keysOf = (page: Page, P: any) => keysIn(loc(page, P.locator), P)
+// Index of the instance that contains focus (the instance the user is at), or -1.
+const focusIndex = (page: Page, P: any) => loc(page, P.locator).evaluateAll(els => els.findIndex(e => e.contains(document.activeElement)))
 async function focused(page: Page) {
 	const d: any = await active(page)
 	let aria: string | null = null
@@ -99,18 +104,21 @@ const onBody = (f: any) => !f.tag || f.tag === 'body' || f.tag === 'html'
 // ---------------------------------------------------------------------------------------------
 // Observation and attribution (instance keys)
 // ---------------------------------------------------------------------------------------------
-type Obs = { keyed: Record<string, (string | null)[]>; present: Record<string, number>; url: string }
+type Obs = { keyed: Record<string, (string | null)[]>; focusAt: Record<string, string | null>; present: Record<string, number>; url: string }
 async function observe(page: Page): Promise<Obs> {
-	const o: Obs = { keyed: {}, present: {}, url: page.url() }
+	const o: Obs = { keyed: {}, focusAt: {}, present: {}, url: page.url() }
 	for (const id of C.watch) {
 		const P = C.probes[id]
-		if (P.key) o.keyed[id] = await keysOf(page, P)
-		else o.present[id] = await loc(page, P.locator).count()
+		if (P.key) {
+			const keys = await keysOf(page, P), i = await focusIndex(page, P)
+			o.keyed[id] = keys
+			o.focusAt[id] = i >= 0 ? keys[i] ?? null : null
+		} else o.present[id] = await loc(page, P.locator).count()
 	}
 	return o
 }
 const k0 = (o: Obs, id: string) => o.keyed[id]?.[0] ?? null
-function attribute(before: Obs, after: Obs, scope: Scope) {
+function attribute(before: Obs, after: Obs) {
 	const taken: any[] = [], unexplained: any[] = []
 	const changed = new Set<string>()
 	for (const o of C.observables) {
@@ -118,13 +126,12 @@ function attribute(before: Obs, after: Obs, scope: Scope) {
 			const b = k0(before, o.probe), a = k0(after, o.probe)
 			if (a === null || a === b) continue
 			changed.add(o.probe)
-			const keys = [...(o.sourceCurrent && k0(before, o.sourceCurrent) ? [k0(before, o.sourceCurrent)] : []), ...(scope && scope.state === o.sourceState ? [scope.key] : [])]
-			if (keys.includes(a)) taken.push({ transition: o.transition, journey: o.journey, evidence: `${o.probe}: ${b} -> ${a}, the key of the ${o.sourceState} instance the user was at` })
+			if ((before.keyed[o.sourcePresence] ?? []).includes(a)) taken.push({ transition: o.transition, journey: o.journey, evidence: `${o.probe}: ${b} -> ${a}, the key of a ${o.sourceState} instance that was on the page` })
 		} else if (o.kind === 'enter') {
 			if (!(before.present[o.probe] > 0) && after.present[o.probe] > 0) taken.push({ transition: o.transition, journey: o.journey, evidence: `${o.probe} appeared` })
 		} else if (o.kind === 'member') {
-			const b = k0(before, o.probe), a = k0(after, o.probe)
-			if (a !== null && a !== b) taken.push({ transition: o.transition, journey: o.journey, evidence: `${o.probe}: ${b} -> ${a}` })
+			const b = before.focusAt[o.probe] ?? null, a = after.focusAt[o.probe] ?? null
+			if (a !== null && a !== b) taken.push({ transition: o.transition, journey: o.journey, evidence: `focus moved from ${b ?? 'outside'} into ${a}` })
 		} else if (o.kind === 'exit') {
 			if (o.absent.some((p: string) => before.present[p] > 0) && o.absent.every((p: string) => !(after.present[p] > 0)))
 				taken.push({ transition: o.transitions.join('|'), transitions: o.transitions, journey: o.journey, exit: true, evidence: `${o.absent.join(', ')} gone` })
@@ -134,10 +141,17 @@ function attribute(before: Obs, after: Obs, scope: Scope) {
 		unexplained.push({ probe: p, from: k0(before, p), to: k0(after, p) })
 	return { taken, unexplained }
 }
-const tookTransition = (taken: any[], t: string) => taken.some(x => x.transition === t || x.transitions?.includes(t))
+// Did the observed changes include the transition that materialization m takes?
+const took = (taken: any[], m: any) => taken.some(x => x.transition === m.transition || x.transitions?.includes(m.transition))
+// A member move is taken only into the neighbor in its direction.
+function memberTaken(m: any, before: Obs, after: Obs) {
+	const p = m.destination.probe, order = before.keyed[p] ?? [], i = order.indexOf(before.focusAt[p])
+	const expected = i < 0 ? null : order[m.direction === 'forward' ? i + 1 : i - 1] ?? null
+	return { expected, ok: expected !== null && after.focusAt[p] === expected }
+}
 
 // ---------------------------------------------------------------------------------------------
-// Outcomes store (dependencies between checks: passing gestures, first passing K4 stop, reach paths)
+// Outcomes store (dependencies between checks: passing gestures, reach paths)
 // ---------------------------------------------------------------------------------------------
 function store(v: string, b: string, motion: string) {
 	const file = join(ROOT, 'results/raw', v, b, motion, 'R6', 'outcomes.jsonl')
@@ -151,38 +165,47 @@ function passedGesture(st: Store, m: any, cfg: string, step: string) {
 		.flatMap(o => o.steps.filter((s: any) => s.step === step && s.passed).map((s: any) => s.gesture)))
 	return roleGestures(m, step).find((g: string) => ok.has(g)) ?? null
 }
-const firstPassingStop = (st: Store, prefix: string) => {
-	const stops = st.all().filter(o => o.check.startsWith(prefix) && o.verdict === 'PASS').map(o => o.stop)
-	return stops.length ? Math.min(...stops) : null
-}
 const passingPath = (st: Store, matId: string) => st.all().find(o => o.materialization === matId && o.configuration === 'fresh' && o.verdict === 'PASS' && o.law === 'K1')?.gestures ?? null
 
 // ---------------------------------------------------------------------------------------------
 // Performing steps (ED Operability, through the web adapter)
 // ---------------------------------------------------------------------------------------------
+class Blocked extends Error {}
+class NotApplicable extends Error {}
+
+// The instance of the source State the walker works from: for an activation, the first safe member; for a
+// member move, the first member that has a neighbor in its direction; otherwise the first instance.
 async function sourceInstance(page: Page, m: any): Promise<Scope> {
 	const P = C.probes[m.source.probe]
 	if (!P?.key) return null
 	const keys = await keysOf(page, P)
-	const key = keys.find(k => k !== null && (!m.source.safe || m.source.safe.includes(k)))
-	if (!key) throw new Blocked(`no instance of ${m.sourceState} ${m.source.safe ? `among ${m.source.safe.join(', ')}` : ''} is present`)
+	const acts = m.steps.some((s: any) => s.kind === 'activate')
+	const key = m.destination.kind === 'member'
+		? keys.find((k, i) => k !== null && (m.direction === 'forward' ? i < keys.length - 1 : i > 0))
+		: keys.find(k => k !== null && (!acts || !m.source.safe || m.source.safe.includes(k)))
+	if (!key) throw new Blocked(`no usable instance of ${m.sourceState} is present`)
 	return { state: m.sourceState, iri: P.key.locator, arg: P.key.arg, key }
 }
-class Blocked extends Error {}
-class NotApplicable extends Error {}
 
-async function unsafeCurrent(page: Page) {
-	for (const [state, id] of Object.entries<string>(C.currentProbes)) {
-		const key = (await keysOf(page, C.probes[id]))[0] ?? null
-		const safe = C.app.members[state]?.safe
-		if (key !== null && safe && !safe.includes(key)) return `${state} instance "${key}" is current (not a safe member)`
-	}
+// App-specific safety from the app config (not the model): no activation while the app's guard selector marks
+// an instance outside the safe members.
+async function guardViolation(page: Page) {
+	const g = C.guard
+	if (!g) return null
+	const P = C.probes[g.probe]
+	for (const key of await keysIn(loc(page, { and: [P.locator, { iri: 'guard', custom: { css: g.css } }] }), P))
+		if (key !== null && !g.safe.includes(key)) return `${g.state} instance "${key}" is marked by the app guard and is not a safe member`
 	return null
 }
 
 async function move(page: Page, rec: Recorder, s: any, scope: Scope) {
 	const item = /Item$/.test(s.moveKind)
-	if (!s.target) { await press(page, rec, s.key); return { ok: true, presses: 1 } }
+	if (!s.target) {
+		const before: any = await active(page)
+		await press(page, rec, s.key)
+		const after: any = await active(page)
+		return after?.eid !== before?.eid ? { ok: true, presses: 1 } : { ok: false, why: `${s.key} did not move focus` }
+	}
 	const target = loc(page, s.target, scope)
 	const t0 = Date.now()
 	while (Date.now() - t0 < s.waitForTargetMs && (await target.count()) === 0) await page.waitForTimeout(T.pollMs)
@@ -192,7 +215,7 @@ async function move(page: Page, rec: Recorder, s: any, scope: Scope) {
 		while (Date.now() - t0 < s.waitForTargetMs && !(await isWithin(page, ctx, scope))) await page.waitForTimeout(16)
 		if (!(await isWithin(page, ctx, scope))) return { ok: false, why: `focus never entered ${ctx.iri}` }
 	}
-	if (await isAt(page, s.target, scope)) { rec.step('walk-move', { step: s.step, key: s.key, presses: 0 }); return { ok: true, presses: 0 } }
+	// ED runner rule 3: the move must happen, so at least one key press even if the user is already at a match.
 	let prev: any = await active(page), stuck = 0
 	for (let i = 1; i <= s.bound; i++) {
 		if (prev?.editable) return { ok: false, blocked: true, why: 'focus is in an editable region' }
@@ -229,7 +252,7 @@ async function perform(page: Page, rec: Recorder, m: any, gestures: Record<strin
 		} else if (s.kind === 'activate') {
 			const g = gestures[s.step]
 			so.gesture = g
-			const unsafe = await unsafeCurrent(page)
+			const unsafe = await guardViolation(page)
 			if (unsafe) throw new Blocked(`activation of ${s.step} while ${unsafe}`)
 			if (s.target && !(await isAt(page, s.target, scope))) { so.ok = false; so.why = `not at ${s.target.iri}`; return { ok: false, failedAt: s.step, why: so.why, href } }
 			href = await hrefOf(page)
@@ -253,6 +276,7 @@ async function awaitDestination(page: Page, rec: Recorder, m: any, before: Obs) 
 	const done = async () => {
 		if (d.kind === 'exit') return (await Promise.all(d.absent.map((p: string) => loc(page, C.probes[p].locator).count()))).every(n => n === 0)
 		const P = C.probes[d.probe]
+		if (d.kind === 'member') { const i = await focusIndex(page, P); return i >= 0 && (before.keyed[d.probe] ?? [])[i] !== before.focusAt[d.probe] }
 		if (P.key) { const k = (await keysOf(page, P))[0] ?? null; return k !== null && k !== k0(before, d.probe) }
 		return (await loc(page, P.locator).count()) > 0
 	}
@@ -300,14 +324,14 @@ async function startPage(page: Page, rec: Recorder) {
 	await rec.checkpoint('landing')
 }
 
-async function runPath(page: Page, rec: Recorder, m: any, gestures: Record<string, string>, what: string) {
+async function runPath(page: Page, rec: Recorder, m: any, gestures: Record<string, string>, purpose: string) {
 	const scope = await sourceInstance(page, m)
 	const before = await observe(page)
 	const steps: any[] = []
 	const r = await perform(page, rec, m, gestures, scope, steps)
 	const dest = r.ok ? await awaitDestination(page, rec, m, before) : { ok: false }
 	const after = await observe(page)
-	if (!r.ok || !dest.ok || !tookTransition(attribute(before, after, scope).taken, m.transition)) throw new Blocked(`${what} (${m.id}) did not take ${m.transition}: ${r.ok ? 'destination not observed' : r.why}`)
+	if (!r.ok || !dest.ok || !took(attribute(before, after).taken, m)) throw new Blocked(`${purpose} (${m.id}) did not take ${m.transition}: ${r.ok ? 'destination not observed' : r.why}`)
 	return scope
 }
 
@@ -340,15 +364,14 @@ for (const c of C.checks) {
 			touched = true
 			await startPage(page, rec)
 
-			// Configuration: an AdjacentTransition materialization, from the first stop where its K4 sweep passed.
+			// Configuration: a path of two materializations. The first (an AdjacentTransition materialization) is
+			// performed once from the initial focus, whatever its own result; its result is its own check.
 			if (c.configuration.via) {
 				const via = C.materializations[c.configuration.via]
-				const stop = firstPassingStop(st, c.configuration.fromStop.k4)
-				if (stop === null) throw new Blocked(`configuration ${c.configuration.id}: no passing ${c.configuration.fromStop.k4}* stop yet`)
-				const vscope = await sourceInstance(page, via)
-				await goToStop(page, rec, C.probes[via.source.probe].locator, vscope, stop)
-				await runPath(page, rec, via, {}, `configuration ${c.configuration.id}`)
-				out.configured = { via: via.id, fromStop: stop, current: await observe(page) }
+				const steps: any[] = []
+				await perform(page, rec, via, {}, null, steps)
+				await page.waitForTimeout(T.failObserveMs)
+				out.configured = { via: via.id, from: 'initial focus', steps, focus: await focused(page), url: page.url() }
 				await rec.checkpoint('configured')
 			}
 
@@ -365,13 +388,18 @@ for (const c of C.checks) {
 
 			const scope = await sourceInstance(page, m)
 			out.scope = scope
-			if (c.stop !== undefined) out.stopAt = await goToStop(page, rec, C.probes[m.source.probe].locator, scope, c.stop)
+			if (c.stop !== undefined) {
+				const within = C.probes[m.source.probe].locator
+				if (c.stop === 0 && !(await isWithin(page, within, scope))) throw new NotApplicable(`the initial focus is not inside ${m.sourceState}'s Surface`)
+				out.stopAt = await goToStop(page, rec, within, scope, c.stop)
+			}
 
-			// A member move needs a neighbor in its direction.
+			// A member move needs the user at a member that has a neighbor in its direction.
 			if (m.destination.kind === 'member') {
-				const cur = (await keysOf(page, C.probes[m.destination.probe]))[0] ?? null
-				const order = (await keysOf(page, C.probes[m.destination.order])).filter(Boolean)
-				if (cur !== null && cur === (m.direction === 'forward' ? order.at(-1) : order[0])) throw new NotApplicable(`${cur} has no neighbor ${m.direction}`)
+				const P = C.probes[m.destination.probe]
+				const keys = await keysOf(page, P), i = await focusIndex(page, P)
+				if (i < 0) throw new NotApplicable(`the user is at no ${m.sourceState} (focus is inside none)`)
+				if (m.direction === 'forward' ? i === keys.length - 1 : i === 0) throw new NotApplicable(`${keys[i]} has no neighbor ${m.direction}`)
 			}
 
 			// Gestures: earlier steps use a gesture that already passed in this configuration.
@@ -386,20 +414,20 @@ for (const c of C.checks) {
 			const r = await perform(page, rec, m, gestures, scope, out.steps)
 			const dest = r.ok ? await awaitDestination(page, rec, m, before) : (await page.waitForTimeout(T.failObserveMs), { ok: false, urls: [new URL(page.url()).pathname + new URL(page.url()).search] })
 			const after = await observe(page)
-			const { taken, unexplained } = attribute(before, after, scope)
+			const { taken, unexplained } = attribute(before, after)
 			const focus = await focused(page)
 			await rec.checkpoint('after')
 			Object.assign(out, { before, after, taken, unexplained, focus, urls: dest.urls, failedAt: r.failedAt ?? null, why: r.why ?? null })
 
 			// K1 / K4: every step held and the transition was taken; the href rule.
-			const tookIt = r.ok && tookTransition(taken, m.transition)
+			const member = m.destination.kind === 'member' ? memberTaken(m, before, after) : null
+			const tookIt = r.ok && (member ? member.ok : took(taken, m))
 			const hrefOk = !r.href || (dest.urls ?? []).includes(r.href)
-			const passK = tookIt && hrefOk
-			const others = taken.filter(t => !tookTransition([t], m.transition)).map(t => t.transition)
+			const others = taken.filter(t => !took([t], m)).map(t => t.transition)
 			out.laws[c.law] = {
-				pass: passK, source: c.varies?.optional ? 'UX' : 'APG',
-				expected: `${m.transition} taken${r.href ? `, landing on ${r.href}` : ''}`,
-				actual: r.ok ? `${tookIt ? 'taken' : 'not taken'}${others.length ? `; taken instead or also: ${others.join(', ')}` : ''}${r.href && !hrefOk ? `; href ${r.href} not reached (urls: ${dest.urls.join(' ')})` : ''}`
+				pass: tookIt && hrefOk, source: c.varies?.optional ? 'UX' : 'APG',
+				expected: `${m.transition} taken${member ? ` (focus into ${member.expected})` : ''}${r.href ? `, landing on ${r.href}` : ''}`,
+				actual: r.ok ? `${tookIt ? 'taken' : 'not taken'}${member ? ` (focus in ${after.focusAt[m.destination.probe] ?? 'no member'})` : ''}${others.length ? `; taken instead or also: ${others.join(', ')}` : ''}${r.href && !hrefOk ? `; href ${r.href} not reached (urls: ${dest.urls.join(' ')})` : ''}`
 					: `failed at ${r.failedAt}: ${r.why}${others.length ? `; taken: ${others.join(', ')}` : ''}`,
 			}
 			// Step outcomes for later gesture choices: an activation passed if the next step held (or the transition was taken).
