@@ -1,6 +1,6 @@
 # R6 state: the UJG proof
 
-Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `3eea28b` · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `07813cd`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit):** `plan.md` and `STATE.md` (R6 moved out, pointers left), `plan2.md`, this file, `package.json` (scripts `walk`, `walk:snapshot`, `walk:validate`, `walk:derive`), `ujg/`, `walker/`.
+Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `972cc8b` (steps 0 to 4b) · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `07813cd`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit, step 5):** `walker/checks.json` (new), `walker/predictions.json` and `plan2.md` (row C-stop0, D16), this file.
 
 Each R6 session: read [plan2.md](plan2.md), then this file. The R5 rules in [plan.md](plan.md) and [STATE.md](STATE.md) still apply: the owner commits, nothing is posted upstream, and the harness hash must not change.
 
@@ -37,7 +37,11 @@ Registered 2026-12-02 (owner decision 9), before any walk. "Go to file below/abo
   - K3 of `#close-settings` passes by button (Enter, Space) and by `#dismiss-settings` from all 12 stops, so Escape works on the settings switches;
   - the one failure was the href rule on fresh Enter on Projects (D13). Rerun after the fix: PASS (r02), fixtures `ok`. **All 26 controls pass.**
   - Observation, not a check: after going up to Projects, the folder you came from becomes the hidden active row while focus is on `body`, the same split as lead C.
-- [ ] 5 Derive `walker/checks.json` (`node walker/derive.mjs`); every prediction row has a check. **The owner commits.**
+- [x] 5 Derive → [walker/checks.json](walker/checks.json) (`node walker/derive.mjs`, 2026-12-02; no walk yet). **Waiting for the owner's commit**; the walk (step 6) starts only after it.
+  - `node walker/validate.mjs`: `conforms: true`, spec-ujg `07813cd38484`, clean; `meta.spec` in checks.json records the same commit, and `meta` holds the sha256 of every model source, the adapter, the app config and the predictions (`d44de3ca4628`);
+  - **83 checks**: K4 48, K1 35; fresh 61, after ↓ 11, after ↑ 11. Same count as the dry derive at step 4;
+  - coverage both ways: each of the 21 prediction rows maps to at least one check, and every check carries a prediction (the first derive left 2 checks with none: D16);
+  - the walker lists all 83 checks from this file (`npx playwright test -c walker/playwright.config.ts --list`); harness hash still `a818a7f1cb44`.
 - [ ] 6 Walk on 35, Chromium; run each predicted FAIL and each surprise 2 more times; apply the counting rule
 - [ ] 7 Report → `report/ujg-proof.md`, with the tweaks in `ujg/TWEAKS.md`
 - [ ] 8 Optional: the same Graph on 33, 34 and Firefox
@@ -71,9 +75,10 @@ Each was decided before any walk.
 - **D13, adapter (after the smoke run):** the href rule is removed from the verdicts; the href is still recorded. In the smoke run, fresh Enter on the Projects crumb did reach Projects (`#go-to-folder` attributed, K1 otherwise met). But Files puts the id of the folder you came from into the URL (`/apps/files/files/2880?dir=/Projects` against the href `/apps/files/files/94?dir=/Projects`) and makes that folder the hidden active row, so the URL never equals the href. That was a false FAIL on a control. B does not need the rule: the folder check decides it. The B rows now say "lands on `single`, not Projects"; the expected FAIL is unchanged.
 - **D14, plan (owner):** the coverage rule is stated generically in plan2.md (every materialization once; every two-step path that stays on the same page; every focus stop of a shortcut's source), and derive selects the two-step paths by that rule (an AdjacentTransition, or a local Transition into a State of the same Journey) instead of "AdjacentTransition that starts with a shortcut". In this model it yields the same configurations and the same 83 checks.
 - **D15, spec `07813cd` (owner):** ED Operability runner rule 8 now covers K3 (the user must be at the resumed source occurrence). The model re-validates against `07813cd`, and K3 is labeled "ED runner rule 8" in the tool. No check or prediction changes.
+- **D16, prediction (step 5, before any walk):** the first derive left `K4.row-neighbors-forward.fresh.stop00` and `K4.row-neighbors-backward.fresh.stop00` with no prediction, because row C starts at stop 1. Stop 0 is the initial focus, which is `body` (step 1b; `walker/ax/folder-page.stops.json`), outside any row, so the walker reports N/A there (D12; `walk.spec.ts`, "the initial focus is not inside"). That N/A does not end the sweep, so stops 1 to 11 still run. New row C-stop0 (N/A, no lead) in `walker/predictions.json` and plan2.md. No check changes, and the other predictions are unchanged.
 - **Confirmed, no change:**
   - the help lists "↓ Go to file below" and "↑ Go to file above", as the plan assumed;
   - picker stop 0 (the filter) is the only text field among its first 12 stops, so A's "non-text stops" are stops 1 to 11;
   - most settings stops are switches and radios (inputs, not text fields), so the "should pass" K4 prediction for `#dismiss-settings` stands as written.
 
-Tool calls under R6: about 125 so far (over the plan's 120; the owner sets the stop line).
+Tool calls under R6: about 150 so far, 25 of them in step 5 (over the plan's 120; the owner sets the stop line).

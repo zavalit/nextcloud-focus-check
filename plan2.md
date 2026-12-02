@@ -168,6 +168,7 @@ Add an npm script `walk`, modeled on `screencast`: `docker compose -f docker/com
 | L1-like | K1, K2 | `#open-settings`, Enter, after `#row-neighbors` forward | No dialog; `#open-item` taken |
 | C (new, decision 9) | K4 | `#row-neighbors` forward and backward, from each stop inside a row | Focus stays where it was; only the hidden active row moves (seen from `body` in step 1b) |
 | C | K1 | `#row-neighbors` after the configuration's arrow key | N/A: focus is in no row |
+| none (D16, step 5) | K4 | `#row-neighbors` forward and backward, from the initial focus (stop 0) | N/A: the initial focus is `body`, outside any row (D12) |
 | none | BLOCKED | Every activation after `#row-neighbors` backward | `echo.txt` is the active row (guard), which is not a safe member |
 
 Classes: A, L1 and L2 are APG. B with Enter is a WCAG 2.1.1 candidate (no key works). B with Space is APG. C comes from UJG itself: a member move puts the user, and so focus, in the neighboring row, as Files' own help ("Go to file below/above") promises.
