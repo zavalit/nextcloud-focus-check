@@ -1,6 +1,6 @@
 # R6 state: the UJG proof
 
-Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `2c6607b` (step 5, with `walker/checks.json`) · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `07813cd`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit, step 6):** this file. The walk's records are git-ignored (`results/raw/35/chromium/no-preference/R6/`, 61 MB).
+Plan: [plan2.md](plan2.md) · Started 2026-12-02 · Built on R5 (complete; [STATE.md](STATE.md)), last commit `a0d7ce1` (step 6) · Harness hash `a818a7f1cb44` (unchanged) · Spec: spec-ujg `07813cd`, clean (`node walker/validate.mjs` prints it) · **Uncommitted (for the owner to commit, step 7):** `report/ujg-proof.md`, `report/ujg-proof/` (`results.md` and `outcomes.jsonl`, generated), `walker/report.mjs`, `ujg/TWEAKS.md` (T13, T11 walk note), this file. The walk's raw records stay git-ignored (`results/raw/35/chromium/no-preference/R6/`, 61 MB).
 
 Each R6 session: read [plan2.md](plan2.md), then this file. The R5 rules in [plan.md](plan.md) and [STATE.md](STATE.md) still apply: the owner commits, nothing is posted upstream, and the harness hash must not change.
 
@@ -60,7 +60,19 @@ Registered 2026-12-02 (owner decision 9), before any walk. "Go to file below/abo
     - **K3 UX after an OutgoingTransition (POSSIBLE, by hand):** after `#go-to-folder` (to Projects) and `#open-item` (into `single`) focus is on `body` in all 6 runs where the transition was taken. This is a UX note (focus is not placed in the new folder), not a finding.
     - **C detail:** from the row checkbox (stop 1), ↓/↑ change nothing, and the URL keeps no file id (shortcuts ignore inputs). From stops 2 to 4 the hidden active row moves (a file id enters the URL). Focus stays where it was in both cases.
   - Verification: the harness hash is still `a818a7f1cb44`, and the working tree is clean apart from this file.
-- [ ] 7 Report → `report/ujg-proof.md`, with the tweaks in `ujg/TWEAKS.md`
+- [x] 7 Report → [report/ujg-proof.md](report/ujg-proof.md), 2026-12-02. Written for the owner and for UJG spec readers planning the Observability and Operability rewrite.
+  - **Generated part:** [walker/report.mjs](walker/report.mjs) (`npm run walk:report`; generic, and the step-4 honesty grep is clean on it) writes [report/ujg-proof/results.md](report/ujg-proof/results.md) and a committed copy of the outcomes, [report/ujg-proof/outcomes.jsonl](report/ujg-proof/outcomes.jsonl) (167 outcomes, 346 KB). It contains a table per prediction row, the should-pass tally, the surprises, every run of every predicted FAIL, and every check. It confirms that the checks hash in the outcomes matches `walker/checks.json`.
+  - **Should-pass laws (the test for false alarms):** 62 in all. 53 passed in every run, 9 were moot (their checks were BLOCKED, as predicted), and none failed.
+  - **The report covers:**
+    - the outcome and what R6 can and cannot claim;
+    - one row per finding (A, L1, L2, B with Enter, B with Space, L1-like, C), each with its law, materialization, configuration, result and mechanism;
+    - L1 worked through, from the model to the verdict;
+    - method and controls;
+    - S1, S2 and the K3 UX note, triaged;
+    - the tweaks T1 to T13, each with its place in the model and what the walk showed;
+    - caveats, deviations, and the commands to reproduce.
+  - **New tweak T13 (from the walk):** ED requires focus at the destination only after an invoked Journey's exit (runner rule 8). After an OutgoingTransition into an entry it says nothing, so focus on `body` after a folder change (6/6 runs) is UX only. Logged in [ujg/TWEAKS.md](ujg/TWEAKS.md), with the walk's evidence for T11: picker exits cannot be told apart.
+  - Not done: duplicate searches for B, C and L1-like (nothing is posted upstream), and the S2 walker fix (the owner decides).
 - [ ] 8 Optional: the same Graph on 33, 34 and Firefox
 
 ## Owner decisions after step 4 (2026-12-02)
@@ -98,4 +110,4 @@ Each was decided before any walk.
   - picker stop 0 (the filter) is the only text field among its first 12 stops, so A's "non-text stops" are stops 1 to 11;
   - most settings stops are switches and radios (inputs, not text fields), so the "should pass" K4 prediction for `#dismiss-settings` stands as written.
 
-Tool calls under R6: about 170 so far: 25 in step 5, 20 in step 6 (over the plan's 120; the owner sets the stop line).
+Tool calls under R6: about 195 so far: 25 in step 5, 20 in step 6, 25 in step 7 (over the plan's 120; the owner sets the stop line).

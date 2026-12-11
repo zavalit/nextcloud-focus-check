@@ -1,6 +1,6 @@
 # Tweak log (R6)
 
-What the model could not say, kept for the Observability and Operability rewrite. The model uses ED as it is at spec-ujg `07813cd` (owner decision 2). Nothing here is a walk result yet.
+What the model could not say, kept for the Observability and Operability rewrite. The model uses ED as it is at spec-ujg `07813cd` (owner decision 2). T1 to T12 were logged while modeling. T13 and the walk note on T11 come from the walk of 2026-12-02; what the walk showed for each tweak is in [report/ujg-proof.md](../report/ujg-proof.md), "Tweaks".
 
 ## Per bug: what UJG gives, what the tool adds
 
@@ -30,5 +30,6 @@ So every expected behavior and every verdict comes from the model and ED. The ex
 | T8 | A MoveStep is one move; reaching a control past an unknown number of stops needs "move until". | Every located MoveStep | The adapter moves until the user is at a matching object |
 | T9 | A shortcut that the accessibility API does not expose (no `aria-keyshortcuts`) needs a private hint, even when it is documented or standard. | `#mat-row-neighbors-*` (Files help), `#mat-dismiss*` (APG) | `keyHint` in Core `extensions`, with its source |
 | T10 | `label` is a Graph term, so every module document needs the Graph context to label its nodes. | `surface/`, `observability/nc35.yamlld`, `operability/` | Graph context listed "for label only" |
-| T11 | An exit has no Surface, so "the transition was taken" has nothing to bind. | `#picker-closed`, `#settings-closed` | The invoked Journey's State Surfaces are gone |
+| T11 | An exit has no Surface, so "the transition was taken" has nothing to bind. Walk: every picker exit was recorded as `#close\|#copy\|#move\|#dismiss`, so a close cannot be told from a dismiss. | `#picker-closed`, `#settings-closed` | The invoked Journey's State Surfaces are gone |
 | T12 | Presence and activation are producer-defined events, so a generic tool needs a mapping. | `#presence`, `#activation` | `events` in the app config |
+| T13 | **From the walk.** With a keyboard, being at a destination means focus is in it, but ED runner rule 8 requires that only after an invoked Journey's exit. After an OutgoingTransition into a Journey's entry, ED does not say where the user must be. Focus was on `body` after every folder change (6/6 runs). | `#go-to-folder`, `#open-item` (`toEntry` `#files`); `#files`' entry | K3 after an OutgoingTransition is a UX note only |
